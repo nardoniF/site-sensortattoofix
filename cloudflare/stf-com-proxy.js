@@ -13,7 +13,7 @@ import {
   isBotUserAgent
 } from './geo-lang.js';
 
-const COMMIT = 'e7ae3963e4f76dd6fcf542db4c1191ccd75603f8';
+const COMMIT = 'b86bcb5692e2f146f244f0d7d0ff8f3c08e7ef66';
 const ORIGINS = [
   'https://cdn.jsdelivr.net/gh/nardoniF/site-sensortattoofix@' + COMMIT,
   'https://raw.githubusercontent.com/nardoniF/site-sensortattoofix/' + COMMIT,
