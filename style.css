@@ -1389,6 +1389,16 @@ body.stf-feedback-open { overflow: hidden; }
     margin: 0 0 8px;
     font-size: 1rem;
 }
+.loja-seo-blurb {
+    color: #aaa;
+    text-align: center;
+    margin: 0 0 20px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
 .loja-intro-alt {
     text-align: center;
     margin: 0 0 28px;
