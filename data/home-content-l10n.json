@@ -186,7 +186,7 @@
       },
       "faq-5": {
         "question": "¿Cómo corrige el sensor la lente Sensor TattooFix?",
-        "answer": "Nuestra tecnología de lente se desarrolló específicamente para sortear el bloqueo causado por la tinta del tatuaje. Actúa como un transmisor de alta precisión que permite al sensor biométrico leer a través de la piel tatuada, manteniendo todas las funciones del reloj (pagos, salud y entrenamientos) operativas al 100 %."
+        "answer": "Nuestra tecnología de lente se desarrolló específicamente para sortear el bloqueo causado por la tinta del tatuaje. Actúa como un transmisor de alta precisión que permite al sensor biométrico leer a través de la piel tatuada, con el objetivo de mejorar detección de pulso, ritmo cardíaco y entrenamientos; los resultados varían según tinta, ajuste, diámetro y uso."
       },
       "faq-6": {
         "question": "¿Funciona en Apple Watch?",
@@ -194,7 +194,7 @@
       },
       "faq-7": {
         "question": "¿Funciona en Samsung Galaxy Watch?",
-        "answer": "Sí. Galaxy Watch y demás smartwatches Samsung con sensor óptico biométrico son compatibles. La lente restaura detección de pulso, ritmo cardíaco y entrenamientos sobre piel tatuada, como en cualquier marca con lectura por luz. Demostración en Galaxy Watch:"
+        "answer": "Galaxy Watch y otros Samsung con sensor óptico biométrico pueden beneficiarse de la lente cuando el diámetro correspondiente está en la tienda — no afirmamos compatibilidad universal. Los resultados dependen del ajuste y de la tinta. Demostración en Galaxy Watch:"
       },
       "faq-8": {
         "question": "¿Hay un testimonio real de cliente con Galaxy Watch Ultra?",
@@ -352,7 +352,7 @@
       },
       "faq-5": {
         "question": "Jak soczewka Sensor TattooFix koryguje czujnik?",
-        "answer": "Nasza technologia soczewek została opracowana specjalnie, aby ominąć blokadę spowodowaną tuszem tatuażu. Działa jak precyzyjny przekaźnik, który pozwala czujnikowi biometrycznemu odczytywać przez tatuażowaną skórę, utrzymując wszystkie funkcje zegarka (płatności, zdrowie i treningi) w 100% sprawnych."
+        "answer": "Nasza technologia soczewek została opracowana specjalnie, aby ominąć blokadę spowodowaną tuszem tatuażu. Działa jak precyzyjny przekaźnik, który pozwala czujnikowi biometrycznemu odczytywać przez tatuażowaną skórę, celem jest poprawa odczytu tętna i treningów; wyniki zależą od tuszu, dopasowania, średnicy i użytkowania."
       },
       "faq-6": {
         "question": "Czy działa z Apple Watch?",
@@ -364,7 +364,7 @@
       },
       "faq-8": {
         "question": "Czy jest prawdziwa historia klienta z Galaxy Watch Ultra?",
-        "answer": "Tak. Klient z tatuażem na ramieniu zamontował soczewkę na <strong>Galaxy Watch Ultra</strong> i odzyskał tętno, treningi i codzienne użytkowanie — bez blokad ani zerowych odczytów. W Reels poniżej opowiada o doświadczeniu: początkowy sceptycyzm, montaż i efekt, gdy czujnik znów działał w 100%."
+        "answer": "Tak. Klient z tatuażem na ramieniu zamontował soczewkę na <strong>Galaxy Watch Ultra</strong> i odzyskał tętno, treningi i codzienne użytkowanie — bez blokad ani zerowych odczytów. W Reels poniżej opowiada o doświadczeniu: początkowy sceptycyzm, montaż i efekt, wyniki indywidualne bywają różne."
       },
       "faq-9": {
         "question": "Czy epoksyd lub plaster działają — choćby częściowo?",
@@ -692,7 +692,7 @@
       },
       "faq-7": {
         "question": "Est-ce que ça fonctionne sur Samsung Galaxy Watch ?",
-        "answer": "Oui. Galaxy Watch et les autres smartwatches Samsung avec capteur biométrique optique sont compatibles. La lentille rétablit la détection du poignet, la fréquence cardiaque et les entraînements sur peau tatouée, comme sur toute marque à lecture optique. Démo sur Galaxy Watch :"
+        "answer": "Galaxy Watch et d’autres Samsung avec capteur optique biométrique peuvent bénéficier de la lentille lorsque le diamètre correspondant est en boutique — nous n’affirmons pas une compatibilité universelle. Les résultats dépendent de l’ajustement et de l’encre. Démo sur Galaxy Watch :"
       },
       "faq-8": {
         "question": "Y a-t-il un témoignage client réel avec Galaxy Watch Ultra ?",
@@ -781,7 +781,7 @@
       },
       "faq-7": {
         "question": "Werkt het op Samsung Galaxy Watch?",
-        "answer": "Ja. Galaxy Watch en andere Samsung-smartwatches met optische biometrische sensor zijn compatibel. De lens herstelt draagdetectie, hartslag en trainingen op getatoeëerde huid, zoals bij elk merk met lichtmeting. Demo op Galaxy Watch:"
+        "answer": "Galaxy Watch en andere Samsung-modellen met optische biometrische sensor kunnen baat hebben bij de lens wanneer de bijpassende diameter in de winkel staat — we claimen geen universele compatibiliteit. Resultaten hangen af van pasvorm en inkt. Demo op Galaxy Watch:"
       },
       "faq-8": {
         "question": "Is er een echt klantverhaal met Galaxy Watch Ultra?",

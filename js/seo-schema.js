@@ -217,16 +217,23 @@
     };
   }
 
-  function buildOffer(productPrice, productId) {
+  function offerUrl() {
+    // Indexable storefront — never checkout (comprar.html is noindex/Disallow).
+    if (isIntlHost) {
+      return pathLang === 'en' ? SITE + '/loja.html' : SITE + langPrefix + 'loja.html';
+    }
+    return SITE + '/loja.html';
+  }
+
+  function buildOffer(productPrice, productId, priceCurrency) {
     const year = new Date().getFullYear();
     const validFrom = `${year}-01-01`;
     const priceValidUntil = `${year}-12-31`;
+    const currency = priceCurrency || (isIntlHost ? 'USD' : 'BRL');
     return {
       '@type': 'Offer',
-      url: isIntlHost
-        ? (pathLang === 'en' ? SITE + '/comprar.html' : SITE + langPrefix + 'comprar.html')
-        : SITE + '/comprar.html',
-      priceCurrency: 'BRL',
+      url: offerUrl(),
+      priceCurrency: currency,
       price: Number(productPrice).toFixed(2),
       validFrom,
       priceValidUntil,
@@ -259,18 +266,20 @@
     let productImage = SITE + '/images/brand/sensortattoofix.jpg';
     let productId = isIntlCopy ? 'optical-lens-intl' : 'kit-sensor-tattoofix';
     let productDescription = isIt
-      ? 'Kit con lente ottica per smartwatch che chiede codice, non misura il battito o interrompe l\'allenamento — spesso per tatuaggio al polso. Ripristina rilevamento al polso, frequenza cardiaca e allenamenti.'
+      ? 'Kit con lente ottica per smartwatch che chiede codice, non misura il battito o interrompe l\'allenamento — spesso per tatuaggio al polso. Obiettivo: migliorare rilevamento polso, frequenza cardiaca e allenamenti; i risultati variano.'
       : isIntlCopy
-        ? 'Optical lens kit for smartwatch passcode loops, heart rate failures and paused workouts — often caused by wrist tattoo ink. Restores wrist detection, heart rate and training.'
-        : 'Kit com lente ótica para smartwatch que pede senha, não mede batimentos ou pausa treino sozinho — muitas vezes por tatuagem no pulso. Restaura pulso, batimentos e treinos.';
+        ? 'Optical lens kit for smartwatch passcode loops, heart rate failures and paused workouts — often caused by wrist tattoo ink. Aims to improve wrist detection, heart rate and training; results vary.'
+        : 'Kit com lente ótica para smartwatch que pede senha, não mede batimentos ou pausa treino sozinho — muitas vezes por tatuagem no pulso. Objetivo: melhorar pulso, batimentos e treinos; resultados variam.';
 
     let cfg = null;
+    let productRow = null;
     if (window.CHECKOUT_CONFIG) cfg = window.CHECKOUT_CONFIG;
     if (window.StoreConfig) {
       try {
         cfg = await StoreConfig.load();
         const p = window.STF_STORE_PRICE?.primaryProduct(cfg) || cfg.product;
         if (p) {
+          productRow = p;
           productName = window.STF_PELICULA?.productLabel?.(p)
             || (isIt ? (p.nameIt || p.nameEn) : isIntlCopy ? (p.nameEn || p.name) : null)
             || p.name
@@ -288,6 +297,29 @@
       }
     }
 
+    let priceCurrency = 'BRL';
+    if (isIntlHost || isIntlCopy) {
+      const money = window.STF_MONEY;
+      const cur = money?.currencyForLang?.(pathLang, cfg)
+        || money?.LANG_CURRENCY?.[pathLang]
+        || (isIntlHost ? 'USD' : 'BRL');
+      priceCurrency = cur;
+      if (cur !== 'BRL' && money) {
+        const priced = money.resolveProductForIntlPricing?.(productRow, cfg) || productRow;
+        const list = money.configuredForeignPrice?.(priced || productRow, cur, cfg);
+        if (list != null) {
+          productPrice = list;
+        } else if (productRow && Number(productRow.priceUsd) > 0 && cur === 'USD') {
+          productPrice = Number(productRow.priceUsd);
+        } else if (productRow && Number(productRow.priceEur) > 0 && cur === 'EUR') {
+          productPrice = Number(productRow.priceEur);
+        } else {
+          // Fallback: keep BRL amount labeled BRL rather than a wrong foreign currency.
+          priceCurrency = 'BRL';
+        }
+      }
+    }
+
     const { reviews, aggregateRating } = resolveReviews(cfg);
 
     const productNode = {
@@ -298,7 +330,7 @@
       sku: productId,
       brand: { '@type': 'Brand', name: 'Sensor TattooFix' },
       image: productImage,
-      offers: buildOffer(productPrice, productId),
+      offers: buildOffer(productPrice, productId, priceCurrency),
       aggregateRating,
       review: reviews
     };

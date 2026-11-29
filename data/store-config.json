@@ -5623,9 +5623,9 @@
       "question": "Por que meu smartwatch pede senha o tempo todo?",
       "questionEn": "Why does my smartwatch ask for the passcode all the time?",
       "questionIt": "Perché il mio smartwatch chiede il codice di continuo?",
-      "answer": "Quando o sensor ótico não detecta fluxo sanguíneo no pulso, o relógio entende que foi removido e exige a senha de novo — no Apple Watch isso pode ocorrer <strong>a todo momento</strong>. Em braços tatuados, a tinta bloqueia a luz do sensor; o relógio ativa o bloqueio por PIN e acha que saiu do braço. A lente Sensor TattooFix restaura a leitura e para o bloqueio constante.",
-      "answerEn": "When the optical sensor can't detect blood flow on your wrist, the watch assumes it was removed and asks for the passcode again — on Apple Watch this can happen <strong>all the time</strong>. On tattooed skin, ink blocks the sensor light; the watch activates PIN lock and thinks it left your arm. The Sensor TattooFix lens restores the reading and stops constant lockouts.",
-      "answerIt": "Quando il sensore ottico non rileva il flusso sanguigno al polso, l'orologio pensa di essere stato rimosso e chiede di nuovo il codice — su Apple Watch può succedere <strong>continuamente</strong>. Su pelle tatuata, l'inchiostro blocca la luce del sensore; l'orologio attiva il blocco PIN e pensa di essere uscito dal braccio. La lente Sensor TattooFix ripristina la lettura e ferma i blocchi continui.",
+      "answer": "Quando o sensor ótico não detecta fluxo sanguíneo no pulso, o relógio entende que foi removido e exige a senha de novo — no Apple Watch isso pode ocorrer <strong>a todo momento</strong>. Em braços tatuados, a tinta bloqueia a luz do sensor; o relógio ativa o bloqueio por PIN e acha que saiu do braço. A lente Sensor TattooFix visa melhorar a leitura e reduzir bloqueios ligados à falha de pulso; resultados variam.",
+      "answerEn": "When the optical sensor can't detect blood flow on your wrist, the watch assumes it was removed and asks for the passcode again — on Apple Watch this can happen <strong>all the time</strong>. On tattooed skin, ink blocks the sensor light; the watch activates PIN lock and thinks it left your arm. The Sensor TattooFix lens aims to improve the reading and reduce lockouts tied to wrist-detection failures; results vary.",
+      "answerIt": "Quando il sensore ottico non rileva il flusso sanguigno al polso, l'orologio pensa di essere stato rimosso e chiede di nuovo il codice — su Apple Watch può succedere <strong>continuamente</strong>. Su pelle tatuata, l'inchiostro blocca la luce del sensore; l'orologio attiva il blocco PIN e pensa di essere uscito dal braccio. La lente Sensor TattooFix mira a migliorare la lettura e ridurre i blocchi legati al fallimento del rilevamento polso; i risultati variano.",
       "media": {
         "type": "instagram",
         "instagramPermalink": "https://www.instagram.com/reel/DYrIqC-F4DM/"
@@ -5680,9 +5680,9 @@
       "question": "Como a lente da Sensor TattooFix corrige o sensor?",
       "questionEn": "How does the Sensor TattooFix lens correct the sensor?",
       "questionIt": "Come la lente Sensor TattooFix corregge il sensore?",
-      "answer": "Nossa tecnologia de lente foi desenvolvida especificamente para contornar o bloqueio causado pela tinta da tatuagem. Ela atua como um transmissor de alta precisão que permite que o sensor biométrico realize a leitura através da pele tatuada, mantendo todas as funções do seu relógio (pagamento, saúde e treinos) 100% operacionais.",
-      "answerEn": "Our lens technology was developed specifically to bypass the blocking caused by tattoo ink. It acts as a high-precision transmitter that allows the biometric sensor to read through tattooed skin, keeping all watch functions (payments, health and workouts) 100% operational.",
-      "answerIt": "La nostra tecnologia della lente è stata sviluppata specificamente per aggirare il blocco causato dall'inchiostro del tatuaggio. Agisce come un trasmettitore ad alta precisione che permette al sensore biometrico di leggere attraverso la pelle tatuata, mantenendo tutte le funzioni dell'orologio (pagamenti, salute e allenamenti) operative al 100%.",
+      "answer": "A lente Sensor TattooFix foi desenvolvida para melhorar as condições de leitura do sensor óptico sobre pele tatuada — a tinta pode atenuar a luz do PPG. O objetivo é ajudar o relógio a recuperar detecção de pulso, batimentos e treinos; os resultados variam conforme tinta, ajuste, diâmetro e uso. Não há garantia de restaurar 100% das leituras em todos os casos.",
+      "answerEn": "The Sensor TattooFix lens is designed to improve how the optical sensor reads through tattooed skin — ink can attenuate PPG light. The goal is better wrist detection, heart rate and workouts; results vary with ink, fit, diameter and use. There is no guarantee of restoring 100% of readings in every case.",
+      "answerIt": "La lente Sensor TattooFix è pensata per migliorare le condizioni di lettura del sensore ottico sulla pelle tatuata — l'inchiostro può attenuare la luce PPG. L'obiettivo è aiutare l'orologio a recuperare rilevamento polso, battito e allenamenti; i risultati variano con inchiostro, regolazione, diametro e uso. Non c'è garanzia di ripristinare il 100% delle letture in ogni caso.",
       "media": null
     },
     {
@@ -5692,9 +5692,9 @@
       "question": "Funciona em Apple Watch?",
       "questionEn": "Does it work on Apple Watch?",
       "questionIt": "Funziona su Apple Watch?",
-      "answer": "Sim. A lente Sensor TattooFix funciona em Apple Watch e em praticamente todo smartwatch que usa <strong>sensor ótico</strong> (luz verde ou infravermelho) na parte de trás do relógio — Apple, Samsung, Garmin, Xiaomi e outras marcas. O kit traz lentes nos diâmetros mais comuns. Demonstração antes e depois no Apple Watch:",
-      "answerEn": "Yes. The Sensor TattooFix lens works on Apple Watch and on virtually any smartwatch that uses an <strong>optical sensor</strong> (green or infrared light) on the back — Apple, Samsung, Garmin, Xiaomi and other brands. Common sensor diameters available. Before and after demo on Apple Watch:",
-      "answerIt": "Sì. La lente Sensor TattooFix funziona su Apple Watch e su praticamente tutti gli smartwatch con <strong>sensore ottico</strong> (luce verde o infrarossa) sul retro — Apple, Samsung, Garmin, Xiaomi e altri marchi. Diametri più comuni disponibili. Dimostrazione prima e dopo su Apple Watch:",
+      "answer": "Sim. Modelos Apple Watch com <strong>sensor ótico</strong> listados na loja oficial — a escolha é pelo <strong>diâmetro do sensor</strong>, não por “tamanho único Apple”. A mesma lógica vale para outros smartwatches com leitura por luz (Samsung, Garmin, Xiaomi e similares). Demonstração antes e depois no Apple Watch:",
+      "answerEn": "Yes. Apple Watch models with an <strong>optical sensor</strong> listed in the official store — choose by <strong>sensor diameter</strong>, not a one-size Apple fit. The same logic applies to other light-based smartwatches (Samsung, Garmin, Xiaomi and similar). Before and after demo on Apple Watch:",
+      "answerIt": "Sì. Modelli Apple Watch con <strong>sensore ottico</strong> elencati nel negozio ufficiale — si sceglie per <strong>diametro del sensore</strong>, non un “taglia unica Apple”. La stessa logica vale per altri smartwatch a lettura ottica (Samsung, Garmin, Xiaomi e simili). Dimostrazione prima e dopo su Apple Watch:",
       "media": {
         "type": "instagram",
         "instagramPermalink": "https://www.instagram.com/reel/DZQp0yqxjK1/"
@@ -5707,9 +5707,9 @@
       "question": "Funciona em Samsung Galaxy Watch?",
       "questionEn": "Does it work on Samsung Galaxy Watch?",
       "questionIt": "Funziona su Samsung Galaxy Watch?",
-      "answer": "Sim. Galaxy Watch e demais smartwatches Samsung com sensor ótico biométrico são compatíveis. A lente restaura pulso, batimentos e treinos sobre pele tatuada, como em qualquer marca com leitura por luz. Veja a demonstração no Galaxy Watch:",
-      "answerEn": "Yes. Galaxy Watch and other Samsung smartwatches with optical biometric sensors are compatible. The lens restores wrist detection, heart rate and workouts on tattooed skin, just like on any light-based sensor brand. Demo on Galaxy Watch:",
-      "answerIt": "Sì. Galaxy Watch e gli altri smartwatch Samsung con sensore ottico biometrico sono compatibili. La lente ripristina polso, battito e allenamenti sulla pelle tatuata, come su qualsiasi marca con lettura a luce. Dimostrazione su Galaxy Watch:",
+      "answer": "Galaxy Watch e outros Samsung com sensor ótico biométrico podem se beneficiar da lente quando o diâmetro correspondente está na loja — não afirmamos compatibilidade universal. Resultados dependem do ajuste e da tinta. Veja a demonstração no Galaxy Watch:",
+      "answerEn": "Galaxy Watch and other Samsung models with optical biometric sensors can benefit from the lens when the matching diameter is in the store — we do not claim universal compatibility. Results depend on fit and ink. Demo on Galaxy Watch:",
+      "answerIt": "Galaxy Watch e altri Samsung con sensore ottico biometrico possono beneficiare della lente quando il diametro corrispondente è in negozio — non affermiamo compatibilità universale. I risultati dipendono da regolazione e inchiostro. Dimostrazione su Galaxy Watch:",
       "media": {
         "type": "instagram",
         "instagramPermalink": "https://www.instagram.com/reel/DZt08c_AaJn/"
@@ -5722,9 +5722,9 @@
       "question": "Tem depoimento real de cliente no Galaxy Watch Ultra?",
       "questionEn": "Is there a real customer story with Galaxy Watch Ultra?",
       "questionIt": "C'è una testimonianza reale con Galaxy Watch Ultra?",
-      "answer": "Sim. Cliente com braço tatuado instalou a lente no <strong>Galaxy Watch Ultra</strong> e voltou a ter batimentos cardíacos, treinos e uso no dia a dia — sem bloqueios nem leituras zeradas. No Reels abaixo, ele conta a experiência: a desconfiança inicial, a instalação e o resultado depois que o sensor voltou a funcionar 100%.",
-      "answerEn": "Yes. A customer with a tattooed arm installed the lens on a <strong>Galaxy Watch Ultra</strong> and got heart rate, workouts and daily use working again — no lockouts or zero readings. In the Reels below, he shares the experience: initial skepticism, installation and the result once the sensor worked 100% again.",
-      "answerIt": "Sì. Un cliente con braccio tatuato ha installato la lente su un <strong>Galaxy Watch Ultra</strong> e ha ripristinato frequenza cardiaca, allenamenti e uso quotidiano — senza blocchi né letture a zero. Nel Reels qui sotto racconta l'esperienza: scetticismo iniziale, installazione e risultato quando il sensore ha tornato a funzionare al 100%.",
+      "answer": "Sim. Um cliente com braço tatuado instalou a lente no <strong>Galaxy Watch Ultra</strong> e relatou melhora em batimentos, treinos e uso no dia a dia. No Reels abaixo ele conta a experiência; resultados individuais variam.",
+      "answerEn": "Yes. A customer with a tattooed arm installed the lens on a <strong>Galaxy Watch Ultra</strong> and reported better heart rate, workouts and daily use. In the Reels below he shares the experience; individual results vary.",
+      "answerIt": "Sì. Un cliente con braccio tatuato ha installato la lente su un <strong>Galaxy Watch Ultra</strong> e ha riferito un miglioramento di battito, allenamenti e uso quotidiano. Nel Reels qui sotto racconta l'esperienza; i risultati individuali variano.",
       "media": {
         "type": "instagram",
         "instagramPermalink": "https://www.instagram.com/reel/DZt08c_AaJn/"
@@ -5833,9 +5833,9 @@
       "question": "Com quanto tempo a lente solta? Ela sai com facilidade?",
       "questionEn": "How long until the lens comes off? Does it peel off easily?",
       "questionIt": "Quanto tempo ci vuole perché la lente si stacchi? Si stacca facilmente?",
-      "answer": "Foi feita para permanecer fixa até você decidir retirar. Não solta no treino, com o tempo, com suor, na sauna, na piscina, no banho, ao lavar as mãos nem na água — pode nadar e treinar intensamente sem medo de que se solte. Se quiser tirar para vender o relógio ou deixá-lo como era originalmente, basta puxar com a mão.",
-      "answerEn": "It is made to stay in place until you decide to remove it. It will not come off during workouts, over time, with sweat, in the sauna, in the pool, in the shower, when washing your hands or in water — you can swim and train intensely without fear of it peeling off. If you want to take it off to sell your watch or return it to its original state, simply pull it off by hand.",
-      "answerIt": "È pensata per restare fissa finché non decidi di rimuoverla. Non si stacca durante l'allenamento, col tempo, con il sudore, in sauna, in piscina, sotto la doccia, lavandoti le mani né in acqua — puoi nuotare e allenarti intensamente senza paura che si stacchi. Se vuoi toglierla per vendere l'orologio o riportarlo allo stato originale, basta tirarla via a mano.",
+      "answer": "Foi feita para permanecer fixa no uso diário até você decidir retirar. Após o tempo de cura indicado no manual (em geral 48–72 h), a adesão resiste a suor e contato com água conforme o uso; durabilidade varia. Se quiser tirar para vender o relógio, basta puxar com a mão.",
+      "answerEn": "It is made to stay put in daily use until you decide to remove it. After the cure time in the manual (typically 48–72 h), adhesion resists sweat and water exposure as used; durability varies. To sell the watch or restore the original sensor, pull it off by hand.",
+      "answerIt": "È pensata per restare fissa nell'uso quotidiano finché non decidi di rimuoverla. Dopo il tempo di cura indicato nel manuale (di solito 48–72 h), l'adesione resiste a sudore e contatto con acqua secondo l'uso; la durata varia. Per venderlo o tornare al sensore originale, tirala via a mano.",
       "media": null
     },
     {
@@ -5845,9 +5845,9 @@
       "question": "Quanto tempo devo esperar antes de entrar na água?",
       "questionEn": "How long should I wait before getting it wet?",
       "questionIt": "Quanto devo aspettare prima di bagnarla?",
-      "answer": "Após a instalação, recomendamos aguardar um período de 72 horas antes de expor o relógio à água, natação ou atividades físicas intensas com suor excessivo. Esse é o tempo de cura ideal para que a colagem do adesivo de fixação muito alta atinja sua resistência máxima, garantindo uma vedação perfeita e duradoura.",
-      "answerEn": "After installation, we recommend waiting 72 hours before exposing the watch to water, swimming or intense sweating. This is the ideal cure time for the very high-bond adhesive to reach maximum strength, ensuring a perfect and lasting seal.",
-      "answerIt": "Dopo l'installazione, consigliamo di attendere 72 ore prima di esporre l'orologio ad acqua, nuoto o sudorazione intensa. Questo è il tempo di cura ideale affinché l'adesivo ad altissima adesione raggiunga la massima resistenza, garantendo una tenuta perfetta e duratura.",
+      "answer": "Após a instalação, recomendamos aguardar cerca de 72 horas antes de expor o relógio à água, natação ou suor intenso. Esse tempo de cura ajuda o adesivo de alta fixação a atingir boa resistência — adesão e durabilidade variam com o uso; siga o manual.",
+      "answerEn": "After installation, we recommend waiting about 72 hours before water, swimming or heavy sweat. That cure window helps the high-bond adhesive reach good strength — adhesion and durability vary with use; follow the manual.",
+      "answerIt": "Dopo l'installazione, consigliamo di attendere circa 72 ore prima di acqua, nuoto o sudore intenso. Questa finestra di cura aiuta l'adesivo ad alta tenuta a raggiungere una buona resistenza — adesione e durata variano con l'uso; segui il manuale.",
       "media": null
     },
     {
@@ -5899,9 +5899,9 @@
       "question": "Funciona em Garmin e outras marcas além de Apple e Samsung?",
       "questionEn": "Does it work on Garmin and brands other than Apple and Samsung?",
       "questionIt": "Funziona su Garmin e marchi diversi da Apple e Samsung?",
-      "answer": "Sim. Qualquer smartwatch com <strong>sensor óptico</strong> (luz verde/infravermelho) na parte de trás — incluindo <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei e similares — pode se beneficiar da lente. O essencial é o diâmetro do sensor; na loja oficial você escolhe o modelo/tamanho compatível.",
-      "answerEn": "Yes. Any smartwatch with an <strong>optical sensor</strong> (green/infrared light) on the back — including <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei and similar brands — can benefit from the lens. What matters is the sensor diameter; in the official store you pick the compatible size/model.",
-      "answerIt": "Sì. Qualsiasi smartwatch con <strong>sensore ottico</strong> (luce verde/infrarossa) sul retro — inclusi <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei e marchi simili — può beneficiare della lente. Conta il diametro del sensore; nel negozio ufficiale scegli la misura/modello compatibile.",
+      "answer": "Sim. Muitos smartwatches com <strong>sensor óptico</strong> (luz verde/infravermelho) — incluindo modelos <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei e similares listados na loja — podem se beneficiar da lente. O essencial é o diâmetro do sensor; não afirmamos compatibilidade universal.",
+      "answerEn": "Yes. Many smartwatches with an <strong>optical sensor</strong> (green/infrared light) — including <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei and similar models listed in the store — can benefit from the lens. Sensor diameter matters; we do not claim universal compatibility.",
+      "answerIt": "Sì. Molti smartwatch con <strong>sensore ottico</strong> (luce verde/infrarossa) — inclusi modelli <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei e simili elencati in negozio — possono beneficiare della lente. Conta il diametro del sensore; non affermiamo compatibilità universale.",
       "media": null
     }
   ],

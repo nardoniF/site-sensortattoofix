@@ -1,3 +1,10 @@
+# Repo robots: Allow public pages; Disallow checkout/admin/account.
+# GEO note (2026-11-29): live robots.txt may also include Cloudflare Managed
+# Content-Signals (ai-train=no) and Disallow for GPTBot/ClaudeBot/Google-Extended/
+# Applebot-Extended/Bytespider, etc. Those blocks are dashboard-only — not in this
+# file. To allow grounding/citation bots while keeping training blocked, Fabio must
+# adjust Cloudflare AI Crawl Control / Managed robots (not a git change).
+
 User-agent: *
 Allow: /
 

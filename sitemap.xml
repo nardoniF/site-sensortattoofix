@@ -15,6 +15,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/"/>
     <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -32,6 +33,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/loja.html"/>
     <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/loja.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/loja.html"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -49,6 +51,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -66,6 +69,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/comunidade.html"/>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
