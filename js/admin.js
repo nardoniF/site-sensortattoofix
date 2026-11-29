@@ -1625,7 +1625,16 @@
       }],
       payments: o.paymentMethod || o.meioPagamento
         ? [{ status: o.status || 'paid', method: o.paymentMethod || o.meioPagamento }]
-        : []
+        : [],
+      couponCode: o.couponCode || null,
+      couponCommissionerName: o.couponCommissionerName || null,
+      couponCommissionerEmail: o.couponCommissionerEmail || null,
+      couponCommissionerPix: o.couponCommissionerPix || null,
+      couponCommissionPercent: o.couponCommissionPercent ?? null,
+      couponCommissionAmount: o.couponCommissionAmount ?? null,
+      commissionPaid: o.commissionPaid === true,
+      commissionPaidAt: o.commissionPaidAt || null,
+      orderId: o.orderId || null
     };
   }
 
@@ -2987,6 +2996,193 @@
     }).filter((m) => allowed.has(m.key));
   }
 
+  function commissionPayDayLocal(year, monthNum) {
+    const y = Number(year);
+    const m = Number(monthNum);
+    if (!y || !m || m < 1 || m > 12) return 30;
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return Math.min(30, last);
+  }
+
+  function isCommissionSale(sale) {
+    if (!sale || sale.channel !== 'loja') return false;
+    const amount = Number(sale.couponCommissionAmount);
+    if (!(amount > 0)) return false;
+    return String(sale.couponCommissionerEmail || '').includes('@');
+  }
+
+  function isCommissionPaidSale(sale) {
+    return !!(sale && (sale.commissionPaid === true || sale._commissionPaid === true));
+  }
+
+  /** Comissões a pagar no dia 30 — mesmos 3 meses do Flex. */
+  function aggregateCommissionsOwedByMonth(sales) {
+    const map = new Map();
+    (sales || []).forEach((s) => {
+      if (!isCommissionSale(s) || !s._ts) return;
+      const p = brDateParts(s._ts);
+      const key = `${p.year}-${p.monthNum}`;
+      const email = String(s.couponCommissionerEmail || '').trim().toLowerCase();
+      const amount = roundMoneyLocal(s.couponCommissionAmount);
+      const paid = isCommissionPaidSale(s);
+      if (!map.has(key)) {
+        map.set(key, {
+          key,
+          year: p.year,
+          monthNum: p.monthNum,
+          name: MONTH_LABELS[p.monthNum] || p.monthName,
+          payDay: commissionPayDayLocal(p.year, p.monthNum),
+          byEmail: new Map(),
+          owed: 0,
+          unpaid: 0,
+          count: 0
+        });
+      }
+      const month = map.get(key);
+      if (!month.byEmail.has(email)) {
+        month.byEmail.set(email, {
+          email,
+          name: String(s.couponCommissionerName || '').trim() || email,
+          pix: String(s.couponCommissionerPix || '').trim(),
+          count: 0,
+          paidCount: 0,
+          owed: 0,
+          unpaid: 0,
+          orderIds: []
+        });
+      }
+      const person = month.byEmail.get(email);
+      person.count += 1;
+      person.owed = roundMoneyLocal(person.owed + amount);
+      const oid = String(s.orderId || s.externalId || '');
+      if (oid) person.orderIds.push(oid);
+      if (paid) person.paidCount += 1;
+      else person.unpaid = roundMoneyLocal(person.unpaid + amount);
+      const nm = String(s.couponCommissionerName || '').trim();
+      if (nm) person.name = nm;
+      const pix = String(s.couponCommissionerPix || '').trim();
+      if (pix) person.pix = pix;
+      month.count += 1;
+      month.owed = roundMoneyLocal(month.owed + amount);
+      if (!paid) month.unpaid = roundMoneyLocal(month.unpaid + amount);
+    });
+    return Array.from(map.values())
+      .map((m) => {
+        const people = Array.from(m.byEmail.values())
+          .map((p) => ({
+            ...p,
+            allPaid: p.paidCount > 0 && p.paidCount === p.count,
+            partialPaid: p.paidCount > 0 && p.paidCount < p.count
+          }))
+          .sort((a, b) => b.unpaid - a.unpaid || a.name.localeCompare(b.name, 'pt-BR'));
+        const { byEmail, ...rest } = m;
+        return { ...rest, people };
+      })
+      .sort((a, b) => String(b.key).localeCompare(String(a.key)));
+  }
+
+  function commissionsOwedLastThreeMonths(sales) {
+    const now = brDateParts(Date.now());
+    const order = [0, -1, -2].map((delta) => {
+      const ym = shiftYearMonth(now.year, now.monthNum, delta);
+      return `${ym.year}-${ym.monthNum}`;
+    });
+    const allowed = new Set(order);
+    const byKey = new Map(aggregateCommissionsOwedByMonth(sales).map((m) => [m.key, m]));
+    return order.filter((k) => allowed.has(k)).map((key) => {
+      const hit = byKey.get(key);
+      if (hit) return hit;
+      const [year, monthNum] = key.split('-');
+      return {
+        key,
+        year,
+        monthNum,
+        name: MONTH_LABELS[monthNum] || monthNum,
+        payDay: commissionPayDayLocal(year, monthNum),
+        owed: 0,
+        unpaid: 0,
+        count: 0,
+        people: []
+      };
+    });
+  }
+
+  function renderCommissionsUnderFlex(sales) {
+    const months = commissionsOwedLastThreeMonths(sales);
+    const now = brDateParts(Date.now());
+    const currentKey = `${now.year}-${now.monthNum}`;
+    const thisMonth = months.find((m) => m.key === currentKey);
+    const unpaidTotal = months.reduce((n, m) => n + (Number(m.unpaid) || 0), 0);
+    const hasAny = months.some((m) => m.count > 0);
+    if (!hasAny && unpaidTotal <= 0) {
+      return `<div class="vendas-consol-comm-block" id="vendas-consol-comm-block">
+        <h4 class="vendas-consol-comm-title">Comissionados · dia 30</h4>
+        <p class="vendas-consol-flex-help">Nenhuma comissão de cupom nos últimos 3 meses.</p>
+      </div>`;
+    }
+    const cards = months.map((m) => {
+      const isCurrent = m.key === currentKey ? ' is-current' : '';
+      const yearNote = m.year !== now.year ? ` ${m.year}` : '';
+      const peopleRows = (m.people || []).map((p) => {
+        const rowClass = p.allPaid ? ' is-paid' : (p.partialPaid ? ' is-paid-partial' : '');
+        const chkTitle = p.allPaid
+          ? 'Desmarcar: volta ao a pagar do dia 30'
+          : 'Marcar: comissão paga via PIX';
+        const chkIndeterminate = p.partialPaid ? ' data-indeterminate="1"' : '';
+        const showAmt = p.allPaid ? p.owed : p.unpaid;
+        const pix = p.pix
+          ? `<span class="vendas-consol-comm-pix" title="PIX">${escapeHtml(p.pix)}</span>`
+          : '<span class="vendas-consol-comm-pix is-missing">sem PIX</span>';
+        return `<div class="vendas-consol-comm-row${rowClass}" role="row"
+            data-comm-year="${escapeHtml(String(m.year))}"
+            data-comm-month="${escapeHtml(String(m.monthNum))}"
+            data-comm-email="${escapeHtml(p.email)}">
+          <span class="vendas-consol-comm-act" role="cell">
+            <input type="checkbox" class="vendas-consol-comm-paid-check"
+              data-comm-paid="1"
+              ${p.allPaid ? 'checked' : ''}
+              ${chkIndeterminate}
+              title="${escapeHtml(chkTitle)}"
+              aria-label="${escapeHtml(chkTitle)}">
+          </span>
+          <span class="vendas-consol-comm-who" role="cell">
+            <strong>${escapeHtml(p.name)}</strong>
+            ${pix}
+          </span>
+          <span class="vendas-consol-comm-q" role="cell">${p.count}</span>
+          <span class="vendas-consol-comm-v" role="cell">${formatSalesBRL(showAmt)}</span>
+        </div>`;
+      }).join('');
+      const peopleTable = m.people.length
+        ? `<div class="vendas-consol-comm-table" role="table" aria-label="Comissionados ${escapeHtml(m.name)}">
+            <div class="vendas-consol-comm-row is-head" role="row">
+              <span class="vendas-consol-comm-act" role="columnheader">Pago</span>
+              <span class="vendas-consol-comm-who" role="columnheader">Comissionado</span>
+              <span class="vendas-consol-comm-q" role="columnheader">Qtd</span>
+              <span class="vendas-consol-comm-v" role="columnheader">A pagar</span>
+            </div>
+            ${peopleRows}
+          </div>`
+        : '<p class="vendas-consol-flex-help">Sem comissões neste mês.</p>';
+      return `<article class="vendas-consol-mtd-card vendas-consol-comm-card${isCurrent}">
+        <h4>${escapeHtml(m.name)}${escapeHtml(yearNote)} · dia ${m.payDay}</h4>
+        <p class="vendas-consol-mtd-count">${m.count} venda${m.count === 1 ? '' : 's'}</p>
+        <p class="vendas-consol-mtd-net">${formatSalesBRL(m.unpaid)}</p>
+        <p class="vendas-consol-flex-bonus">total ${formatSalesBRL(m.owed)}${m.unpaid < m.owed ? ` · pago ${formatSalesBRL(m.owed - m.unpaid)}` : ''}</p>
+        ${peopleTable}
+      </article>`;
+    }).join('');
+    const hintLine = thisMonth && thisMonth.unpaid > 0
+      ? `<p class="vendas-consol-comm-due">Este mês: pagar <strong>${formatSalesBRL(thisMonth.unpaid)}</strong> no dia ${thisMonth.payDay}.</p>`
+      : '';
+    return `<div class="vendas-consol-comm-block" id="vendas-consol-comm-block">
+      <h4 class="vendas-consol-comm-title">Comissionados · dia 30</h4>
+      <p class="vendas-consol-flex-help">Cupons com comissão da loja. Pagamento via PIX no dia 30 (ou último dia do mês). Marque <strong>Pago</strong> depois do PIX — some do a pagar.</p>
+      ${hintLine}
+      <div class="vendas-consol-mtd-grid">${cards}</div>
+    </div>`;
+  }
+
   function renderConsolidadoFlexOwed(sales) {
     const months = flexOwedLastThreeMonths(sales);
     const now = brDateParts(Date.now());
@@ -2995,9 +3191,14 @@
     const selfHint = thisMonth?.selfCount
       ? ` · eu ${thisMonth.selfCount}`
       : '';
+    const commMonths = commissionsOwedLastThreeMonths(sales);
+    const commThis = commMonths.find((m) => m.key === currentKey);
+    const commHint = commThis && commThis.unpaid > 0
+      ? ` · comiss. ${formatSalesBRL(commThis.unpaid)}`
+      : '';
     const hint = thisMonth
-      ? `${thisMonth.name} · ${thisMonth.count} · ${formatSalesBRL(thisMonth.owed)}${selfHint}`
-      : (months.length ? `${months[0].name} · ${months[0].count} · ${formatSalesBRL(months[0].owed)}` : '—');
+      ? `${thisMonth.name} · ${thisMonth.count} · ${formatSalesBRL(thisMonth.owed)}${selfHint}${commHint}`
+      : (months.length ? `${months[0].name} · ${months[0].count} · ${formatSalesBRL(months[0].owed)}${commHint}` : '—');
     const body = `<p class="vendas-consol-flex-help">Dias em que <strong>você</strong> entregou (sem turbo): marque “Eu entreguei” — some do a pagar à transportadora. Cancelada no ML <strong>continua</strong> no Flex (houve entrega); só some do caixa se não houver mediação ganha.</p>
       <div class="vendas-consol-mtd-grid">${months.map((m) => {
         const isCurrent = m.key === currentKey ? ' is-current' : '';
@@ -3058,7 +3259,8 @@
         <p class="vendas-consol-flex-bonus">bônus ML ${formatSalesBRL(m.bonus)} · líquido ${formatSalesBRL(m.net)}</p>
         ${daysFold}
       </article>`;
-      }).join('')}</div>`;
+      }).join('')}</div>
+      ${renderCommissionsUnderFlex(sales)}`;
     return `<details class="admin-fold vendas-consol-flex-fold" id="vendas-consol-flex-fold" data-fold-key="vendas-flex">
       <summary class="admin-fold-summary">
         <i class="fas fa-chevron-right admin-fold-chevron" aria-hidden="true"></i>
@@ -3083,6 +3285,40 @@
         m.net,
         formatFlexDaysWithQty(dayEntries)
       ]);
+    });
+    return rows;
+  }
+
+  function buildCommissionsOwedExportRows(sales) {
+    const rows = [['Mês', 'Dia pagamento', 'Comissionado', 'E-mail', 'PIX', 'Pedidos', 'Total', 'A pagar', 'Status']];
+    commissionsOwedLastThreeMonths(sales).forEach((m) => {
+      if (!(m.people || []).length) {
+        rows.push([
+          `${m.name} ${m.year}`,
+          m.payDay,
+          '—',
+          '—',
+          '—',
+          0,
+          0,
+          0,
+          'sem comissões'
+        ]);
+        return;
+      }
+      m.people.forEach((p) => {
+        rows.push([
+          `${m.name} ${m.year}`,
+          m.payDay,
+          p.name,
+          p.email,
+          p.pix || '',
+          p.count,
+          p.owed,
+          p.unpaid,
+          p.allPaid ? 'pago' : (p.partialPaid ? 'parcial' : 'a pagar')
+        ]);
+      });
     });
     return rows;
   }
@@ -3379,7 +3615,8 @@ ${worksheets}
       { name: 'Por dia sem', rows: buildSalesWhenExportRows(sales, 'weekday') },
       { name: 'Por dia mes', rows: buildSalesWhenExportRows(sales, 'monthday') },
       { name: 'Por mes ano', rows: buildSalesWhenExportRows(sales, 'month') },
-      { name: 'Flex a pagar', rows: buildFlexOwedExportRows(sales) }
+      { name: 'Flex a pagar', rows: buildFlexOwedExportRows(sales) },
+      { name: 'Comissionados dia 30', rows: buildCommissionsOwedExportRows(sales) }
     ]);
   }
 
@@ -3997,6 +4234,107 @@ ${worksheets}
     vendasFlexSelfWired = true;
   }
 
+  function patchCommissionPaidInCaches(ids, patch) {
+    const idSet = new Set((ids || []).map(String));
+    if (!idSet.size) return;
+    const apply = (s) => {
+      if (!s) return s;
+      const oid = String(s.orderId || s.externalId || '');
+      if (!idSet.has(oid)) return s;
+      return { ...s, ...patch, _commissionPaid: !!patch.commissionPaid };
+    };
+    if (Array.isArray(consolidatedSalesCache)) {
+      consolidatedSalesCache = consolidatedSalesCache.map(apply);
+    }
+  }
+
+  async function saveCommissionPaidMonth({ year, month, email, paid }) {
+    const token = sessionStorage.getItem(SESSION_KEY);
+    const base = apiBase();
+    if (!token || !base) throw new Error('Faça login no admin.');
+    const res = await fetch(`${base.replace(/\/$/, '')}/admin/orders/commission-paid`, {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({ year, month, email, paid }),
+      cache: 'no-store'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  let vendasCommissionPaidWired = false;
+  function wireVendasCommissionPaidControls() {
+    if (vendasCommissionPaidWired) return;
+    const root = document.getElementById('admin-tab-vendas');
+    if (!root) return;
+    const applyIndeterminate = () => {
+      root.querySelectorAll('.vendas-consol-comm-paid-check[data-indeterminate="1"]').forEach((el) => {
+        el.indeterminate = true;
+      });
+    };
+    const onToggle = async (chk) => {
+      const row = chk.closest('.vendas-consol-comm-row');
+      if (!row) return;
+      const year = row.getAttribute('data-comm-year');
+      const month = row.getAttribute('data-comm-month');
+      const email = row.getAttribute('data-comm-email');
+      const nextPaid = !!chk.checked;
+      chk.disabled = true;
+      try {
+        const data = await saveCommissionPaidMonth({
+          year,
+          month,
+          email,
+          paid: nextPaid
+        });
+        const patch = nextPaid
+          ? {
+            commissionPaid: true,
+            commissionPaidAt: new Date().toISOString()
+          }
+          : {
+            commissionPaid: false,
+            commissionPaidAt: null,
+            commissionPaidNote: null
+          };
+        patchCommissionPaidInCaches(data.ids || [], patch);
+        if (document.getElementById('admin-vendas-consolidado')
+          && !document.getElementById('admin-vendas-consolidado').hidden) {
+          applyConsolidadoCancelView(true);
+          applyIndeterminate();
+        }
+        const n = Number(data.updated || 0);
+        showStatus(
+          nextPaid
+            ? `Comissão marcada como paga (${n} pedido${n === 1 ? '' : 's'}).`
+            : `Comissão de volta no a pagar do dia 30 (${n} pedido${n === 1 ? '' : 's'}).`,
+          'success',
+          'vendas'
+        );
+      } catch (err) {
+        chk.checked = !nextPaid;
+        showStatus(err.message || 'Falha ao marcar comissão.', 'error', 'vendas');
+      } finally {
+        chk.disabled = false;
+      }
+    };
+    root.addEventListener('change', (ev) => {
+      const chk = ev.target.closest?.('input.vendas-consol-comm-paid-check[data-comm-paid]');
+      if (!chk) return;
+      onToggle(chk);
+    });
+    const obsTarget = document.getElementById('vendas-consol-folds') || root;
+    const mo = new MutationObserver(() => applyIndeterminate());
+    mo.observe(obsTarget, { childList: true, subtree: true });
+    applyIndeterminate();
+    vendasCommissionPaidWired = true;
+  }
+
   async function loadConsolidatedSales(preserveOpen) {
     const root = document.getElementById('vendas-consol-tree-root');
     const checked = document.getElementById('vendas-consol-checked-at');
@@ -4005,6 +4343,7 @@ ${worksheets}
     wireVendasCancelFilters();
     wireVendasMediationControls();
     wireVendasFlexSelfControls();
+    wireVendasCommissionPaidControls();
     root.innerHTML = '<p class="admin-meta">Carregando consolidado…</p>';
     try {
       await ensureSalesConfig();
