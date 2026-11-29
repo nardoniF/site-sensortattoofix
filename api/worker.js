@@ -100,6 +100,11 @@ import {
   matchesFlexSelfDay
 } from './marketplace-flex-self.js';
 import {
+  isCommissionOrder,
+  normalizeCommissionPaidPatch,
+  matchesCommissionMonth
+} from './commission-pay.js';
+import {
   CLICKS_CLOSED_MONTHS,
   CLICKS_TREE_DAYS_DEFAULT,
   clicksRetentionWindow,
@@ -5349,6 +5354,60 @@ async function handleAdminMarketplaceFlexSelfDay(request, env, origin) {
     month,
     day,
     selfDelivered: parsed.patch.flexSelfDelivered === true,
+    matched: targets.length,
+    updated,
+    ids
+  }, 200, origin);
+}
+
+/**
+ * Marca/limpa comissões de cupom pagas (mês BR + e-mail opcional).
+ * Body: { year, month, paid: true|false, email? }
+ */
+async function handleAdminCommissionPaid(request, env, origin) {
+  if (!(await isValidSession(env, bearerToken(request)))) {
+    return json({ error: 'Não autorizado.' }, 401, origin);
+  }
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    body = {};
+  }
+  const year = String(body.year || '').trim();
+  const month = String(body.month || body.monthNum || '').trim();
+  const emailFilter = String(body.email || body.commissionerEmail || '').trim().toLowerCase();
+  if (!year || !month) {
+    return json({ error: 'Informe year e month.' }, 400, origin);
+  }
+  const parsed = normalizeCommissionPaidPatch(body);
+  if (!parsed.ok) return json({ error: parsed.error }, 400, origin);
+
+  const orders = await listOrdersForAdmin(env);
+  const targets = (orders || []).filter((o) => {
+    if (!isCommissionOrder(o)) return false;
+    if (!matchesCommissionMonth(o, year, month, brDateParts)) return false;
+    if (emailFilter && String(o.couponCommissionerEmail || '').trim().toLowerCase() !== emailFilter) {
+      return false;
+    }
+    return true;
+  });
+
+  let updated = 0;
+  const ids = [];
+  for (const order of targets) {
+    const next = { ...order, ...parsed.patch };
+    await saveOrder(env, next);
+    updated += 1;
+    ids.push(String(next.orderId));
+  }
+
+  return json({
+    ok: true,
+    year,
+    month,
+    email: emailFilter || null,
+    paid: parsed.patch.commissionPaid === true,
     matched: targets.length,
     updated,
     ids
@@ -20730,6 +20789,9 @@ export default {
       }
       if (path === '/admin/marketplace/flex-self-day' && request.method === 'POST') {
         return handleAdminMarketplaceFlexSelfDay(request, env, origin);
+      }
+      if (path === '/admin/orders/commission-paid' && request.method === 'POST') {
+        return handleAdminCommissionPaid(request, env, origin);
       }
       if (path === '/admin/amz/sync' && (request.method === 'GET' || request.method === 'POST')) {
         return handleAdminAmzSync(request, env, origin);

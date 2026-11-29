@@ -6172,6 +6172,108 @@ body.admin-page.pedidos-login-only #pedidos-login {
 .vendas-consol-flex-card.is-current .vendas-consol-mtd-net {
     color: #ffd54f;
 }
+.vendas-consol-comm-block {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #2a2a2a;
+}
+.vendas-consol-comm-title {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #e8e8e8;
+}
+.vendas-consol-comm-due {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    color: #ffe082;
+}
+.vendas-consol-comm-card .vendas-consol-mtd-net {
+    color: #90caf9;
+}
+.vendas-consol-comm-card.is-current .vendas-consol-mtd-net {
+    color: #64b5f6;
+}
+.vendas-consol-comm-table {
+    margin-top: 8px;
+    display: grid;
+    gap: 2px;
+}
+.vendas-consol-comm-row {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) 2.2rem minmax(4rem, auto);
+    gap: 0 8px;
+    align-items: center;
+    font-size: 0.7rem;
+    color: #c8c8c8;
+    min-height: 1.5rem;
+}
+.vendas-consol-comm-row.is-head {
+    color: #9a9a9a;
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+}
+.vendas-consol-comm-act {
+    display: flex;
+    align-items: center;
+}
+.vendas-consol-comm-paid-check {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin: 0;
+    accent-color: #64b5f6;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.vendas-consol-comm-paid-check:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+.vendas-consol-comm-who {
+    text-align: left;
+    min-width: 0;
+    line-height: 1.25;
+}
+.vendas-consol-comm-who strong {
+    display: block;
+    font-weight: 600;
+    color: #ddd;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vendas-consol-comm-pix {
+    display: block;
+    font-size: 0.65rem;
+    color: #888;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vendas-consol-comm-pix.is-missing {
+    color: #e57373;
+}
+.vendas-consol-comm-q {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.vendas-consol-comm-v {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.vendas-consol-comm-row.is-paid .vendas-consol-comm-v {
+    color: #8bc34a;
+    text-decoration: line-through;
+    text-decoration-color: #555;
+}
+.vendas-consol-comm-row.is-paid-partial .vendas-consol-comm-who strong {
+    color: #ffe082;
+}
 .vendas-consol-mtd {
     border: 1px solid #2a2a2a;
     border-radius: 12px;

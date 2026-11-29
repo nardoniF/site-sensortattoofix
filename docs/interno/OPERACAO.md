@@ -125,6 +125,7 @@ Secrets: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`.
 - Custo configurável em Admin → Frete → "Custo Flex por envio".
 - Bônus ML calculado via `api/ml-settlement.js` (`mlFlexBonusFromCosts`).
 - Settlement versão 9 — fonte de frete: `senders[].cost` → repair → implícito → não resolvido.
+- No mesmo fold: **Comissionados · dia 30** (comissões de cupom da loja a pagar via PIX; marcar Pago após transferência).
 
 ---
 
