@@ -3962,14 +3962,24 @@ function labelPrintUrl(config, orderId) {
   return `${base}/imprimir-etiqueta.html?order=${encodeURIComponent(orderId)}`;
 }
 
+/**
+ * Format what the customer was/is charged. Never label foreign chargeAmount as R$.
+ * Prefer chargeAmount when set; else explicit value (e.g. Stripe amount_received); else ledger total.
+ */
 function formatOrderCharge(order, value) {
   const cur = String(order?.chargeCurrency || '').toUpperCase();
-  const amt = order.chargeAmount != null ? Number(order.chargeAmount) : Number(value ?? order.total);
+  const amt = order.chargeAmount != null
+    ? Number(order.chargeAmount)
+    : Number(value ?? order?.total);
+  if (!cur || cur === 'BRL') return formatBRL(amt);
+  // USD keeps the legacy "US$ x.xx" style used in Admin/customer copy.
   if (cur === 'USD') return `US$ ${Number(amt || 0).toFixed(2)}`;
-  if (cur === 'EUR') {
-    return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(Number(amt || 0));
+  try {
+    const locale = cur === 'EUR' ? 'it-IT' : 'pt-BR';
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: cur }).format(Number(amt || 0));
+  } catch (_) {
+    return `${cur} ${Number(amt || 0).toFixed(2)}`;
   }
-  return formatBRL(value ?? order?.total);
 }
 
 /** True when the customer is/was charged in a foreign currency (not BRL ledger). */
@@ -16080,7 +16090,8 @@ async function handlePaymentConfirmed(env, order, payment) {
     Pedido: order.orderId, Status: 'PAGO', Cliente: order.nome,
     'E-mail cliente': order.email, Telefone: order.telefone,
     Pagamento: order.pagamento || payment?.billingType || '—',
-    Valor: formatOrderCharge(order, value),
+    'Valor cobrado': formatOrderCharge(order, value),
+    ...(orderHasForeignCharge(order) ? { 'Livro BRL': formatBRL(order.total) } : {}),
     Endereço: order.endereco, Envio: order.shippingService,
     ...orderWatchEmailFields(order),
     ...orderCouponEmailFields(order),
