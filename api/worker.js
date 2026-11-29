@@ -3895,9 +3895,8 @@ function buildPendingConsultativeEmail(order, config, env, {
   includePixCode = false
 } = {}) {
   const copy = pendingRecoveryCopy(order, config, env, { paymentKind });
-  const total = (order.chargeCurrency === 'USD' || order.chargeCurrency === 'EUR') && order.chargeAmount != null
-    ? formatOrderCharge(order)
-    : formatBRL(order.total);
+  // Same formatter as Admin/customer receipts — GBP/PLN/SEK/NOK must not fall back to R$.
+  const total = formatOrderCharge(order);
   const copyPaste = order.pixCopyPaste || '';
   const qrImg = hasQrImage
     ? `<img src="cid:${PIX_QR_CID}" width="220" height="220" alt="QR Code PIX" style="display:block;margin:16px auto;border:1px solid #eee;border-radius:8px" />`
@@ -3975,7 +3974,14 @@ function formatOrderCharge(order, value) {
   // USD keeps the legacy "US$ x.xx" style used in Admin/customer copy.
   if (cur === 'USD') return `US$ ${Number(amt || 0).toFixed(2)}`;
   try {
-    const locale = cur === 'EUR' ? 'it-IT' : 'pt-BR';
+    const localeByCur = {
+      EUR: 'it-IT',
+      GBP: 'en-GB',
+      PLN: 'pl-PL',
+      SEK: 'sv-SE',
+      NOK: 'nb-NO'
+    };
+    const locale = localeByCur[cur] || 'en-US';
     return new Intl.NumberFormat(locale, { style: 'currency', currency: cur }).format(Number(amt || 0));
   } catch (_) {
     return `${cur} ${Number(amt || 0).toFixed(2)}`;
