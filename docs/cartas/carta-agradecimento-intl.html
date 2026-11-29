@@ -44,6 +44,22 @@
     }
     .toolbar .ghost { background: #333; color: #fff; }
     .toolbar .meta { color: #bbb; flex: 1; min-width: 180px; }
+    .lang-picker {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center;
+      padding: 4px 6px; border-radius: 8px; background: #2a2a2a;
+    }
+    .lang-picker .lang-label {
+      color: #999; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0 4px;
+    }
+    .lang-picker button {
+      padding: 6px 9px; min-width: 2.4em; border-radius: 5px;
+      background: #444; color: #eee; font-weight: 700; font-size: 12px;
+    }
+    .lang-picker button[aria-pressed="true"] {
+      background: #ffc107; color: #111;
+    }
+    .lang-picker button:hover { filter: brightness(1.08); }
 
     .sheet {
       width: 210mm;
@@ -372,6 +388,9 @@
   <div class="toolbar no-print">
     <button type="button" id="btn-print" data-i18n="btnPrint">Print letter</button>
     <button type="button" class="ghost" id="btn-template" data-i18n="btnTemplate">Show template placeholders</button>
+    <div class="lang-picker" id="letter-lang-picker" role="group" aria-label="Letter language">
+      <span class="lang-label">Idioma</span>
+    </div>
     <span class="meta" id="toolbar-meta">Template mode — open from an order to fill variables</span>
     <a class="ghost" href="../admin.html">Admin</a>
     <a class="ghost" href="../documentacao.html" data-i18n="btnDocs">Docs</a>
@@ -495,11 +514,17 @@
   const meta = document.getElementById('toolbar-meta');
   const params = new URLSearchParams(location.search);
   const orderId = (params.get('order') || params.get('pedido') || '').trim();
-  const langOverride = (params.get('lang') || params.get('locale') || '').trim().toLowerCase();
+  let langOverride = (params.get('lang') || params.get('locale') || '').trim().toLowerCase();
   const addonSmartband = params.get('addon') === 'smartband';
   const forModelOverride = (params.get('for') || params.get('modelo') || '').trim();
   const bootstrap = window.CONFIG_BOOTSTRAP || {};
   let letterLocale = 'en';
+  let userLangChoice = null;
+  let loadedOrder = null;
+  let loadedSlots = null;
+  let loadedConfig = null;
+  const LANG_STORAGE_PREFIX = 'stf_letter_lang:';
+  const LANG_ORDER = ['pt', 'en', 'it', 'de', 'es', 'fr', 'nl', 'pl', 'sl', 'sv', 'no', 'fi'];
   const L = () => window.STF_ORDER_LETTERS;
 
   const LETTER_COPY = {
@@ -684,17 +709,41 @@
     FI: 'fi'
   };
 
+  function storedLangForOrder() {
+    if (!orderId) return '';
+    try {
+      return String(sessionStorage.getItem(LANG_STORAGE_PREFIX + orderId) || '').toLowerCase();
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function persistLangChoice(locale) {
+    const lang = LETTER_COPY[locale] ? locale : 'en';
+    userLangChoice = lang;
+    langOverride = lang;
+    if (orderId) {
+      try { sessionStorage.setItem(LANG_STORAGE_PREFIX + orderId, lang); } catch (_) { /* ignore */ }
+    }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) { /* ignore */ }
+  }
+
   function resolveLetterLocale(order) {
+    // Escolha manual (seletor) / URL / sessão do pedido — depois país de entrega.
+    if (userLangChoice && LETTER_COPY[userLangChoice]) return userLangChoice;
     if (langOverride && LETTER_COPY[langOverride]) return langOverride;
+    const stored = storedLangForOrder();
+    if (stored && LETTER_COPY[stored]) return stored;
     const checkout = String(order?.checkoutLocale || '').toLowerCase().split(/[-_]/)[0];
     const country = String(order?.paisCode || '').toUpperCase();
     const fromCountry = LETTER_COUNTRY_LANG[country];
-    // Destino com idioma próprio (ex.: PT→pt): não deixar o EN genérico do .com ganhar.
-    if (fromCountry && LETTER_COPY[fromCountry] && (!checkout || checkout === 'en')) {
-      return fromCountry;
-    }
-    if (checkout && LETTER_COPY[checkout]) return checkout;
+    // Default: país de entrega (IT→it…). Pedido WhatsApp no Admin PT não força PT.
     if (fromCountry && LETTER_COPY[fromCountry]) return fromCountry;
+    if (checkout && LETTER_COPY[checkout]) return checkout;
     return 'en';
   }
 
@@ -709,6 +758,86 @@
       if (HTML_I18N_KEYS.has(key)) el.innerHTML = text;
       else el.textContent = text;
     });
+    syncLangPicker();
+  }
+
+  function availableLetterLocales() {
+    const keys = Object.keys(LETTER_COPY).filter((k) => LETTER_COPY[k] && typeof LETTER_COPY[k] === 'object');
+    return LANG_ORDER.filter((k) => keys.includes(k)).concat(keys.filter((k) => !LANG_ORDER.includes(k)));
+  }
+
+  function syncLangPicker() {
+    const root = document.getElementById('letter-lang-picker');
+    if (!root) return;
+    root.querySelectorAll('button[data-lang]').forEach((btn) => {
+      const on = btn.getAttribute('data-lang') === letterLocale;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function buildLangPicker() {
+    const root = document.getElementById('letter-lang-picker');
+    if (!root) return;
+    root.querySelectorAll('button[data-lang]').forEach((b) => b.remove());
+    availableLetterLocales().forEach((lang) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-lang', lang);
+      btn.textContent = lang.toUpperCase();
+      btn.title = 'Imprimir carta em ' + lang.toUpperCase();
+      btn.addEventListener('click', () => setLetterLanguage(lang, { manual: true }));
+      root.appendChild(btn);
+    });
+    syncLangPicker();
+  }
+
+  function updateToolbarMeta() {
+    if (!loadedOrder || !loadedSlots) {
+      meta.textContent = letterToolbarMsg('toolbarTemplate');
+      return;
+    }
+    const letters = L();
+    const summary = letters ? letters.summarizeSlots(loadedSlots) : '';
+    if (loadedSlots.length > 1) {
+      meta.textContent = letterToolbarMsg('toolbarFilledMulti', {
+        id: loadedOrder.orderId,
+        lang: letterLocale.toUpperCase(),
+        count: String(loadedSlots.length),
+        summary
+      });
+      return;
+    }
+    const slot = loadedSlots[0];
+    const row = letters ? letters.findCatalogRow(loadedConfig?.smartwatchCatalog, slot.model) : null;
+    const profile = letters ? letters.lensProfileFor(row, slot.kind) : null;
+    meta.textContent = letterToolbarMsg('toolbarFilled', {
+      id: loadedOrder.orderId,
+      lang: letterLocale.toUpperCase()
+    }) + (profile ? ` · ${profile.kind} · ${profile.widthMm}×${profile.heightMm} mm` : '');
+  }
+
+  function refreshFilledLetters() {
+    if (!loadedOrder || !loadedSlots || !lettersRoot) {
+      updateToolbarMeta();
+      return;
+    }
+    const sheets = lettersRoot.querySelectorAll('.sheet');
+    if (!sheets.length) {
+      renderLetterSheets(loadedOrder, loadedSlots, loadedConfig || {});
+    } else {
+      sheets.forEach((sheet, i) => {
+        const slot = loadedSlots[i] || loadedSlots[0];
+        if (slot) fillLetterSheet(sheet, loadedOrder, slot, loadedConfig || {});
+      });
+    }
+    updateToolbarMeta();
+  }
+
+  function setLetterLanguage(locale, opts) {
+    const lang = LETTER_COPY[locale] ? locale : 'en';
+    if (opts && opts.manual) persistLangChoice(lang);
+    applyLetterLocale(lang);
+    refreshFilledLetters();
   }
 
   function letterToolbarMsg(key, vars) {
@@ -1052,7 +1181,6 @@
       if (cfgRes.ok) config = await cfgRes.json();
     } catch (_) { /* ignore */ }
 
-    applyLetterLocale(resolveLetterLocale(o));
     const letters = L();
     if (!letters) {
       showTemplate('order-letters.js não carregou.');
@@ -1076,30 +1204,34 @@
       if (!Number.isNaN(idx) && slots[idx]) slots = [slots[idx]];
     }
 
+    loadedOrder = o;
+    loadedSlots = slots;
+    loadedConfig = config;
+    applyLetterLocale(resolveLetterLocale(o));
     renderLetterSheets(o, slots, config);
-
-    const summary = letters.summarizeSlots(slots);
-    if (slots.length > 1) {
-      meta.textContent = letterToolbarMsg('toolbarFilledMulti', {
-        id: o.orderId,
-        lang: letterLocale.toUpperCase(),
-        count: String(slots.length),
-        summary
-      });
-    } else {
-      const slot = slots[0];
-      const row = letters.findCatalogRow(config.smartwatchCatalog, slot.model);
-      const profile = letters.lensProfileFor(row, slot.kind);
-      meta.textContent = letterToolbarMsg('toolbarFilled', { id: o.orderId, lang: letterLocale.toUpperCase() })
-        + ` · ${profile.kind} · ${profile.widthMm}×${profile.heightMm} mm`;
-    }
+    updateToolbarMeta();
   }
 
-  document.getElementById('btn-print').addEventListener('click', () => window.print());
-  document.getElementById('btn-template').addEventListener('click', () => showTemplate());
+  document.getElementById('btn-print').addEventListener('click', () => {
+    // Garante que o idioma do seletor está no DOM antes do diálogo de impressão.
+    applyLetterLocale(letterLocale);
+    if (loadedOrder) refreshFilledLetters();
+    window.print();
+  });
+  document.getElementById('btn-template').addEventListener('click', () => {
+    loadedOrder = null;
+    loadedSlots = null;
+    loadedConfig = null;
+    showTemplate();
+  });
+  window.addEventListener('beforeprint', () => {
+    applyLetterLocale(letterLocale);
+    if (loadedOrder) refreshFilledLetters();
+  });
 
   async function boot() {
     await ensureLetterLocales();
+    buildLangPicker();
     if (orderId) {
       try {
         await loadOrder(orderId);
@@ -1108,7 +1240,10 @@
       }
       return;
     }
-    applyLetterLocale(langOverride && LETTER_COPY[langOverride] ? langOverride : 'en');
+    const initial = (langOverride && LETTER_COPY[langOverride])
+      ? langOverride
+      : (storedLangForOrder() && LETTER_COPY[storedLangForOrder()] ? storedLangForOrder() : 'en');
+    applyLetterLocale(initial);
     showTemplate();
   }
   boot();
