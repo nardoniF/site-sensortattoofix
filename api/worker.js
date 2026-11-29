@@ -20551,6 +20551,10 @@ async function parseManualOrderPayload(env, body) {
   const frete = Number(freteInput.toFixed(2));
   const pais = String(body.pais || 'Brasil').trim().slice(0, 80);
   const paisCode = String(body.paisCode || (/^(br|brasil|brazil)$/i.test(pais) ? 'BR' : 'OTHER')).trim().toUpperCase().slice(0, 8);
+  // Idioma do pedido/carta segue o país de entrega — não a UI PT do Admin.
+  const fromBodyLocale = String(body.checkoutLocale || body.locale || '').toLowerCase().split(/[-_]/)[0];
+  const fromCountryLocale = localeFromCountryCode(paisCode) || localeFromCountryCode(pais);
+  const checkoutLocale = normalizePromoLocale(fromBodyLocale || fromCountryLocale || 'pt');
   const customerAddress = customer?.address || {};
   const endereco = [
     [body.rua || customerAddress.rua, body.numero || customerAddress.numero].filter(Boolean).join(', '),
@@ -20599,7 +20603,7 @@ async function parseManualOrderPayload(env, body) {
       shippingProvider: 'manual',
       shippingMethodId: 'manual',
       correiosTrackingCode: String(body.trackingCode || '').trim().toUpperCase().slice(0, 40),
-      checkoutLocale: 'pt'
+      checkoutLocale
     }
   };
 }
