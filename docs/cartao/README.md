@@ -1,23 +1,36 @@
-# Cartão de visita — Sensor TattooFix (gráfica)
+# Cartão de visita — Sensor TattooFix
 
-## Arquivo para enviar
+Material de impressão oficial do cartão (frente + verso). Guardado aqui para reimpressões e envio à gráfica sem refazer a arte.
 
-**`Cartao_Sensor_TattooFix_GRAFICA_PDFX1a.pdf`**
+## Arquivo para enviar à gráfica
 
-### Requisitos da gráfica (atendidos)
+**[`Cartao_Sensor_TattooFix_GRAFICA_PDFX1a.pdf`](./Cartao_Sensor_TattooFix_GRAFICA_PDFX1a.pdf)**
 
-| Requisito | Como está no arquivo |
+| Spec | Valor |
 |---|---|
-| **CMYK** (nunca RGB) | Imagens em `/DeviceCMYK` · PDF/X-1a · OutputIntent FOGRA39 |
-| **300 DPI** | 1120×670 px na página com sangria (= 300 dpi) |
-| **Fontes em curvas** | Nenhuma fonte no PDF — textos já rasterizados na arte (a gráfica não precisa instalar fontes) |
-| Sangria | **3 mm** · TrimBox 88,9 × 50,8 mm · página 94,9 × 56,8 mm |
+| Padrão | PDF/X-1a:2001 |
+| Cores | CMYK (`/DeviceCMYK`) · OutputIntent FOGRA39 — **nunca RGB** |
+| Resolução | **300 DPI** |
+| Fontes | Nenhuma no PDF (textos já rasterizados = curvas/contornos) |
+| Corte (TrimBox) | 88,9 × 50,8 mm (3,5" × 2") |
+| Sangria | **3 mm** → página 94,9 × 56,8 mm |
+| Páginas | 1 = frente · 2 = verso |
 
-### Páginas
+## Conteúdo das faces
 
-1. Frente  
-2. Verso  
+- **Frente:** logo Sensor TattooFix, slogan *A paz entre a tinta e o silício*, foto braço tatuado + smartwatch.
+- **Verso:** frase *Lente óptica que devolve as funções do seu smartwatch na pele tatuada*; QR site oficial + QR `@sensortattoofix`.
 
-### Auxiliares (também CMYK)
+## Auxiliares (CMYK, mesma arte)
 
-- `frente-sangria-cmyk.tif` / `verso-sangria-cmyk.tif` — mesmas faces + sangria 3 mm, 300 dpi, FOGRA39
+- [`frente-sangria-cmyk.tif`](./frente-sangria-cmyk.tif) / [`verso-sangria-cmyk.tif`](./verso-sangria-cmyk.tif) — faces separadas + sangria 3 mm, se a gráfica pedir TIFF.
+
+## Quando usar
+
+- Reimprimir cartões de visita / networking
+- Enviar arte pronta à gráfica (já com sangria e PDF/X-1a)
+- Referência visual do branding impresso (frente/verso)
+
+## Se a gráfica pedir outra sangria
+
+O PDF atual usa **3 mm**. Se pedirem **5 mm**, regenerar a partir da arte-mestre (não esticar este PDF).
