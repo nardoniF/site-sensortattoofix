@@ -1,15 +1,30 @@
-# Cartão Sensor TattooFix
+# Cartão de visita — Sensor TattooFix (gráfica)
 
-## Verso (atualizado)
+## Arquivo para enviar à gráfica
 
-No verso, o logo + nome foram trocados pela frase:
+**`Cartao_Sensor_TattooFix_GRAFICA_PDFX1a.pdf`**
 
-> Lente óptica que devolve as funções do seu smartwatch na pele tatu
+| Spec | Valor |
+|---|---|
+| Formato | PDF/X-1a:2001 |
+| Perfil | FOGRA39 (ISO Coated v2) |
+| Páginas | 1 = frente · 2 = verso |
+| Corte (TrimBox) | 88,9 × 50,8 mm (3,5" × 2") |
+| Sangria (BleedBox) | **3 mm** em todos os lados → página 94,9 × 56,8 mm |
+| Resolução efetiva | ~366 dpi na área de corte (pixels nativos da arte) |
+| Cor | CMYK (conversão via FOGRA39; arte original RGB preservada em conteúdo) |
 
-Os QR codes (**SITE OFICIAL** e **@sensortattoofix**) permanecem iguais ao original.
+A arte **não foi redesenhada**: frente e verso vieram do mockup enviado; a sangria foi feita estendendo os pixels da borda (fundo preto / brilhos) para fora da linha de corte.
+
+## Arquivos auxiliares
 
 | Arquivo | Uso |
 |---|---|
-| `Cartao_Sensor_TattooFix_verso_atualizado.pdf` | Frente + verso (impressão, 252×144 pt) |
-| `verso-lente-optica.png` | Só o verso (alta resolução) |
-| `verso-lente-optica-720.png` | Só o verso (720×400, tamanho do asset original) |
+| `frente-print-master.png` / `verso-print-master.png` | Arte na área de corte (RGB, 1280×732) |
+| `frente-sangria-cmyk.tif` / `verso-sangria-cmyk.tif` | Mesma arte + sangria 3 mm, CMYK FOGRA39 (se a gráfica preferir TIFF) |
+
+## Observações para a gráfica
+
+- Manter **TrimBox** / **BleedBox** do PDF.
+- Não adicionar margem branca; o preto e os brilhos dourados já avançam 3 mm além do corte.
+- Se pedirem sangria de 5 mm em vez de 3 mm, avisar para regenerar o PDF.
