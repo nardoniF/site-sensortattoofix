@@ -1,30 +1,23 @@
 # Cartão de visita — Sensor TattooFix (gráfica)
 
-## Arquivo para enviar à gráfica
+## Arquivo para enviar
 
 **`Cartao_Sensor_TattooFix_GRAFICA_PDFX1a.pdf`**
 
-| Spec | Valor |
+### Requisitos da gráfica (atendidos)
+
+| Requisito | Como está no arquivo |
 |---|---|
-| Formato | PDF/X-1a:2001 |
-| Perfil | FOGRA39 (ISO Coated v2) |
-| Páginas | 1 = frente · 2 = verso |
-| Corte (TrimBox) | 88,9 × 50,8 mm (3,5" × 2") |
-| Sangria (BleedBox) | **3 mm** em todos os lados → página 94,9 × 56,8 mm |
-| Resolução efetiva | ~366 dpi na área de corte (pixels nativos da arte) |
-| Cor | CMYK (conversão via FOGRA39; arte original RGB preservada em conteúdo) |
+| **CMYK** (nunca RGB) | Imagens em `/DeviceCMYK` · PDF/X-1a · OutputIntent FOGRA39 |
+| **300 DPI** | 1120×670 px na página com sangria (= 300 dpi) |
+| **Fontes em curvas** | Nenhuma fonte no PDF — textos já rasterizados na arte (a gráfica não precisa instalar fontes) |
+| Sangria | **3 mm** · TrimBox 88,9 × 50,8 mm · página 94,9 × 56,8 mm |
 
-A arte **não foi redesenhada**: frente e verso vieram do mockup enviado; a sangria foi feita estendendo os pixels da borda (fundo preto / brilhos) para fora da linha de corte.
+### Páginas
 
-## Arquivos auxiliares
+1. Frente  
+2. Verso  
 
-| Arquivo | Uso |
-|---|---|
-| `frente-print-master.png` / `verso-print-master.png` | Arte na área de corte (RGB, 1280×732) |
-| `frente-sangria-cmyk.tif` / `verso-sangria-cmyk.tif` | Mesma arte + sangria 3 mm, CMYK FOGRA39 (se a gráfica preferir TIFF) |
+### Auxiliares (também CMYK)
 
-## Observações para a gráfica
-
-- Manter **TrimBox** / **BleedBox** do PDF.
-- Não adicionar margem branca; o preto e os brilhos dourados já avançam 3 mm além do corte.
-- Se pedirem sangria de 5 mm em vez de 3 mm, avisar para regenerar o PDF.
+- `frente-sangria-cmyk.tif` / `verso-sangria-cmyk.tif` — mesmas faces + sangria 3 mm, 300 dpi, FOGRA39
