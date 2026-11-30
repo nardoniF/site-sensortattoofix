@@ -16,6 +16,7 @@ Versão para o repositório (espelho de [documentacao.html](../documentacao.html
 | Admin | /admin.html |
 | Pedidos | /pedidos.html |
 | Documentação | /documentacao.html |
+| Cartão de visita (gráfica) | [docs/cartao/](../cartao/) — PDF/X-1a CMYK 300 dpi |
 | GitHub | https://github.com/nardoniF/site-sensortattoofix |
 
 Login admin/pedidos: `admin` + secret `ADMIN_PASSWORD` (mín. 16 caracteres — ver rotação abaixo).
