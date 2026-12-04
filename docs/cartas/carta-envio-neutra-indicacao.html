@@ -40,6 +40,22 @@
       font: inherit; padding: 7px 10px; border-radius: 6px; border: 1px solid #444;
       background: #1a1a1a; color: #fff; min-width: 180px;
     }
+    .lang-picker {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center;
+      padding: 4px 6px; border-radius: 8px; background: #2a2a2a;
+    }
+    .lang-picker .lang-label {
+      color: #999; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0 4px;
+    }
+    .lang-picker button {
+      padding: 6px 9px; min-width: 2.4em; border-radius: 5px;
+      background: #444; color: #eee; font-weight: 700; font-size: 12px;
+    }
+    .lang-picker button[aria-pressed="true"] {
+      background: var(--accent); color: #111;
+    }
+    .lang-picker button:hover { filter: brightness(1.08); }
 
     .sheet {
       width: 210mm;
@@ -98,6 +114,15 @@
     }
     ul li { margin-bottom: 5px; }
 
+    .obs {
+      margin: 16px 0 14px;
+      padding: 12px 14px;
+      background: #faf7f0;
+      border-left: 3px solid var(--accent);
+    }
+    .obs h2 { margin-top: 0; }
+    .obs p { margin-bottom: 0; }
+
     .sign {
       margin-top: 22px;
       padding-top: 14px;
@@ -110,10 +135,13 @@
 </head>
 <body>
   <div class="toolbar no-print">
-    <span class="meta">Carta <strong>neutra</strong> — quem talvez não tenha o problema (indicação / parceria)</span>
-    <label>Nome <input type="text" id="nome" placeholder="Nome da pessoa" autocomplete="name"></label>
-    <button type="button" id="btn-print">Imprimir</button>
-    <a class="ghost" href="../../admin.html#documentacao">Voltar ao Admin</a>
+    <span class="meta" data-i18n="toolbarMeta">Carta <strong>neutra</strong> — quem talvez não tenha o problema (indicação / parceria)</span>
+    <div class="lang-picker" id="letter-lang-picker" role="group" aria-label="Idioma da carta">
+      <span class="lang-label" data-i18n="langLabel">Idioma</span>
+    </div>
+    <label><span data-i18n="labelName">Nome</span> <input type="text" id="nome" placeholder="Nome da pessoa" autocomplete="name" data-i18n-placeholder="namePlaceholder"></label>
+    <button type="button" id="btn-print" data-i18n="btnPrint">Imprimir</button>
+    <a class="ghost" href="../../admin.html#documentacao" data-i18n="btnAdmin">Voltar ao Admin</a>
   </div>
 
   <article class="sheet" id="carta">
@@ -121,77 +149,228 @@
       <img src="../../images/brand/logo.jpg" alt="Sensor TattooFix">
       <div>
         <h1>SENSOR<span>TATTOOFIX</span></h1>
-        <p>Carta de apresentação — envio gratuito</p>
+        <p data-i18n="brandTagline">Carta de apresentação — envio gratuito</p>
       </div>
     </header>
 
-    <p class="greeting">Olá, <span class="ph" data-ph="nome">[Nome da Pessoa]</span>! Tudo bem?</p>
+    <p class="greeting"><span data-i18n="greetingHi">Olá,</span> <span class="ph" data-ph="nome">[Nome da Pessoa]</span><span data-i18n="greetingTail">! Tudo bem?</span></p>
 
-    <p>
+    <p data-i18n="intro">
       Admiramos muito o seu trabalho e a forma como você se conecta com a sua audiência.
       Por isso, tomamos a liberdade de enviar este presente para você conhecer de perto o nosso projeto.
     </p>
 
-    <h2>O que é a Sensor TattooFix?</h2>
-    <p>
+    <h2 data-i18n="whatTitle">O que é a Sensor TattooFix?</h2>
+    <p data-i18n="problem">
       Muitas pessoas tatuadas no pulso enfrentam um problema pouco falado, mas muito frustrante:
       os sensores ópticos dos smartwatches não conseguem ler os dados através da tinta da tatuagem —
       o relógio trava, pede senha o tempo todo ou falha no monitoramento de treinos e saúde.
     </p>
-    <p>
+    <p data-i18n="solution">
       A Sensor TattooFix nasceu para resolver exatamente isso.
       Desenvolvemos uma lente óptica que permite a leitura normal dos sensores do smartwatch sobre qualquer tatuagem:
     </p>
 
     <ul>
-      <li>Compatível com qualquer marca, modelo e tamanho de smartwatch;</li>
-      <li>Resistente à água, ao suor e ao uso diário;</li>
-      <li>Alta durabilidade para ficar fixa no relógio no dia a dia (uma vez removida, ela não deve ser reaplicada).</li>
+      <li data-i18n="bullet1">Compatível com qualquer marca, modelo e tamanho de smartwatch;</li>
+      <li data-i18n="bullet2">Resistente à água, ao suor e ao uso diário;</li>
+      <li data-i18n="bullet3">Alta durabilidade para ficar fixa no relógio no dia a dia (uma vez removida, ela não deve ser reaplicada).</li>
     </ul>
 
-    <p>
+    <p data-i18n="partnership">
       Enviamos este kit em tom de parceria e amizade. Se você passa por isso, aqui está a solução.
       Se não acontece com você, e caso conheça algum amigo, familiar ou seguidor tatuado que sofre com o smartwatch falhando no pulso,
       fique totalmente à vontade para presentear ou testar junto com essa pessoa.
     </p>
 
-    <p>
+    <p data-i18n="share">
       E, claro, se depois de ver funcionando na prática você sentir vontade de comentar sobre a solução ou mostrar no seu perfil,
       será uma honra imensa para nós — <strong>sem nenhuma obrigação</strong>, apenas como uma dica útil para quem precisa.
     </p>
 
-    <p>Muito obrigado pela atenção e conte sempre com a gente.</p>
+    <div class="obs">
+      <h2 data-i18n="obsTitle">Observação sobre as lentes</h2>
+      <p data-i18n="obsBody">
+        Ideal usar a lente <strong>mais grossa</strong>. Se o carregador der problema, use a <strong>mais fina</strong>.
+        Em Garmin, a grossa pode não encostar nos pinos (depende do carregador).
+        No Apple Watch, a grossa pode atrapalhar a indução.
+      </p>
+    </div>
+
+    <p data-i18n="thanks">Muito obrigado pela atenção e conte sempre com a gente.</p>
 
     <div class="sign">
-      <p>Um grande abraço,</p>
+      <p data-i18n="signClose">Um grande abraço,</p>
       <p class="name">Fábio Nardoni</p>
-      <p class="role">Fundador — Sensor TattooFix</p>
+      <p class="role" data-i18n="signRole">Fundador — Sensor TattooFix</p>
       <p class="links">
-        Site: sensortattoofix.com.br<br>
+        <span data-i18n="labelSite">Site</span>: sensortattoofix.com.br<br>
         Instagram: @sensortattoofix
       </p>
     </div>
   </article>
 
   <script>
-    (function () {
-      var input = document.getElementById('nome');
-      var ph = document.querySelector('[data-ph="nome"]');
-      var params = new URLSearchParams(location.search);
-      var fromUrl = (params.get('nome') || params.get('name') || '').trim();
-      if (fromUrl) input.value = fromUrl;
+(function () {
+  var LANG_ORDER = ['pt', 'en', 'it'];
+  var HTML_KEYS = new Set(['toolbarMeta', 'intro', 'problem', 'solution', 'partnership', 'share', 'obsBody', 'thanks']);
+  var COPY = {
+    pt: {
+      langLabel: 'Idioma',
+      toolbarMeta: 'Carta <strong>neutra</strong> — quem talvez não tenha o problema (indicação / parceria)',
+      labelName: 'Nome',
+      namePlaceholder: 'Nome da pessoa',
+      nameFallback: '[Nome da Pessoa]',
+      btnPrint: 'Imprimir',
+      btnAdmin: 'Voltar ao Admin',
+      brandTagline: 'Carta de apresentação — envio gratuito',
+      greetingHi: 'Olá,',
+      greetingTail: '! Tudo bem?',
+      intro: 'Admiramos muito o seu trabalho e a forma como você se conecta com a sua audiência. Por isso, tomamos a liberdade de enviar este presente para você conhecer de perto o nosso projeto.',
+      whatTitle: 'O que é a Sensor TattooFix?',
+      problem: 'Muitas pessoas tatuadas no pulso enfrentam um problema pouco falado, mas muito frustrante: os sensores ópticos dos smartwatches não conseguem ler os dados através da tinta da tatuagem — o relógio trava, pede senha o tempo todo ou falha no monitoramento de treinos e saúde.',
+      solution: 'A Sensor TattooFix nasceu para resolver exatamente isso. Desenvolvemos uma lente óptica que permite a leitura normal dos sensores do smartwatch sobre qualquer tatuagem:',
+      bullet1: 'Compatível com qualquer marca, modelo e tamanho de smartwatch;',
+      bullet2: 'Resistente à água, ao suor e ao uso diário;',
+      bullet3: 'Alta durabilidade para ficar fixa no relógio no dia a dia (uma vez removida, ela não deve ser reaplicada).',
+      partnership: 'Enviamos este kit em tom de parceria e amizade. Se você passa por isso, aqui está a solução. Se não acontece com você, e caso conheça algum amigo, familiar ou seguidor tatuado que sofre com o smartwatch falhando no pulso, fique totalmente à vontade para presentear ou testar junto com essa pessoa.',
+      share: 'E, claro, se depois de ver funcionando na prática você sentir vontade de comentar sobre a solução ou mostrar no seu perfil, será uma honra imensa para nós — <strong>sem nenhuma obrigação</strong>, apenas como uma dica útil para quem precisa.',
+      obsTitle: 'Observação sobre as lentes',
+      obsBody: 'Ideal usar a lente <strong>mais grossa</strong>. Se o carregador der problema, use a <strong>mais fina</strong>. Em Garmin, a grossa pode não encostar nos pinos (depende do carregador). No Apple Watch, a grossa pode atrapalhar a indução.',
+      thanks: 'Muito obrigado pela atenção e conte sempre com a gente.',
+      signClose: 'Um grande abraço,',
+      signRole: 'Fundador — Sensor TattooFix',
+      labelSite: 'Site'
+    },
+    en: {
+      langLabel: 'Language',
+      toolbarMeta: '<strong>Neutral</strong> letter — for someone who may not have the problem (referral / partnership)',
+      labelName: 'Name',
+      namePlaceholder: 'Person\'s name',
+      nameFallback: '[Person\'s Name]',
+      btnPrint: 'Print',
+      btnAdmin: 'Back to Admin',
+      brandTagline: 'Introduction letter — complimentary shipment',
+      greetingHi: 'Hi',
+      greetingTail: '! How are you?',
+      intro: 'We really admire your work and the way you connect with your audience. That is why we took the liberty of sending you this gift so you can get to know our project up close.',
+      whatTitle: 'What is Sensor TattooFix?',
+      problem: 'Many people with wrist tattoos face a little-talked-about but very frustrating problem: optical smartwatch sensors cannot read data through tattoo ink — the watch locks up, keeps asking for a passcode, or fails at workout and health tracking.',
+      solution: 'Sensor TattooFix was created to solve exactly that. We developed an optical lens that lets smartwatch sensors read normally again over any tattoo:',
+      bullet1: 'Compatible with any smartwatch brand, model, and size;',
+      bullet2: 'Resistant to water, sweat, and daily use;',
+      bullet3: 'High durability so it stays fixed on the watch day to day (once removed, it should not be reapplied).',
+      partnership: 'We are sending this kit in a spirit of partnership and friendship. If this happens to you, here is the solution. If it does not, and you know a tattooed friend, family member, or follower whose smartwatch fails on the wrist, feel completely free to gift it or try it together.',
+      share: 'And of course, if after seeing it work in practice you feel like mentioning the solution or showing it on your profile, it would be a huge honor for us — <strong>with no obligation at all</strong>, just as a useful tip for anyone who needs it.',
+      obsTitle: 'Note about the lenses',
+      obsBody: 'Ideally start with the <strong>thicker</strong> lens. If the charger has trouble, switch to the <strong>thinner</strong> one. On Garmin, the thicker lens may not contact the pins (depends on the charger). On Apple Watch, the thicker lens can interfere with inductive charging.',
+      thanks: 'Thank you so much for your time, and count on us anytime.',
+      signClose: 'Warm regards,',
+      signRole: 'Founder — Sensor TattooFix',
+      labelSite: 'Website'
+    },
+    it: {
+      langLabel: 'Lingua',
+      toolbarMeta: 'Lettera <strong>neutra</strong> — per chi forse non ha il problema (indicazione / partnership)',
+      labelName: 'Nome',
+      namePlaceholder: 'Nome della persona',
+      nameFallback: '[Nome della persona]',
+      btnPrint: 'Stampa',
+      btnAdmin: 'Torna all\'Admin',
+      brandTagline: 'Lettera di presentazione — invio gratuito',
+      greetingHi: 'Ciao',
+      greetingTail: '! Come stai?',
+      intro: 'Ammiriamo molto il tuo lavoro e il modo in cui ti connetti con il tuo pubblico. Per questo ci siamo presi la libertà di inviarti questo regalo, così puoi conoscere da vicino il nostro progetto.',
+      whatTitle: 'Cos\'è Sensor TattooFix?',
+      problem: 'Molte persone tatuate al polso affrontano un problema poco raccontato, ma molto frustrante: i sensori ottici degli smartwatch non riescono a leggere i dati attraverso l\'inchiostro del tatuaggio — l\'orologio si blocca, chiede continuamente il codice oppure fallisce nel monitoraggio di allenamenti e salute.',
+      solution: 'Sensor TattooFix è nata per risolvere proprio questo. Abbiamo sviluppato una lente ottica che consente la lettura normale dei sensori dello smartwatch su qualsiasi tatuaggio:',
+      bullet1: 'Compatibile con qualsiasi marca, modello e misura di smartwatch;',
+      bullet2: 'Resistente ad acqua, sudore e uso quotidiano;',
+      bullet3: 'Alta durata per restare fissa sull\'orologio nel giorno per giorno (una volta rimossa, non va riapplicata).',
+      partnership: 'Inviamo questo kit in tono di partnership e amicizia. Se ti capita, ecco la soluzione. Se non ti riguarda, e conosci un amico, un familiare o un follower tatuato che soffre perché lo smartwatch fallisce al polso, sentiti liberissimo di regalarglielo o provarlo insieme.',
+      share: 'E, ovviamente, se dopo averlo visto funzionare nella pratica ti viene voglia di parlare della soluzione o mostrarla sul tuo profilo, sarà un onore enorme per noi — <strong>senza alcun obbligo</strong>, solo come un consiglio utile per chi ne ha bisogno.',
+      obsTitle: 'Nota sulle lenti',
+      obsBody: 'Idealmente usa la lente <strong>più spessa</strong>. Se il caricatore dà problemi, passa a quella <strong>più sottile</strong>. Su Garmin, quella più spessa potrebbe non toccare i pin (dipende dal caricatore). Su Apple Watch, quella più spessa può interferire con la ricarica a induzione.',
+      thanks: 'Grazie mille per l\'attenzione e conta sempre su di noi.',
+      signClose: 'Un grande abbraccio,',
+      signRole: 'Fondatore — Sensor TattooFix',
+      labelSite: 'Sito'
+    }
+  };
 
-      function sync() {
-        var v = (input.value || '').trim();
-        ph.textContent = v || '[Nome da Pessoa]';
-      }
-      input.addEventListener('input', sync);
-      sync();
+  var letterLocale = 'pt';
+  var input = document.getElementById('nome');
+  var ph = document.querySelector('[data-ph="nome"]');
+  var params = new URLSearchParams(location.search);
+  var langOverride = (params.get('lang') || params.get('locale') || '').trim().toLowerCase();
+  var fromUrl = (params.get('nome') || params.get('name') || '').trim();
+  if (fromUrl) input.value = fromUrl;
 
-      document.getElementById('btn-print').addEventListener('click', function () {
-        window.print();
-      });
-    })();
+  function applyLocale(locale) {
+    letterLocale = COPY[locale] ? locale : 'pt';
+    var copy = COPY[letterLocale];
+    document.documentElement.lang = letterLocale === 'pt' ? 'pt-BR' : letterLocale;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var text = copy[key];
+      if (text == null) return;
+      if (HTML_KEYS.has(key)) el.innerHTML = text;
+      else el.textContent = text;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (copy[key] != null) el.setAttribute('placeholder', copy[key]);
+    });
+    syncName();
+    syncLangPicker();
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', letterLocale);
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) { /* ignore */ }
+  }
+
+  function syncName() {
+    var copy = COPY[letterLocale] || COPY.pt;
+    var v = (input.value || '').trim();
+    ph.textContent = v || copy.nameFallback;
+  }
+
+  function syncLangPicker() {
+    var root = document.getElementById('letter-lang-picker');
+    if (!root) return;
+    root.querySelectorAll('button[data-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === letterLocale ? 'true' : 'false');
+    });
+  }
+
+  function buildLangPicker() {
+    var root = document.getElementById('letter-lang-picker');
+    if (!root) return;
+    LANG_ORDER.forEach(function (lang) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-lang', lang);
+      btn.textContent = lang.toUpperCase();
+      btn.title = lang.toUpperCase();
+      btn.addEventListener('click', function () { applyLocale(lang); });
+      root.appendChild(btn);
+    });
+    syncLangPicker();
+  }
+
+  input.addEventListener('input', syncName);
+  document.getElementById('btn-print').addEventListener('click', function () {
+    applyLocale(letterLocale);
+    window.print();
+  });
+  window.addEventListener('beforeprint', function () {
+    applyLocale(letterLocale);
+  });
+
+  buildLangPicker();
+  applyLocale(COPY[langOverride] ? langOverride : 'pt');
+})();
   </script>
 </body>
 </html>
