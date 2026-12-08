@@ -1695,7 +1695,9 @@
     root.innerHTML = '<p class="admin-meta">Carregando vendas da loja oficial…</p>';
     try {
       const sales = await fetchStoreSales();
+      lojaSalesCache = sales;
       renderLojaSalesStats(sales);
+      renderChannelAnalyticsFolds(sales, 'loja');
       root.innerHTML = sales.length
         ? renderSalesTree(buildSalesTree(sales), { channel: 'loja' })
         : '<p class="admin-meta">Nenhuma venda paga na loja oficial.</p>';
@@ -1985,7 +1987,9 @@
     </article>`;
   }
 
-  function renderConsolidadoChampionDays(sales) {
+  function renderConsolidadoChampionDays(sales, opts = {}) {
+    const foldId = opts.id || 'vendas-consol-champ-fold';
+    const foldKey = opts.foldKey || 'vendas-campeao';
     const years = [...new Set((sales || []).map((s) => s._ts && brDateParts(s._ts).year).filter(Boolean))]
       .sort((a, b) => Number(b) - Number(a));
     if (!years.length) return '';
@@ -2002,7 +2006,7 @@
     const hint = champ.same
       ? `${champ.same.count} · ${formatSalesBRL(champ.same.net)}`
       : `${champ.byCount.count} / ${formatSalesBRL(champ.byNet.net)}`;
-    return `<details class="admin-fold vendas-consol-champ-fold" id="vendas-consol-champ-fold" data-fold-key="vendas-campeao">
+    return `<details class="admin-fold vendas-consol-champ-fold" id="${escapeHtml(foldId)}" data-fold-key="${escapeHtml(foldKey)}">
       <summary class="admin-fold-summary">
         <i class="fas fa-chevron-right admin-fold-chevron" aria-hidden="true"></i>
         <span class="admin-fold-title">Dia campeão</span>
@@ -2289,7 +2293,9 @@
     </article>`;
   }
 
-  function renderConsolidadoMonthCharts(sales) {
+  function renderConsolidadoMonthCharts(sales, opts = {}) {
+    const foldId = opts.id || 'vendas-consol-mchart-fold';
+    const foldKey = opts.foldKey || 'vendas-grafico-mes';
     const years = [...new Set((sales || []).map((s) => s._ts && brDateParts(s._ts).year).filter(Boolean))]
       .sort((a, b) => Number(b) - Number(a));
     if (!years.length) return '';
@@ -2351,7 +2357,7 @@
       ${renderMonthLineChart(`Faturamento ${year} (até ${lastLabel})`, rows, 'net')}
       ${renderMonthLineChart(`Quantidade ${year} (até ${lastLabel})`, rows, 'count')}
     </div>${forecastBlock}`;
-    return `<details class="admin-fold vendas-consol-mchart-fold" id="vendas-consol-mchart-fold" data-fold-key="vendas-grafico-mes">
+    return `<details class="admin-fold vendas-consol-mchart-fold" id="${escapeHtml(foldId)}" data-fold-key="${escapeHtml(foldKey)}">
       <summary class="admin-fold-summary">
         <i class="fas fa-chevron-right admin-fold-chevron" aria-hidden="true"></i>
         <span class="admin-fold-title">Gráfico por mês</span>
@@ -2365,7 +2371,9 @@
   }
 
 
-  function renderConsolidadoDaysCoverage(sales) {
+  function renderConsolidadoDaysCoverage(sales, opts = {}) {
+    const foldId = opts.id || 'vendas-consol-days-fold';
+    const foldKey = opts.foldKey || 'vendas-dias';
     const now = brDateParts(Date.now());
     const dayNum = Number(now.day);
     const specs = [
@@ -2418,7 +2426,7 @@
         ${emptyHint}
       </article>`;
     }).join('');
-    return `<details class="admin-fold vendas-consol-days-fold" id="vendas-consol-days-fold" data-fold-key="vendas-dias">
+    return `<details class="admin-fold vendas-consol-days-fold" id="${escapeHtml(foldId)}" data-fold-key="${escapeHtml(foldKey)}">
       <summary class="admin-fold-summary">
         <i class="fas fa-chevron-right admin-fold-chevron" aria-hidden="true"></i>
         <span class="admin-fold-title">Dias com venda</span>
@@ -2781,7 +2789,9 @@
     return map;
   }
 
-  function renderConsolidadoWeekCompare(sales) {
+  function renderConsolidadoWeekCompare(sales, opts = {}) {
+    const foldId = opts.id || 'vendas-consol-weeks-fold';
+    const foldKey = opts.foldKey || 'vendas-semanas';
     const nowTs = Date.now();
     const currentKey = brWeekBucket(nowTs).key;
     const todayYmd = brLocalYmd(nowTs);
@@ -2849,7 +2859,7 @@
       </div>`;
     }).join('');
 
-    return `<details class="admin-fold vendas-consol-weeks-fold" id="vendas-consol-weeks-fold" data-fold-key="vendas-semanas">
+    return `<details class="admin-fold vendas-consol-weeks-fold" id="${escapeHtml(foldId)}" data-fold-key="${escapeHtml(foldKey)}">
       <summary class="admin-fold-summary">
         <i class="fas fa-chevron-right admin-fold-chevron" aria-hidden="true"></i>
         <span class="admin-fold-title">Comparativo de semanas</span>
@@ -3662,9 +3672,11 @@ ${worksheets}
     };
   }
 
-  function filterSalesForWhenCharts(sales) {
-    const channelEl = document.getElementById('vendas-when-channel');
-    const rangeEl = document.getElementById('vendas-when-range');
+  function filterSalesForWhenCharts(sales, opts = {}) {
+    const channelEl = opts.lockChannel
+      ? null
+      : document.getElementById(opts.channelId || 'vendas-when-channel');
+    const rangeEl = document.getElementById(opts.rangeId || 'vendas-when-range');
     const channel = channelEl ? channelEl.value : '';
     const range = rangeEl ? rangeEl.value : 'all';
     let list = Array.isArray(sales) ? sales.slice() : [];
@@ -3827,12 +3839,12 @@ ${worksheets}
     </article>`;
   }
 
-  function renderConsolidadoWhenCharts(sales) {
-    const root = document.getElementById('vendas-when-charts');
+  function renderConsolidadoWhenCharts(sales, opts = {}) {
+    const root = document.getElementById(opts.chartsId || 'vendas-when-charts');
     if (!root) return;
-    const metricEl = document.getElementById('vendas-when-metric');
+    const metricEl = document.getElementById(opts.metricId || 'vendas-when-metric');
     const metric = metricEl ? metricEl.value : 'count';
-    const filtered = filterSalesForWhenCharts(sales);
+    const filtered = filterSalesForWhenCharts(sales, opts);
     if (!filtered.length) {
       root.innerHTML = '<p class="admin-meta">Sem vendas para este filtro.</p>';
       return;
@@ -3865,7 +3877,105 @@ ${worksheets}
     ].join('');
   }
 
+  /** Escopos de canal para os mesmos folds do consolidado (IDs curtos na UI). */
+  const CHANNEL_CHART_SCOPES = {
+    loja: { scope: 'loja', channel: 'loja', foldsId: 'vendas-loja-folds' },
+    mercadolivre: { scope: 'ml', channel: 'mercadolivre', foldsId: 'vendas-ml-folds' },
+    amazon: { scope: 'amz', channel: 'amazon', foldsId: 'vendas-amz-folds' },
+    shopee: { scope: 'shopee', channel: 'shopee', foldsId: 'vendas-shopee-folds' }
+  };
+
+  function channelWhenOpts(scope) {
+    const prefix = `vendas-${scope}-when`;
+    return {
+      lockChannel: true,
+      chartsId: `${prefix}-charts`,
+      metricId: `${prefix}-metric`,
+      rangeId: `${prefix}-range`
+    };
+  }
+
+  function renderChannelWhenFoldHtml(scope) {
+    const prefix = `vendas-${scope}-when`;
+    const foldId = `${prefix}-fold`;
+    const foldKey = `${prefix}`;
+    return `<details class="admin-fold vendas-when-fold" id="${escapeHtml(foldId)}" data-fold-key="${escapeHtml(foldKey)}">
+      <summary class="admin-fold-summary">
+        <i class="fas fa-chevron-right admin-fold-chevron" aria-hidden="true"></i>
+        <span class="admin-fold-title">Quando vendem</span>
+        <span class="admin-fold-hint">hora · dia · mês</span>
+      </summary>
+      <div class="admin-fold-body">
+        <p class="admin-meta">Horário, dia da semana, dia do mês e mês — fuso São Paulo. Use para anúncio e estoque.</p>
+        <div class="vendas-when-filters">
+          <label>Métrica
+            <select id="${escapeHtml(prefix)}-metric" aria-label="Métrica do gráfico">
+              <option value="count" selected>Quantidade</option>
+              <option value="net">Líquido</option>
+              <option value="gross">Bruto</option>
+            </select>
+          </label>
+          <label>Período
+            <select id="${escapeHtml(prefix)}-range" aria-label="Período">
+              <option value="90">Últimos 90 dias</option>
+              <option value="365">Últimos 12 meses</option>
+              <option value="all" selected>Tudo carregado</option>
+            </select>
+          </label>
+        </div>
+        <div id="${escapeHtml(prefix)}-charts" class="vendas-when-charts" aria-live="polite"></div>
+      </div>
+    </details>`;
+  }
+
+  function channelFoldOpts(scope, name, keySuffix) {
+    return {
+      id: `vendas-${scope}-${name}-fold`,
+      foldKey: `vendas-${scope}-${keySuffix}`
+    };
+  }
+
+  /** Mesmos 5 folds do consolidado, filtrados às vendas do canal já carregadas. */
+  function renderChannelAnalyticsFolds(sales, channelKey) {
+    const cfg = CHANNEL_CHART_SCOPES[channelKey];
+    if (!cfg) return;
+    const el = document.getElementById(cfg.foldsId);
+    if (!el) return;
+    const scope = cfg.scope;
+    const whenOpts = channelWhenOpts(scope);
+    const prevMetric = document.getElementById(whenOpts.metricId)?.value;
+    const prevRange = document.getElementById(whenOpts.rangeId)?.value;
+    const whenId = `vendas-${scope}-when-fold`;
+    const whenFold = document.getElementById(whenId);
+    if (whenFold) whenFold.remove();
+    el.innerHTML = [
+      renderConsolidadoWeekCompare(sales, channelFoldOpts(scope, 'weeks', 'semanas')),
+      renderConsolidadoDaysCoverage(sales, channelFoldOpts(scope, 'days', 'dias')),
+      renderConsolidadoChampionDays(sales, channelFoldOpts(scope, 'champ', 'campeao')),
+      renderConsolidadoMonthCharts(sales, channelFoldOpts(scope, 'mchart', 'grafico-mes')),
+      renderChannelWhenFoldHtml(scope)
+    ].join('');
+    if (prevMetric) {
+      const metricEl = document.getElementById(whenOpts.metricId);
+      if (metricEl) metricEl.value = prevMetric;
+    }
+    if (prevRange) {
+      const rangeEl = document.getElementById(whenOpts.rangeId);
+      if (rangeEl) rangeEl.value = prevRange;
+    }
+    renderConsolidadoWhenCharts(sales, whenOpts);
+    wireChannelWhenFilters(scope, channelKey);
+    [
+      `vendas-${scope}-weeks-fold`,
+      `vendas-${scope}-days-fold`,
+      `vendas-${scope}-champ-fold`,
+      `vendas-${scope}-mchart-fold`,
+      whenId
+    ].forEach((id) => wireOneAdminFold(document.getElementById(id), { forceClosed: true }));
+  }
+
   let consolidatedSalesCache = null;
+  let lojaSalesCache = null;
   let mlSalesCache = null;
   let mlSalesMetaCache = null;
   let amzSalesCache = null;
@@ -3884,6 +3994,25 @@ ${worksheets}
       });
     });
     vendasWhenFiltersWired = true;
+  }
+
+  /** Selects de “Quando vendem” por canal são recriados a cada render — rewire sempre. */
+  function wireChannelWhenFilters(scope, channelKey) {
+    const opts = channelWhenOpts(scope);
+    [opts.metricId, opts.rangeId].forEach((id) => {
+      document.getElementById(id)?.addEventListener('change', () => {
+        const sales = channelKey === 'loja'
+          ? lojaSalesCache
+          : channelKey === 'mercadolivre'
+            ? mlSalesCache
+            : channelKey === 'amazon'
+              ? amzSalesCache
+              : channelKey === 'shopee'
+                ? shopeeSalesCache
+                : null;
+        if (sales) renderConsolidadoWhenCharts(sales, opts);
+      });
+    });
   }
 
   function applyConsolidadoCancelView(preserveOpen) {
@@ -3956,6 +4085,8 @@ ${worksheets}
     const mode = getVendasCancelFilter(cfg.filterId);
     const openPaths = preserveOpen ? cfg.capture() : [];
     cfg.renderStats(sales, { ...(cfg.getMeta() || {}), cancelMode: mode });
+    // Gráficos de caixa (semanas / dias / campeão / mês / quando) usam a lista completa do canal.
+    renderChannelAnalyticsFolds(sales, channel);
     root.innerHTML = renderSalesTree(buildSalesTree(sales, { mode }), { channel, mode });
     if (preserveOpen) cfg.restore(openPaths);
   }
