@@ -3995,6 +3995,25 @@ function orderHasForeignCharge(order) {
 }
 
 /**
+ * BRL equivalent of what the customer paid abroad: chargeAmount ÷ chargeFxRate.
+ * Same formula as Admin vendas / pedidos (presentation only — not charge path).
+ * Falls back to catalog order.total when FX parts are missing.
+ */
+function orderEnteredBrlFromCharge(order) {
+  if (!orderHasForeignCharge(order)) return null;
+  const amt = Number(order.chargeAmount);
+  const rate = Number(order.chargeFxRate);
+  if (!(amt > 0) || !(rate > 0)) return null;
+  return Math.round((amt / rate) * 100) / 100;
+}
+
+/** Admin e-mail “Livro BRL”: entered BRL via charge÷FX, not catalog total without markup. */
+function formatOrderLivroBrl(order) {
+  const entered = orderEnteredBrlFromCharge(order);
+  return formatBRL(entered != null ? entered : order?.total);
+}
+
+/**
  * Admin “novo pedido” e-mail: livro is always BRL; when abroad PayPal/Stripe
  * also show what the customer is actually charged (EUR/USD/…).
  */
@@ -4022,7 +4041,7 @@ function orderShopPendingMoneyFields(order) {
 
 function formatOrderMoneyForWhatsApp(order) {
   if (!orderHasForeignCharge(order)) return formatBRL(order.total);
-  return `${formatOrderCharge(order)} (livro ${formatBRL(order.total)})`;
+  return `${formatOrderCharge(order)} (livro ${formatOrderLivroBrl(order)})`;
 }
 
 function orderRefLabel(order) {
@@ -16097,7 +16116,7 @@ async function handlePaymentConfirmed(env, order, payment) {
     'E-mail cliente': order.email, Telefone: order.telefone,
     Pagamento: order.pagamento || payment?.billingType || '—',
     'Valor cobrado': formatOrderCharge(order, value),
-    ...(orderHasForeignCharge(order) ? { 'Livro BRL': formatBRL(order.total) } : {}),
+    ...(orderHasForeignCharge(order) ? { 'Livro BRL': formatOrderLivroBrl(order) } : {}),
     Endereço: order.endereco, Envio: order.shippingService,
     ...orderWatchEmailFields(order),
     ...orderCouponEmailFields(order),
