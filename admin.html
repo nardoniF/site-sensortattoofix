@@ -1002,7 +1002,7 @@
                         <legend class="admin-legend-row"><span><i class="fas fa-chart-line"></i> Vendas por canal</span><button type="button" class="admin-help-btn admin-help-btn-inline" data-admin-help aria-controls="help-vendas" aria-expanded="false" title="Ajuda"><i class="fas fa-circle-question" aria-hidden="true"></i></button></legend>
                         <div id="help-vendas" class="admin-help-panel admin-help-panel--fieldset" hidden>
                             <p>Cada venda mostra só os valores: <strong>Preço</strong> → <strong>−Tarifa</strong> → <strong>−Frete</strong> → <strong>−Kit</strong> → <strong>= Líquido</strong>. O nome (Tarifa ML, Tarifa Shopee, Tarifa Amazon) aparece ao passar o mouse. O kit vem do BOM em Produtos.</p>
-                            <p><strong>Atualizar ML / Shopee / Amazon</strong> busca pedidos na loja: inclui os novos e regrava os que mudaram (status, valor, tarifa, frete). Recarregar só relê o que já está gravado. Mini Envios é o Correios da loja oficial, não o nome do frete do Mercado Livre (lá o recibo chama de Envios / Flex). <strong>Consolidado</strong>: topo aberto (Hoje/semana/mês/ano + Dias 1–N); folds colapsados (semanas, dias com venda, dia campeão, gráfico, Flex só 3 meses, Quando vendem); depois o resumo (totais) e a árvore.</p>
+                            <p><strong>Atualizar ML / Shopee / Amazon</strong> busca pedidos na loja: inclui os novos e regrava os que mudaram (status, valor, tarifa, frete). Recarregar só relê o que já está gravado. Mini Envios é o Correios da loja oficial, não o nome do frete do Mercado Livre (lá o recibo chama de Envios / Flex). <strong>Consolidado</strong>: topo aberto (Hoje/semana/mês/ano + Dias 1–N); folds colapsados (semanas, dias com venda, dia campeão, gráfico, Flex só 3 meses, Quando vendem); depois o resumo (totais) e a árvore. <strong>Loja oficial / ML / Shopee / Amazon</strong>: os mesmos folds de gráficos do consolidado, só com as vendas daquele canal.</p>
                         </div>
                         <nav class="admin-vendas-subtabs" role="tablist" aria-label="Canais de vendas">
                             <button type="button" role="tab" class="admin-vendas-subtab" data-vendas-subtab="loja" aria-selected="false" aria-controls="admin-vendas-loja"><i class="fas fa-store"></i> Loja oficial</button>
@@ -1020,6 +1020,7 @@
                                     <button type="button" class="btn-secondary" id="btn-vendas-goto-pedidos"><i class="fas fa-list"></i> Ir para Pedidos</button>
                                 </div>
                             </div>
+                            <div id="vendas-loja-folds" class="vendas-consol-folds"></div>
                             <div id="vendas-loja-stats" class="admin-clicks-stats admin-meta"></div>
                             <p id="vendas-loja-checked-at" class="admin-meta" hidden></p>
                             <div class="admin-clicks-toolbar admin-vendas-tree-actions">
@@ -1048,6 +1049,7 @@
                                     </label>
                                 </div>
                             </div>
+                            <div id="vendas-ml-folds" class="vendas-consol-folds"></div>
                             <div id="vendas-ml-stats" class="admin-clicks-stats admin-meta"></div>
                             <p id="vendas-ml-checked-at" class="admin-meta" hidden></p>
                             <div class="admin-clicks-toolbar admin-vendas-tree-actions">
@@ -1075,6 +1077,7 @@
                                     </label>
                                 </div>
                             </div>
+                            <div id="vendas-shopee-folds" class="vendas-consol-folds"></div>
                             <div id="vendas-shopee-stats" class="admin-clicks-stats admin-meta"></div>
                             <p id="vendas-shopee-checked-at" class="admin-meta" hidden></p>
                             <div class="admin-clicks-toolbar admin-vendas-tree-actions">
@@ -1102,6 +1105,7 @@
                                     </label>
                                 </div>
                             </div>
+                            <div id="vendas-amz-folds" class="vendas-consol-folds"></div>
                             <div id="vendas-amz-stats" class="admin-clicks-stats admin-meta"></div>
                             <p id="vendas-amz-checked-at" class="admin-meta" hidden></p>
                             <div class="admin-clicks-toolbar admin-vendas-tree-actions">
@@ -1508,6 +1512,6 @@
     })();
     </script>
     <script type="module" src="js/sales-money.mjs?v=12"></script>
-    <script defer src="js/admin.js?v=298"></script>
+    <script defer src="js/admin.js?v=299"></script>
 </body>
 </html>
