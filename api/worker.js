@@ -1388,7 +1388,8 @@ async function handleValidateCoupon(request, env, origin) {
 
   let items;
   try {
-    items = resolveOrderItems(config, body);
+    // Cupom só precisa de preço×qty; modelo do relógio é validado no POST /orders.
+    items = resolveOrderItems(config, body, { skipModels: true });
   } catch (err) {
     return json({ error: err.message }, 400, origin);
   }
@@ -2019,9 +2020,10 @@ async function decrementOrderStock(env, order) {
   order.stockDecremented = true;
 }
 
-function resolveOrderItems(config, body) {
+function resolveOrderItems(config, body, opts = {}) {
   const products = getActiveProducts(config);
   if (!products.length) throw new Error('Nenhum produto disponível na loja.');
+  const skipModels = opts.skipModels === true;
 
   let items;
   if (Array.isArray(body.items) && body.items.length) {
@@ -2035,7 +2037,7 @@ function resolveOrderItems(config, body) {
         name: p.name,
         price: Number(p.price) || 0,
         qty,
-        models: resolveOrderItemModels(p, qty, item.models, body.smartwatch, config),
+        models: skipModels ? [] : resolveOrderItemModels(p, qty, item.models, body.smartwatch, config),
         aggregated: p.aggregated === true,
         requiresSmartwatch: p.requiresSmartwatch !== false,
         deviceType: p.deviceType || null,
@@ -2045,13 +2047,14 @@ function resolveOrderItems(config, body) {
   } else {
     const pick = body.productId || body.productSlug || products[0].id;
     const p = products.find((x) => x.id === pick || x.slug === pick) || products[0];
+    const qty = Math.max(1, Math.min(10, Number(body.qty) || 1));
     items = [{
       productId: p.id,
       slug: p.slug,
       name: p.name,
       price: Number(p.price) || 0,
-      qty: Math.max(1, Math.min(10, Number(body.qty) || 1)),
-      models: resolveOrderItemModels(p, Math.max(1, Math.min(10, Number(body.qty) || 1)), body.models, body.smartwatch, config),
+      qty,
+      models: skipModels ? [] : resolveOrderItemModels(p, qty, body.models, body.smartwatch, config),
       aggregated: p.aggregated === true,
       requiresSmartwatch: p.requiresSmartwatch !== false,
       deviceType: p.deviceType || null,

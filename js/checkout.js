@@ -1372,12 +1372,18 @@ window.STF_MONEY = window.STF_MONEY || (function () {
     els.btnApplyCoupon.disabled = true;
     showCouponMessage(L('coupon.validating'), '');
     try {
+      const cartItems = window.STF_CART.load();
       const res = await fetch(base + '/coupons/validate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           code,
-          items: window.STF_CART.load().map((i) => ({ productId: i.productId, qty: i.qty }))
+          items: cartItems.map((i) => ({
+            productId: i.productId,
+            qty: i.qty,
+            models: Array.isArray(i.models) ? [...i.models] : []
+          })),
+          smartwatch: (cartItems.find((item) => item.requiresSmartwatch !== false)?.models || []).find(Boolean) || ''
         })
       });
       const data = await res.json().catch(() => ({}));
