@@ -4702,14 +4702,16 @@ ${worksheets}
     }
   }
 
-  async function syncAmzSalesFromAdmin() {
+  async function syncAmzSalesFromAdmin(opts = {}) {
+    const quiet = !!opts.quiet;
+    const skipReload = !!opts.skipReload;
     const token = sessionStorage.getItem(SESSION_KEY);
     const base = apiBase();
     if (!token || !base) {
-      showStatus('Faça login no admin.', 'error', 'vendas');
-      return;
+      if (!quiet) showStatus('Faça login no admin.', 'error', 'vendas');
+      return { ok: false, channel: 'amazon', error: 'Faça login no admin.' };
     }
-    showStatus('Sincronizando Amazon…', '', 'vendas');
+    if (!quiet) showStatus('Sincronizando Amazon…', '', 'vendas');
     try {
       const res = await fetch(`${base.replace(/\/$/, '')}/admin/amz/sync?full=1`, {
         method: 'POST',
@@ -4718,14 +4720,14 @@ ${worksheets}
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      showStatus(
-        `Atualizar Amazon: ${data.imported || 0} novas, ${data.updated || 0} alteradas, ${data.unchanged || 0} iguais (${data.indexed || 0} no índice).`,
-        'success',
-        'vendas'
-      );
-      await loadAmzSales(true);
+      const summary = `Amazon: ${data.imported || 0} novas, ${data.updated || 0} alteradas, ${data.unchanged || 0} iguais (${data.indexed || 0} no índice)`;
+      if (!quiet) showStatus(`Atualizar ${summary}.`, 'success', 'vendas');
+      if (!skipReload) await loadAmzSales(true);
+      return { ok: true, channel: 'amazon', summary, data };
     } catch (err) {
-      showStatus(err.message || 'Falha no sync Amazon.', 'error', 'vendas');
+      const error = err.message || 'Falha no sync Amazon.';
+      if (!quiet) showStatus(error, 'error', 'vendas');
+      return { ok: false, channel: 'amazon', error };
     }
   }
 
@@ -4816,14 +4818,16 @@ ${worksheets}
     }
   }
 
-  async function syncShopeeSalesFromAdmin() {
+  async function syncShopeeSalesFromAdmin(opts = {}) {
+    const quiet = !!opts.quiet;
+    const skipReload = !!opts.skipReload;
     const token = sessionStorage.getItem(SESSION_KEY);
     const base = apiBase();
     if (!token || !base) {
-      showStatus('Faça login no admin.', 'error', 'vendas');
-      return;
+      if (!quiet) showStatus('Faça login no admin.', 'error', 'vendas');
+      return { ok: false, channel: 'shopee', error: 'Faça login no admin.' };
     }
-    showStatus('Sincronizando Shopee…', '', 'vendas');
+    if (!quiet) showStatus('Sincronizando Shopee…', '', 'vendas');
     try {
       const res = await fetch(`${base.replace(/\/$/, '')}/admin/shopee/sync?full=1`, {
         method: 'POST',
@@ -4832,33 +4836,38 @@ ${worksheets}
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      showStatus(
-        `Atualizar Shopee: ${data.imported || 0} novas, ${data.updated || 0} alteradas, ${data.unchanged || 0} iguais (${data.indexed || 0} no índice).`,
-        'success',
-        'vendas'
-      );
-      await loadShopeeSales(true);
+      const summary = `Shopee: ${data.imported || 0} novas, ${data.updated || 0} alteradas, ${data.unchanged || 0} iguais (${data.indexed || 0} no índice)`;
+      if (!quiet) showStatus(`Atualizar ${summary}.`, 'success', 'vendas');
+      if (!skipReload) await loadShopeeSales(true);
+      return { ok: true, channel: 'shopee', summary, data };
     } catch (err) {
-      showStatus(err.message || 'Falha no sync Shopee.', 'error', 'vendas');
+      const error = err.message || 'Falha no sync Shopee.';
+      if (!quiet) showStatus(error, 'error', 'vendas');
+      return { ok: false, channel: 'shopee', error };
     }
   }
 
-  async function syncMlSalesFromAdmin() {
+  async function syncMlSalesFromAdmin(opts = {}) {
+    const quiet = !!opts.quiet;
+    const skipReload = !!opts.skipReload;
+    const skipButton = !!opts.skipButton;
     const token = sessionStorage.getItem(SESSION_KEY);
     const base = apiBase();
-    const btn = document.getElementById('btn-vendas-ml-sync');
+    const btn = skipButton ? null : document.getElementById('btn-vendas-ml-sync');
     if (!token || !base) {
-      showStatus('Faça login no admin.', 'error', 'vendas');
-      return;
+      if (!quiet) showStatus('Faça login no admin.', 'error', 'vendas');
+      return { ok: false, channel: 'mercadolivre', error: 'Faça login no admin.' };
     }
-    if (btn?.dataset.busy === '1') return;
+    if (btn?.dataset.busy === '1') {
+      return { ok: false, channel: 'mercadolivre', error: 'Sync ML já em andamento.' };
+    }
     const btnHtml = btn ? btn.innerHTML : '';
     if (btn) {
       btn.dataset.busy = '1';
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sincronizando ML…';
     }
-    showStatus('Sincronizando Mercado Livre (pode levar até 1 minuto)…', '', 'vendas');
+    if (!quiet) showStatus('Sincronizando Mercado Livre (pode levar até 1 minuto)…', '', 'vendas');
     const ac = new AbortController();
     const abortTimer = setTimeout(() => ac.abort(), 120000);
     try {
@@ -4871,28 +4880,83 @@ ${worksheets}
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
       if (data.truncated) {
-        showStatus(data.error || 'Corta no meio — clica Atualizar ML de novo.', '', 'vendas');
-      } else {
-        const more = data.hasMore ? ' Ainda tem pedido antigo na fila; clica de novo se a lista não completar.' : '';
-        showStatus(
-          `Atualizar ML: ${data.imported || 0} novas, ${data.updated || 0} alteradas, ${data.unchanged || 0} iguais (${data.indexed || 0} no índice).${more}`,
-          more ? '' : 'success',
-          'vendas'
-        );
+        const summary = data.error || 'Corta no meio — clica Atualizar ML de novo.';
+        if (!quiet) showStatus(summary, '', 'vendas');
+        if (!skipReload) await loadMlSales(true);
+        return { ok: true, channel: 'mercadolivre', summary, truncated: true, data };
       }
-      await loadMlSales(true);
+      const more = data.hasMore ? ' Ainda tem pedido antigo na fila; clica de novo se a lista não completar.' : '';
+      const summary = `ML: ${data.imported || 0} novas, ${data.updated || 0} alteradas, ${data.unchanged || 0} iguais (${data.indexed || 0} no índice)${more}`;
+      if (!quiet) showStatus(`Atualizar ${summary}`, more ? '' : 'success', 'vendas');
+      if (!skipReload) await loadMlSales(true);
+      return { ok: true, channel: 'mercadolivre', summary, hasMore: !!data.hasMore, data };
     } catch (err) {
-      const msg = err?.name === 'AbortError'
+      const error = err?.name === 'AbortError'
         ? 'O Atualizar ML passou de 2 minutos. Clica de novo — continua.'
         : /subrequest|cortou no meio/i.test(String(err.message || ''))
           ? 'O Cloudflare cortou no meio. Clica Atualizar ML de novo.'
           : (err.message || 'Falha no Atualizar ML.');
-      showStatus(msg, 'error', 'vendas');
+      if (!quiet) showStatus(error, 'error', 'vendas');
+      return { ok: false, channel: 'mercadolivre', error };
     } finally {
       clearTimeout(abortTimer);
       if (btn) {
         btn.disabled = false;
         btn.innerHTML = btnHtml || '<i class="fas fa-cloud-download-alt"></i> Atualizar ML';
+        delete btn.dataset.busy;
+      }
+    }
+  }
+
+  async function syncAllMarketplacesFromAdmin() {
+    const token = sessionStorage.getItem(SESSION_KEY);
+    const base = apiBase();
+    const btn = document.getElementById('btn-vendas-consol-sync-all');
+    if (!token || !base) {
+      showStatus('Faça login no admin.', 'error', 'vendas');
+      return;
+    }
+    if (btn?.dataset.busy === '1') return;
+    const btnHtml = btn ? btn.innerHTML : '';
+    const setBusyLabel = (label) => {
+      if (!btn) return;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${label}`;
+    };
+    if (btn) {
+      btn.dataset.busy = '1';
+      btn.disabled = true;
+    }
+    const steps = [
+      { label: 'Mercado Livre', short: 'ML (1/3)', run: () => syncMlSalesFromAdmin({ quiet: true, skipReload: true, skipButton: true }) },
+      { label: 'Shopee', short: 'Shopee (2/3)', run: () => syncShopeeSalesFromAdmin({ quiet: true, skipReload: true }) },
+      { label: 'Amazon', short: 'Amazon (3/3)', run: () => syncAmzSalesFromAdmin({ quiet: true, skipReload: true }) }
+    ];
+    const results = [];
+    try {
+      for (const step of steps) {
+        setBusyLabel(`Sincronizando ${step.short}…`);
+        showStatus(`Atualizar todos: sincronizando ${step.label}…`, '', 'vendas');
+        results.push(await step.run());
+      }
+      const okCount = results.filter((r) => r?.ok).length;
+      const parts = results.map((r) => {
+        if (!r) return '—';
+        if (r.ok) return r.summary || r.channel;
+        return `${r.channel || '?'}: falhou (${r.error || 'erro'})`;
+      });
+      const kind = okCount === results.length ? 'success' : (okCount > 0 ? '' : 'error');
+      showStatus(
+        `Atualizar todos (${okCount}/${results.length}): ${parts.join(' · ')}`,
+        kind,
+        'vendas'
+      );
+      await loadConsolidatedSales(true);
+    } catch (err) {
+      showStatus(err.message || 'Falha ao sincronizar marketplaces.', 'error', 'vendas');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = btnHtml || '<i class="fas fa-cloud-download-alt"></i> Atualizar todos';
         delete btn.dataset.busy;
       }
     }
@@ -4972,6 +5036,7 @@ ${worksheets}
     document.getElementById('btn-vendas-shopee-refresh')?.addEventListener('click', () => loadShopeeSales(true));
     document.getElementById('btn-vendas-shopee-sync')?.addEventListener('click', () => syncShopeeSalesFromAdmin());
     document.getElementById('btn-vendas-consol-refresh')?.addEventListener('click', () => loadConsolidatedSales(true));
+    document.getElementById('btn-vendas-consol-sync-all')?.addEventListener('click', () => syncAllMarketplacesFromAdmin());
     document.getElementById('btn-vendas-consol-export')?.addEventListener('click', () => exportConsolidatedSales());
     document.getElementById('btn-vendas-goto-pedidos')?.addEventListener('click', () => {
       document.querySelector('.admin-tab[data-admin-tab="pedidos"]')?.click();
