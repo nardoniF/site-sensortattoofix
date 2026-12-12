@@ -1221,16 +1221,35 @@ window.STF_I18N = (function () {
     if (window.STF_ACCOUNT?.initNav) window.STF_ACCOUNT.initNav();
   }
 
+  /** Align with Worker resolveAbroadChargeCurrency — never CH→CHF when CHF not in registry. */
+  const CHARGEABLE_CURRENCIES = new Set(['USD', 'EUR', 'SEK', 'NOK', 'PLN', 'GBP']);
+
   function resolveCheckoutChargeCurrency() {
     try {
+      const list = window.STF_STORE_CONFIG?.intlCurrencies
+        || window.CHECKOUT_CONFIG?.intlCurrencies
+        || null;
       const pais = String(document.getElementById('pais-code')?.value || '').trim().toUpperCase();
+      if (pais && pais !== 'BR' && Array.isArray(list)) {
+        for (const row of list) {
+          if (!row || row.active === false) continue;
+          const countries = (row.countries || []).map((x) => String(x).toUpperCase());
+          if (countries.includes(pais) && row.code) {
+            const cur = String(row.code).toUpperCase();
+            return CHARGEABLE_CURRENCIES.has(cur) ? cur : 'USD';
+          }
+        }
+        // Country outside registry (CH, CL, …) → USD, same as Worker.
+        return 'USD';
+      }
       if (pais && pais !== 'BR' && window.STF_MONEY?.currencyForCountry) {
-        const fromCountry = window.STF_MONEY.currencyForCountry(pais);
-        if (fromCountry && fromCountry !== 'BRL') return String(fromCountry).toUpperCase();
+        const fromCountry = String(window.STF_MONEY.currencyForCountry(pais) || '').toUpperCase();
+        if (CHARGEABLE_CURRENCIES.has(fromCountry)) return fromCountry;
+        if (fromCountry && fromCountry !== 'BRL') return 'USD';
       }
       if (window.STF_MONEY?.currencyForLang) {
-        const fromLang = window.STF_MONEY.currencyForLang(getLang());
-        if (fromLang && fromLang !== 'BRL') return String(fromLang).toUpperCase();
+        const fromLang = String(window.STF_MONEY.currencyForLang(getLang()) || '').toUpperCase();
+        if (CHARGEABLE_CURRENCIES.has(fromLang)) return fromLang;
       }
     } catch (_) { /* ignore */ }
     const lang = getLang();
