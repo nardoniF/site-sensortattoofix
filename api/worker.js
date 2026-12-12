@@ -3282,23 +3282,150 @@ function watchWhatsAppBlock(order) {
 }
 
 function orderCheckoutLocale(order) {
-  const l = String(order?.checkoutLocale || 'pt').toLowerCase();
-  if (isIntlCheckoutLocale(l)) return l;
+  const raw = String(order?.checkoutLocale || '').trim().toLowerCase().split(/[-_]/)[0];
+  if (isIntlCheckoutLocale(raw)) return raw;
+  if (raw === 'pt') return 'pt';
+  // Pedido intl sem locale gravado → EN (nunca PT no e-mail estrangeiro).
+  if (orderLooksInternationalDestination(order)) return 'en';
   return 'pt';
 }
 
-/** E-mails intl: DE/ES/PL usam cópia própria; EN/IT/PT como antes. */
+/** E-mails intl com cópia própria (DE/ES/PL/SL) ou fallback EN (FR/NL/SV/NO/FI). */
 function isWesternIntlEmailLocale(loc) {
-  return loc === 'en' || loc === 'de' || loc === 'es' || loc === 'pl' || loc === 'sl';
+  return isIntlCheckoutLocale(loc);
 }
 
 function customerFieldLabel(loc) {
   if (loc === 'en') return 'Customer';
   if (loc === 'de') return 'Kunde';
-  if (loc === 'es' || loc === 'it') return 'Cliente';
+  if (loc === 'es' || loc === 'it' || loc === 'fr') return 'Cliente';
   if (loc === 'pl') return 'Klient';
   if (loc === 'sl') return 'Stranka';
+  if (loc === 'nl') return 'Klant';
+  if (loc === 'sv') return 'Kund';
+  if (loc === 'no') return 'Kunde';
+  if (loc === 'fi') return 'Asiakas';
   return 'Cliente';
+}
+
+/** Cópia do e-mail de rastreio por idioma do checkout (todas as PATH_LANGS). */
+function buildTrackingEmailCopy(loc, orderId, code, trackUrl, config) {
+  const packs = {
+    en: {
+      subject: `Tracking available — ${orderId}`,
+      message: `Your order has shipped. Tracking code: ${code}. Track here: ${trackUrl}`,
+      order: 'Order',
+      tracking: 'Tracking',
+      trackShipment: 'Track shipment',
+      messageLabel: 'Message'
+    },
+    de: {
+      subject: `Sendungsverfolgung verfügbar — ${orderId}`,
+      message: `Ihre Bestellung wurde versendet. Sendungsnummer: ${code}. Verfolgen: ${trackUrl}`,
+      order: 'Bestellung',
+      tracking: 'Sendungsverfolgung',
+      trackShipment: 'Sendung verfolgen',
+      messageLabel: 'Nachricht'
+    },
+    es: {
+      subject: `Seguimiento disponible — ${orderId}`,
+      message: `Tu pedido ha sido enviado. Código de seguimiento: ${code}. Rastrea aquí: ${trackUrl}`,
+      order: 'Pedido',
+      tracking: 'Seguimiento',
+      trackShipment: 'Rastrear envío',
+      messageLabel: 'Mensaje'
+    },
+    pl: {
+      subject: `Śledzenie dostępne — ${orderId}`,
+      message: `Twoje zamówienie zostało wysłane. Kod śledzenia: ${code}. Śledź tutaj: ${trackUrl}`,
+      order: 'Zamówienie',
+      tracking: 'Śledzenie',
+      trackShipment: 'Śledź przesyłkę',
+      messageLabel: 'Wiadomość'
+    },
+    sl: {
+      subject: `Sledenje na voljo — ${orderId}`,
+      message: `Vaše naročilo je bilo poslano. Koda sledenja: ${code}. Sledite tukaj: ${trackUrl}`,
+      order: 'Naročilo',
+      tracking: 'Sledenje',
+      trackShipment: 'Sledi pošiljki',
+      messageLabel: 'Sporočilo'
+    },
+    it: {
+      subject: `Tracking disponibile — ${orderId}`,
+      message: `Il tuo ordine è stato spedito. Codice tracking: ${code}. Segui qui: ${trackUrl}`,
+      order: 'Ordine',
+      tracking: 'Tracking',
+      trackShipment: 'Segui spedizione',
+      messageLabel: 'Messaggio'
+    },
+    fr: {
+      subject: `Suivi disponible — ${orderId}`,
+      message: `Votre commande a été expédiée. Code de suivi : ${code}. Suivre ici : ${trackUrl}`,
+      order: 'Commande',
+      tracking: 'Suivi',
+      trackShipment: 'Suivre l’envoi',
+      messageLabel: 'Message'
+    },
+    nl: {
+      subject: `Tracking beschikbaar — ${orderId}`,
+      message: `Je bestelling is verzonden. Track & trace-code: ${code}. Volg hier: ${trackUrl}`,
+      order: 'Bestelling',
+      tracking: 'Tracking',
+      trackShipment: 'Zending volgen',
+      messageLabel: 'Bericht'
+    },
+    sv: {
+      subject: `Spårning tillgänglig — ${orderId}`,
+      message: `Din beställning har skickats. Spårningskod: ${code}. Spåra här: ${trackUrl}`,
+      order: 'Beställning',
+      tracking: 'Spårning',
+      trackShipment: 'Spåra försändelse',
+      messageLabel: 'Meddelande'
+    },
+    no: {
+      subject: `Sporing tilgjengelig — ${orderId}`,
+      message: `Bestillingen din er sendt. Sporingskode: ${code}. Spor her: ${trackUrl}`,
+      order: 'Bestilling',
+      tracking: 'Sporing',
+      trackShipment: 'Spor forsendelse',
+      messageLabel: 'Melding'
+    },
+    fi: {
+      subject: `Seuranta saatavilla — ${orderId}`,
+      message: `Tilauksesi on lähetetty. Seurantakoodi: ${code}. Seuraa täällä: ${trackUrl}`,
+      order: 'Tilaus',
+      tracking: 'Seuranta',
+      trackShipment: 'Seuraa lähetystä',
+      messageLabel: 'Viesti'
+    }
+  };
+  // Intl desconhecido → EN (nunca PT).
+  const pack = packs[loc] || (loc === 'pt' ? null : packs.en);
+  if (!pack) {
+    const subject = emailSubject(config, 'customerTrackingSubject', { orderId });
+    const message = emailMessage(config, 'trackingAvailable', { code, url: trackUrl });
+    return {
+      subject,
+      message,
+      fields: {
+        Pedido: orderId,
+        Rastreio: code,
+        'Acompanhar envio': trackUrl,
+        Mensagem: message
+      }
+    };
+  }
+  return {
+    subject: pack.subject,
+    message: pack.message,
+    fields: {
+      [pack.order]: orderId,
+      [pack.tracking]: code,
+      [pack.trackShipment]: trackUrl,
+      [pack.messageLabel]: pack.message
+    }
+  };
 }
 
 function pendingPaymentEmailFields(order, mail, billingType) {
@@ -4219,73 +4346,7 @@ async function maybeNotifyTrackingAvailable(env, config, order) {
 
   const trackUrl = trackingUrlForOrder(order, code, customerSiteBase(order, config));
   const loc = orderCheckoutLocale(order);
-  let subject;
-  let message;
-  let fields;
-  if (loc === 'en') {
-    subject = `Tracking available — ${order.orderId}`;
-    message = `Your order has shipped. Tracking code: ${code}. Track here: ${trackUrl}`;
-    fields = {
-      Order: order.orderId,
-      Tracking: code,
-      'Track shipment': trackUrl,
-      Message: message
-    };
-  } else if (loc === 'de') {
-    subject = `Sendungsverfolgung verfügbar — ${order.orderId}`;
-    message = `Ihre Bestellung wurde versendet. Sendungsnummer: ${code}. Verfolgen: ${trackUrl}`;
-    fields = {
-      Bestellung: order.orderId,
-      Sendungsverfolgung: code,
-      'Sendung verfolgen': trackUrl,
-      Nachricht: message
-    };
-  } else if (loc === 'es') {
-    subject = `Seguimiento disponible — ${order.orderId}`;
-    message = `Tu pedido ha sido enviado. Código de seguimiento: ${code}. Rastrea aquí: ${trackUrl}`;
-    fields = {
-      Pedido: order.orderId,
-      Seguimiento: code,
-      'Rastrear envío': trackUrl,
-      Mensaje: message
-    };
-  } else if (loc === 'pl') {
-    subject = `Śledzenie dostępne — ${order.orderId}`;
-    message = `Twoje zamówienie zostało wysłane. Kod śledzenia: ${code}. Śledź tutaj: ${trackUrl}`;
-    fields = {
-      Zamówienie: order.orderId,
-      Śledzenie: code,
-      'Śledź przesyłkę': trackUrl,
-      Wiadomość: message
-    };
-  } else if (loc === 'sl') {
-    subject = `Sledenje na voljo — ${order.orderId}`;
-    message = `Vaše naročilo je bilo poslano. Koda sledenja: ${code}. Sledite tukaj: ${trackUrl}`;
-    fields = {
-      Naročilo: order.orderId,
-      Sledenje: code,
-      'Sledi pošiljki': trackUrl,
-      Sporočilo: message
-    };
-  } else if (loc === 'it') {
-    subject = `Tracking disponibile — ${order.orderId}`;
-    message = `Il tuo ordine è stato spedito. Codice tracking: ${code}. Segui qui: ${trackUrl}`;
-    fields = {
-      Ordine: order.orderId,
-      Tracking: code,
-      'Segui spedizione': trackUrl,
-      Messaggio: message
-    };
-  } else {
-    subject = emailSubject(config, 'customerTrackingSubject', { orderId: order.orderId });
-    message = emailMessage(config, 'trackingAvailable', { code, url: trackUrl });
-    fields = {
-      Pedido: order.orderId,
-      Rastreio: code,
-      'Acompanhar envio': trackUrl,
-      Mensagem: message
-    };
-  }
+  const { subject, fields } = buildTrackingEmailCopy(loc, order.orderId, code, trackUrl, config);
 
   const shopCopy = String(config.formsubmit?.email || '').trim();
   const result = await notifyCustomer(env, config, order, subject, fields, {
