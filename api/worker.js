@@ -4378,7 +4378,14 @@ async function handleResendTrackingEmail(request, env, origin, orderId) {
   const url = new URL(request.url);
   const key = String(url.searchParams.get('key') || '').trim();
   const sessionOk = await isValidSession(env, bearerToken(request));
-  const keyOk = !!(env.BACKFILL_KEY && key && key === String(env.BACKFILL_KEY));
+  const keyOk = !!(
+    key
+    && (
+      (env.BACKFILL_KEY && key === String(env.BACKFILL_KEY))
+      // Actions costuma ter CF_API_TOKEN e não BACKFILL_KEY — mesmo secret do Worker.
+      || (env.CF_API_TOKEN && key === String(env.CF_API_TOKEN))
+    )
+  );
   if (!sessionOk && !keyOk) {
     return json({ error: 'Não autorizado.' }, 401, origin);
   }
