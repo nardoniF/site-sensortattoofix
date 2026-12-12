@@ -48,3 +48,21 @@ jobs:
           # adjust channel/limit as needed
           RESPONSE=$(curl -s -X POST "https://api.sensortattoofix.com.br/admin/backfill-normalized?channel=mercadolivre&limit=5000&key=${BACKFILL_KEY}")
           echo "$RESPONSE"
+
+      # One-shot: commit message contains [resend-tracking:ORDER_ID]
+      - name: Resend tracking email (one-shot)
+        if: ${{ contains(github.event.head_commit.message || '', '[resend-tracking:') }}
+        env:
+          BACKFILL_KEY: ${{ secrets.BACKFILL_KEY }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -e
+          ORDER=$(printf '%s' "$COMMIT_MSG" | sed -n 's/.*\[resend-tracking:\([^]]*\)\].*/\1/p' | head -1 | tr -d '[:space:]')
+          if [ -z "$ORDER" ]; then
+            echo "No order id in [resend-tracking:…] — skip"
+            exit 0
+          fi
+          echo "Resending tracking email for $ORDER"
+          RESPONSE=$(curl -sS -X POST "https://api.sensortattoofix.com.br/orders/${ORDER}/resend-tracking-email?key=${BACKFILL_KEY}")
+          echo "$RESPONSE"
+          echo "$RESPONSE" | grep -q '"ok":true'

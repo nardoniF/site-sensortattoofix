@@ -4331,17 +4331,22 @@ function orderWantsTrackingEmail(order) {
   return true;
 }
 
-/** Send customer e-mail when tracking first becomes available (idempotent). */
-async function maybeNotifyTrackingAvailable(env, config, order) {
+/** Send customer e-mail when tracking first becomes available (idempotent). Pass force:true to reenviar. */
+async function maybeNotifyTrackingAvailable(env, config, order, opts = {}) {
+  const force = opts.force === true;
   const code = orderTrackingCode(order);
-  if (!code || !orderWantsTrackingEmail(order) || order.trackingEmailSentAt) {
+  if (!code || !orderWantsTrackingEmail(order)) {
     return { skipped: true };
   }
-  if (!order.paidEmailsSentAt && order.source !== 'manual') {
+  if (!force && order.trackingEmailSentAt) {
+    return { skipped: true };
+  }
+  if (!force && !order.paidEmailsSentAt && order.source !== 'manual') {
     return { skipped: true, reason: 'paid_email_pending' };
   }
 
   order.trackingEmailSentAt = new Date().toISOString();
+  order.trackingEmailError = null;
   await saveOrder(env, order);
 
   const trackUrl = trackingUrlForOrder(order, code, customerSiteBase(order, config));
@@ -4363,8 +4368,63 @@ async function maybeNotifyTrackingAvailable(env, config, order) {
     order.trackingEmailError = result?.error || 'send_failed';
     await saveOrder(env, order);
     console.error('Tracking email:', order.orderId, order.trackingEmailError);
+  } else {
+    result.locale = loc;
   }
   return result;
+}
+
+async function handleResendTrackingEmail(request, env, origin, orderId) {
+  const url = new URL(request.url);
+  const key = String(url.searchParams.get('key') || '').trim();
+  const sessionOk = await isValidSession(env, bearerToken(request));
+  const keyOk = !!(env.BACKFILL_KEY && key && key === String(env.BACKFILL_KEY));
+  if (!sessionOk && !keyOk) {
+    return json({ error: 'Não autorizado.' }, 401, origin);
+  }
+  const order = await getOrder(env, orderId);
+  if (!order) return json({ error: 'Pedido não encontrado.' }, 404, origin);
+  const code = orderTrackingCode(order);
+  if (!code) {
+    return json({ error: 'Pedido sem código de rastreio.' }, 400, origin);
+  }
+  if (order.status !== 'paid') {
+    return json({ error: 'Pedido precisa estar pago.' }, 400, origin);
+  }
+  const config = await getConfig(env);
+  // Limpa o flag pra force passar na idempotência.
+  order.trackingEmailSentAt = null;
+  await saveOrder(env, order);
+  const result = await maybeNotifyTrackingAvailable(env, config, order, { force: true });
+  if (result?.skipped) {
+    return json({
+      ok: false,
+      orderId,
+      email: order.email,
+      skipped: true,
+      reason: result.reason || 'skipped',
+      locale: orderCheckoutLocale(order)
+    }, 400, origin);
+  }
+  if (!result?.ok) {
+    return json({
+      ok: false,
+      orderId,
+      email: order.email,
+      locale: orderCheckoutLocale(order),
+      error: result?.error || 'Falha no envio'
+    }, 502, origin);
+  }
+  return json({
+    ok: true,
+    orderId,
+    email: order.email,
+    locale: result.locale || orderCheckoutLocale(order),
+    trackingCode: code,
+    provider: result.provider || null,
+    id: result.id || null,
+    trackingEmailSentAt: order.trackingEmailSentAt || null
+  }, 200, origin);
 }
 
 async function notifyTrackingIfNew(env, config, order, previousCode) {
@@ -21101,6 +21161,10 @@ export default {
       const resendPendingMatch = path.match(/^\/orders\/([^/]+)\/resend-pending-email$/);
       if (resendPendingMatch && request.method === 'POST') {
         return handleResendPendingEmail(request, env, origin, resendPendingMatch[1]);
+      }
+      const resendTrackingMatch = path.match(/^\/orders\/([^/]+)\/resend-tracking-email$/);
+      if (resendTrackingMatch && request.method === 'POST') {
+        return handleResendTrackingEmail(request, env, origin, resendTrackingMatch[1]);
       }
 
       const confirmMatch = path.match(/^\/orders\/([^/]+)\/confirm$/);
