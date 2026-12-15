@@ -1,6 +1,7 @@
 /**
  * Regression: Admin/customer e-mail money labels must never stamp R$ on foreign chargeAmount.
- * Mirrors formatOrderCharge / formatBRL in api/worker.js (presentation only — not charge path).
+ * Mirrors formatOrderCharge / formatBRL / formatOrderLivroBrl in api/worker.js
+ * (presentation only — not charge path).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,6 +30,24 @@ function formatOrderCharge(order, value) {
   } catch (_) {
     return `${cur} ${Number(amt || 0).toFixed(2)}`;
   }
+}
+
+function orderHasForeignCharge(order) {
+  const cur = String(order?.chargeCurrency || '').toUpperCase();
+  return !!(cur && cur !== 'BRL' && order.chargeAmount != null);
+}
+
+function orderEnteredBrlFromCharge(order) {
+  if (!orderHasForeignCharge(order)) return null;
+  const amt = Number(order.chargeAmount);
+  const rate = Number(order.chargeFxRate);
+  if (!(amt > 0) || !(rate > 0)) return null;
+  return Math.round((amt / rate) * 100) / 100;
+}
+
+function formatOrderLivroBrl(order) {
+  const entered = orderEnteredBrlFromCharge(order);
+  return formatBRL(entered != null ? entered : order?.total);
 }
 
 test('GBP chargeAmount is never labeled R$ (Novo pedido / Cobrado do cliente)', () => {
@@ -86,4 +105,39 @@ test('worker.js formatOrderCharge must not fall back to formatBRL for non-BRL', 
     'legacy USD/EUR-only + formatBRL fallback must stay gone'
   );
   assert.match(body, /Intl\.NumberFormat/);
+});
+
+test('PAGO Livro BRL uses charge÷FX (PLN), not catalog total without markup', () => {
+  // STF-20261208-C6F9AF8645 — Admin Total R$ 207,26 (PLN 148,57); catalog livro was R$ 110,45.
+  const order = {
+    chargeCurrency: 'PLN',
+    chargeAmount: 148.57,
+    chargeFxRate: 148.57 / 207.26,
+    total: 110.45
+  };
+  const livro = formatOrderLivroBrl(order);
+  assert.equal(livro, 'R$ 207,26');
+  assert.notEqual(livro, formatBRL(110.45));
+  const charged = formatOrderCharge(order);
+  assert.doesNotMatch(charged, /^R\$/);
+  assert.match(charged, /148/);
+});
+
+test('Livro BRL falls back to catalog total when FX missing', () => {
+  assert.equal(
+    formatOrderLivroBrl({ chargeCurrency: 'PLN', chargeAmount: 148.57, total: 110.45 }),
+    'R$ 110,45'
+  );
+});
+
+test('worker.js PAGO Livro BRL must use formatOrderLivroBrl, not formatBRL(order.total)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const src = await readFile(new URL('./worker.js', import.meta.url), 'utf8');
+  assert.match(src, /function formatOrderLivroBrl\(order\)/);
+  assert.match(src, /'Livro BRL': formatOrderLivroBrl\(order\)/);
+  assert.doesNotMatch(
+    src,
+    /'Livro BRL': formatBRL\(order\.total\)/,
+    'Livro BRL must not reuse catalog order.total'
+  );
 });
