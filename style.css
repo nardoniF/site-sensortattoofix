@@ -442,6 +442,25 @@ html[lang="sv"] .nav-main a,
 html[lang="no"] .nav-main a,
 html[lang="sl"] .nav-main a { font-size: 0.72rem; padding: 4px 1px; }
 
+/* Header JA: CJK longo (私たちについて / お問い合わせ) — fonte menor + wrap em 2 linhas */
+html[lang="ja"] .site-nav { gap: 8px; }
+html[lang="ja"] .logo-text { font-size: 1.18rem; }
+html[lang="ja"] .logo-tagline { font-size: 0.7rem; }
+html[lang="ja"] .logo-area { --logo-h: 96px; }
+html[lang="ja"] .site-social { min-width: 88px; padding: 0 8px; gap: 4px; }
+html[lang="ja"] .nav-actions { gap: 6px; }
+html[lang="ja"] .nav-main { gap: 2px 5px; }
+html[lang="ja"] .nav-main a {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    padding: 4px 2px;
+    white-space: normal;
+    text-align: center;
+    max-width: 6.2em;
+}
+
 @media (max-width: 1360px) {
     html[lang="it"] .logo-lockup .logo-tagline,
     html[lang="fr"] .logo-lockup .logo-tagline,
@@ -451,7 +470,13 @@ html[lang="sl"] .nav-main a { font-size: 0.72rem; padding: 4px 1px; }
     html[lang="es"] .logo-lockup .logo-tagline,
     html[lang="sv"] .logo-lockup .logo-tagline,
     html[lang="no"] .logo-lockup .logo-tagline,
-    html[lang="sl"] .logo-lockup .logo-tagline { display: none; }
+    html[lang="sl"] .logo-lockup .logo-tagline,
+    html[lang="ja"] .logo-lockup .logo-tagline { display: none; }
+}
+
+@media (max-width: 1280px) {
+    html[lang="ja"] .nav-main a { font-size: 0.7rem; max-width: 5.8em; padding: 3px 1px; }
+    html[lang="ja"] .site-social { min-width: 80px; padding: 0 6px; }
 }
 
 @media (max-width: 1180px) {
