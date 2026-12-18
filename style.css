@@ -234,7 +234,7 @@ nav,
     height: 12px;
 }
 
-/* Seletor compacto de idiomas (BR…JA) — menu em 2 colunas para caber no ecrã */
+/* Seletor compacto de idiomas (BR…JA) — 1 coluna com scroll */
 .nav-lang-switcher {
     position: relative;
     flex-direction: row;
@@ -266,10 +266,10 @@ nav,
     z-index: 1200;
     list-style: none;
     margin: 0;
-    padding: 6px;
-    min-width: 168px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    min-width: 88px;
+    display: flex;
+    flex-direction: column;
     gap: 2px;
     background: #111;
     border: 1px solid #333;
