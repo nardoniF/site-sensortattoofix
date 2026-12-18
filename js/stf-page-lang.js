@@ -1,11 +1,11 @@
 /**
- * Detecção centralizada de idioma do site (PT, EN, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI).
+ * Detecção centralizada de idioma do site (PT, EN, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI, JA).
  * /pt/ no .com = português europeu INT (Portugal); raiz .com.br = PT-BR.
  */
 window.STF_PAGE_LANG = (function () {
-  const LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
-  const INTL_PATH_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
-  const INTL_PATH_RE = /^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/;
+  const LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
+  const INTL_PATH_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
+  const INTL_PATH_RE = /^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/;
 
   function isComHost() {
     const h = String(location.hostname || '').toLowerCase();
@@ -21,7 +21,7 @@ window.STF_PAGE_LANG = (function () {
     const path = location.pathname;
     // /pt/ before other checks — on .com this is Portugal INT, not BR.
     if (isComPtPath(path)) return 'pt';
-    for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']) {
+    for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja']) {
       if (path === `/${lang}` || path.includes(`/${lang}/`)) return lang;
     }
     if (isComHost()) return 'en';
@@ -55,7 +55,7 @@ window.STF_PAGE_LANG = (function () {
 
   const LANG_DEFAULT_COUNTRY = {
     pt: 'BR', en: 'US', it: 'IT', de: 'DE', es: 'ES', pl: 'PL', sl: 'SI',
-    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI'
+    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI', ja: 'JP'
   };
 
   /** ISO país padrão para checkout/endereço conforme idioma do site. */

@@ -1,6 +1,6 @@
 /**
  * Storefront proxy — serves pinned GitHub commit via jsDelivr.
- * - .com / www.sensortattoofix.com → EN (/) + PT/IT/DE/ES/PL/SL/FR/NL/SV/NO/FI (/pt/, /it/, /de/, …)
+ * - .com / www.sensortattoofix.com → EN (/) + PT/IT/DE/ES/PL/SL/FR/NL/SV/NO/FI/JA (/pt/, /it/, /de/, /ja/, …)
  * - .com.br → Portuguese BR (repo root); paths /pt|/de|/es|…|/en redirecionam ao .com
  * - First-hit: cookie / CF-IPCountry / Accept-Language → redirect para idioma nativo
  * IMPORTANT: pin COMMIT after each push so domains are not stuck on stale @main cache.
@@ -79,7 +79,7 @@ const COM_SHARED_ROOT_PAGES = new Set([
   '/google7b1cb2c1f70b0fda.html',
 ]);
 
-const INTL_LANGS = ['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+const INTL_LANGS = ['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
 
 /**
  * Guias SEO no root do .com → arquivo em /en/.
@@ -346,7 +346,7 @@ export default {
     // First-hit locale: Polônia → /pl/, Alemanha → /de/, etc. (não aplica a bots)
     if (!isBotUserAgent(request.headers.get('user-agent'))) {
       const force = String(url.searchParams.get('stf_lang') || '').toLowerCase();
-      const forcedLang = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].includes(force) ? force : null;
+      const forcedLang = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'].includes(force) ? force : null;
       if (forcedLang) url.searchParams.delete('stf_lang');
       const preferred = forcedLang || resolvePreferredLang({
         cookieHeader: request.headers.get('cookie'),

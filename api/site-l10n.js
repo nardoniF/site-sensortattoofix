@@ -6,7 +6,7 @@
 
 import homeL10nStatic from './home-content-l10n.json' with { type: 'json' };
 
-export const SITE_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+export const SITE_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
 
 export const LANG_NATIVE = {
   pt: { name: 'português brasileiro', region: 'Brasil' },
@@ -20,7 +20,8 @@ export const LANG_NATIVE = {
   nl: { name: 'Nederlands', region: 'Nederland' },
   sv: { name: 'svenska', region: 'Sverige' },
   no: { name: 'norsk bokmål', region: 'Norge' },
-  fi: { name: 'suomi', region: 'Suomi' }
+  fi: { name: 'suomi', region: 'Suomi' },
+  ja: { name: '日本語', region: '日本' }
 };
 
 const L10N_MODEL = '@cf/meta/llama-3.1-8b-instruct';

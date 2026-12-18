@@ -810,7 +810,7 @@ window.STF_I18N = (function () {
     }
   };
 
-  const PATH_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+  const PATH_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
   const OVERRIDE_GLOBALS = {
     it: 'STF_I18N_IT',
     de: 'STF_I18N_DE',
@@ -821,7 +821,8 @@ window.STF_I18N = (function () {
     nl: 'STF_I18N_NL',
     sv: 'STF_I18N_SV',
     no: 'STF_I18N_NO',
-    fi: 'STF_I18N_FI'
+    fi: 'STF_I18N_FI',
+    ja: 'STF_I18N_JA'
   };
 
   function isComPtPath() {
@@ -856,7 +857,8 @@ window.STF_I18N = (function () {
       nl: 'page.checkoutTitleNl',
       sv: 'page.checkoutTitleSv',
       no: 'page.checkoutTitleNo',
-      fi: 'page.checkoutTitleFi'
+      fi: 'page.checkoutTitleFi',
+      ja: 'page.checkoutTitleJa'
     };
     return map[lang] || 'page.checkoutTitleEn';
   }
@@ -872,7 +874,8 @@ window.STF_I18N = (function () {
       nl: 'page.checkoutDescNl',
       sv: 'page.checkoutDescSv',
       no: 'page.checkoutDescNo',
-      fi: 'page.checkoutDescFi'
+      fi: 'page.checkoutDescFi',
+      ja: 'page.checkoutDescJa'
     };
     return map[lang] || 'page.checkoutDescEn';
   }
@@ -888,7 +891,8 @@ window.STF_I18N = (function () {
       nl: 'store.metaDescNl',
       sv: 'store.metaDescSv',
       no: 'store.metaDescNo',
-      fi: 'store.metaDescFi'
+      fi: 'store.metaDescFi',
+      ja: 'store.metaDescJa'
     };
     return map[lang] || 'store.metaDescEn';
   }
@@ -904,7 +908,8 @@ window.STF_I18N = (function () {
       nl: 'ondeComprar.pageTitleNl',
       sv: 'ondeComprar.pageTitleSv',
       no: 'ondeComprar.pageTitleNo',
-      fi: 'ondeComprar.pageTitleFi'
+      fi: 'ondeComprar.pageTitleFi',
+      ja: 'ondeComprar.pageTitleJa'
     };
     if (lang === 'pt') return 'ondeComprar.pageTitle';
     return map[lang] || 'ondeComprar.pageTitleEn';
@@ -921,7 +926,8 @@ window.STF_I18N = (function () {
       nl: 'ondeComprar.metaDescNl',
       sv: 'ondeComprar.metaDescSv',
       no: 'ondeComprar.metaDescNo',
-      fi: 'ondeComprar.metaDescFi'
+      fi: 'ondeComprar.metaDescFi',
+      ja: 'ondeComprar.metaDescJa'
     };
     if (lang === 'pt') return 'ondeComprar.metaDesc';
     return map[lang] || 'ondeComprar.metaDescEn';
@@ -959,7 +965,7 @@ window.STF_I18N = (function () {
   function getPathLang() {
     const path = location.pathname;
     if (path === '/pt' || path.includes('/pt/')) return 'pt';
-    for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']) {
+    for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja']) {
       if (path.includes(`/${lang}/`) || path === `/${lang}`) return lang;
     }
     if (isComHost()) return 'en';
@@ -990,6 +996,7 @@ window.STF_I18N = (function () {
   function isSv() { return getLang() === 'sv'; }
   function isNo() { return getLang() === 'no'; }
   function isFi() { return getLang() === 'fi'; }
+  function isJa() { return getLang() === 'ja'; }
 
   /** True for non-BR UI shells — includes .com /pt/ (Portugal INT). */
   function isLocalized() {
@@ -1031,7 +1038,7 @@ window.STF_I18N = (function () {
   }
 
   function setLang(lang) {
-    const htmlLang = { pt: 'pt-BR', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl', fr: 'fr', nl: 'nl', sv: 'sv', no: 'no', fi: 'fi' };
+    const htmlLang = { pt: 'pt-BR', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl', fr: 'fr', nl: 'nl', sv: 'sv', no: 'no', fi: 'fi', ja: 'ja' };
     const l = PATH_LANGS.includes(lang) ? lang : (lang === 'pt' ? 'pt' : 'en');
     try { sessionStorage.setItem('stf_lang', l); } catch (e) { /* ignore */ }
     document.documentElement.lang = (l === 'pt' && isComPtPath()) ? 'pt-PT' : (htmlLang[l] || l);
@@ -1046,7 +1053,7 @@ window.STF_I18N = (function () {
       s = window.STF_I18N_PT_EU[key];
     }
     if (!s) s = STRINGS[lang]?.[key];
-    if (!s && ['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].includes(lang)) s = STRINGS.en?.[key];
+    if (!s && ['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'].includes(lang)) s = STRINGS.en?.[key];
     if (!s && lang === 'it') s = STRINGS.en?.[key];
     if (!s) s = STRINGS.pt[key] ?? key;
     if (vars) {
@@ -1732,7 +1739,7 @@ window.STF_I18N = (function () {
   });
 
   return {
-    t, getLang, isEn, isIt, isDe, isEs, isPl, isSl, isFr, isNl, isSv, isNo, isFi, isLocalized, checkoutMarket, isIntlCheckoutShell, setLang, inEnDir, inItDir, inLangDir, assetPrefix, pageHref, accountHref, comprarPageHref,
+    t, getLang, isEn, isIt, isDe, isEs, isPl, isSl, isFr, isNl, isSv, isNo, isFi, isJa, isLocalized, checkoutMarket, isIntlCheckoutShell, setLang, inEnDir, inItDir, inLangDir, assetPrefix, pageHref, accountHref, comprarPageHref,
     applyCheckoutDom, applyCheckoutFormPlaceholders, applyPayCurrencyCopy, resolveCheckoutChargeCurrency,
     applyLojaDom, applyContaDom, applyOndeComprarDom, applyShellDom,
     langQuery, lojaHref, STRINGS

@@ -234,6 +234,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'Sensor TattooFix-lins',
       nameNo: 'Sensor TattooFix-linse',
       nameFi: 'Sensor TattooFix -linssi',
+      nameJa: 'Sensor TattooFix レンズ',
       descriptionDe: 'Optische Linse für Smartwatches auf tätowierter Haut',
       descriptionEs: 'Lente óptica para smartwatches en piel tatuada',
       descriptionPl: 'Soczewka optyczna do smartwatchy na tatuowanej skórze',
@@ -243,6 +244,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Optisk lins för smartklockor på tatuerad hud',
       descriptionNo: 'Optisk linse for smartklokker på tatovert hud',
       descriptionFi: 'Optinen linssi älykelloille tatuoidulle iholle',
+      descriptionJa: 'タトゥーのある肌向けスマートウォッチ用光学レンズ',
       price: 62.9,
       image: 'https://www.sensortattoofix.com.br/images/brand/sensortattoofix.jpg',
       active: true,
@@ -270,6 +272,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'Kit Smartband Tattoo Friendly',
       nameNo: 'Kit Smartband Tattoo Friendly',
       nameFi: 'Kit Smartband Tattoo Friendly',
+      nameJa: 'Kit Smartband Tattoo Friendly',
       descriptionDe: 'Optische Linse für Smartbands auf tätowierter Haut — komplettes Kit',
       descriptionEs: 'Lente óptica para smartbands en piel tatuada — kit completo',
       descriptionPl: 'Soczewka optyczna do opasek na tatuowanej skórze — pełny zestaw',
@@ -279,6 +282,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Optisk lins för smartbands på tatuerad hud — komplett kit',
       descriptionNo: 'Optisk linse for smartbånd på tatovert hud — komplett sett',
       descriptionFi: 'Optinen linssi älyrannekkeille tatuoidulle iholle — täysi paketti',
+      descriptionJa: 'タトゥーのある肌向けスマートバンド用光学レンズ — フルキット',
       price: 62.9,
       image: '/images/smartband/kit-br/01-embalagem.jpg',
       images: [
@@ -313,6 +317,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'SensorTattooFix smartband-lins',
       nameNo: 'SensorTattooFix smartband-linse',
       nameFi: 'SensorTattooFix-älyrannekkeen linssi',
+      nameJa: 'SensorTattooFix スマートバンドレンズ',
       descriptionDe: 'Entwickelt für optische Sensoren von Smartbands auf tätowierter Haut.',
       descriptionEs: 'Diseñada para sensores ópticos de smartband en piel tatuada.',
       descriptionPl: 'Zaprojektowana dla czujników optycznych opasek na tatuowanej skórze.',
@@ -322,6 +327,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Utformad för smartbands optiska sensorer på tatuerad hud.',
       descriptionNo: 'Designet for smartbånds optiske sensorer på tatovert hud.',
       descriptionFi: 'Suunniteltu älyrannekkeiden optisille antureille tatuoidulle iholle.',
+      descriptionJa: 'タトゥーのある肌向けスマートバンド光学センサー用。',
       price: 62.9,
       intlMarkupPercent: 65,
       intlBaseBrl: 103.79,
@@ -363,6 +369,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'SensorTattooFix optisk lins',
       nameNo: 'SensorTattooFix optisk linse',
       nameFi: 'SensorTattooFix-optinen linssi',
+      nameJa: 'SensorTattooFix 光学レンズ',
       descriptionDe: 'Entwickelt für optische Sensoren von Smartwatches auf tätowierter Haut.',
       descriptionEs: 'Diseñada para sensores ópticos de smartwatch en piel tatuada.',
       descriptionPl: 'Zaprojektowana dla czujników optycznych smartwatcha na tatuowanej skórze.',
@@ -372,6 +379,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Utformad för smartklockors optiska sensorer på tatuerad hud.',
       descriptionNo: 'Designet for smartklokkers optiske sensorer på tatovert hud.',
       descriptionFi: 'Suunniteltu älykellojen optisille antureille tatuoidulle iholle.',
+      descriptionJa: 'タトゥーのある肌向けスマートウォッチ光学センサー用レンズ。',
       price: 72.9,
       intlMarkupPercent: 65,
       intlBaseBrl: 120.29,
@@ -1543,9 +1551,9 @@ function supplementKitFromSite(kvProduct, siteProduct) {
   }
   const TEXT_I18N_FIELDS = [
     'nameEn', 'nameIt', 'nameDe', 'nameEs', 'namePl', 'nameSl',
-    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi',
+    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi', 'nameJa',
     'descriptionEn', 'descriptionIt', 'descriptionDe', 'descriptionEs', 'descriptionPl', 'descriptionSl',
-    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi'
+    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi', 'descriptionJa', 'descriptionJa'
   ];
   TEXT_I18N_FIELDS.forEach((field) => {
     if (!merged[field] && siteProduct?.[field]) merged[field] = siteProduct[field];
@@ -1569,9 +1577,9 @@ function supplementAggregatedFromSite(kvProduct, siteProduct) {
     'aggregated',
     'requiresSmartwatch',
     'nameEn', 'nameIt', 'nameDe', 'nameEs', 'namePl', 'nameSl',
-    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi',
+    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi', 'nameJa',
     'descriptionEn', 'descriptionIt', 'descriptionDe', 'descriptionEs', 'descriptionPl', 'descriptionSl',
-    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi',
+    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi', 'descriptionJa', 'descriptionJa',
     'markets',
     'images',
     'priceUsd',
@@ -2420,6 +2428,7 @@ function publicProductFields(p, config) {
   if (p.nameSv) row.nameSv = p.nameSv;
   if (p.nameNo) row.nameNo = p.nameNo;
   if (p.nameFi) row.nameFi = p.nameFi;
+  if (p.nameJa) row.nameJa = p.nameJa;
   if (p.descriptionEn) row.descriptionEn = p.descriptionEn;
   if (p.descriptionIt) row.descriptionIt = p.descriptionIt;
   if (p.descriptionDe) row.descriptionDe = p.descriptionDe;
@@ -2431,6 +2440,7 @@ function publicProductFields(p, config) {
   if (p.descriptionSv) row.descriptionSv = p.descriptionSv;
   if (p.descriptionNo) row.descriptionNo = p.descriptionNo;
   if (p.descriptionFi) row.descriptionFi = p.descriptionFi;
+  if (p.descriptionJa) row.descriptionJa = p.descriptionJa;
   if (p.packaging) row.packaging = p.packaging;
   if (p.compatibility) row.compatibility = p.compatibility;
   if (p.compatibleWatchModels?.length) row.compatibleWatchModels = p.compatibleWatchModels;
@@ -2585,7 +2595,7 @@ function isIntlCheckoutLocale(locale) {
   // Keep in sync with PATH_LANGS / INTL_PATH_LANGS on the storefront (js/stf-*.js).
   // Missing fr/nl/sv/no/fi made PayPal charge BRL for FR/NL/… checkouts.
   return l === 'en' || l === 'it' || l === 'de' || l === 'es' || l === 'pl' || l === 'sl'
-    || l === 'fr' || l === 'nl' || l === 'sv' || l === 'no' || l === 'fi';
+    || l === 'fr' || l === 'nl' || l === 'sv' || l === 'no' || l === 'fi' || l === 'ja';
 }
 
 function orderCheckoutLangPath(order) {
@@ -2600,6 +2610,7 @@ function orderCheckoutLangPath(order) {
   if (l === 'sv') return '/sv';
   if (l === 'no') return '/no';
   if (l === 'fi') return '/fi';
+  if (l === 'ja') return '/ja';
   // Portugal INT storefront (.com /pt/) — never treat as BR root
   if (l === 'pt' && orderLooksInternationalDestination(order)) return '/pt';
   return '';
@@ -3315,6 +3326,7 @@ function customerFieldLabel(loc) {
   if (loc === 'sv') return 'Kund';
   if (loc === 'no') return 'Kunde';
   if (loc === 'fi') return 'Asiakas';
+  if (loc === 'ja') return 'お客様';
   return 'Cliente';
 }
 
@@ -3408,6 +3420,14 @@ function buildTrackingEmailCopy(loc, orderId, code, trackUrl, config) {
       tracking: 'Seuranta',
       trackShipment: 'Seuraa lähetystä',
       messageLabel: 'Viesti'
+    },
+    ja: {
+      subject: `追跡番号が利用可能です — ${orderId}`,
+      message: `ご注文を発送しました。追跡番号: ${code}。こちらで追跡: ${trackUrl}`,
+      order: '注文',
+      tracking: '追跡',
+      trackShipment: '荷物を追跡',
+      messageLabel: 'メッセージ'
     }
   };
   // Intl desconhecido → EN (nunca PT).
@@ -3725,6 +3745,14 @@ function intlPaidShipMessage(loc, kind, ctx = {}) {
       intlLens: 'Vaša mednarodna leča bo poslana v 2 delovnih dneh. Sledenje boste prejeli po e-pošti.',
       intlKit: 'Vaš Prime komplet bo poslan v 2 delovnih dneh. Sledenje boste prejeli po e-pošti.',
       default: 'Vaš komplet bo poslan v 2 delovnih dneh. Sledenje boste prejeli po e-pošti.',
+    },
+    ja: {
+      uberTrack: `Uber配送が確定しました。追跡: ${url}`,
+      uberPending: 'Uber配送を依頼しました。追跡リンクをまもなくメールでお送りします。',
+      motoboy: `ご注文は約${hours}時間以内にクーリエで配達されます。必要に応じてドライバーからご連絡する場合があります。`,
+      intlLens: '国際レンズは2営業日以内に発送します。追跡番号をメールでお送りします。',
+      intlKit: 'Primeキットは2営業日以内に発送します。追跡番号をメールでお送りします。',
+      default: 'キットは2営業日以内に発送します。追跡番号をメールでお送りします。',
     },
     en: {
       uberTrack: `Uber delivery confirmed. Track it here: ${url}`,
@@ -4264,6 +4292,23 @@ function paidReceiptCopy(order, config, message) {
         ...(orderTrackingCode(order) ? {
           'Sledenje pošiljke': orderTrackingCode(order),
           'Sledi pošiljki': trackingUrlForOrder(order, orderTrackingCode(order), customerSiteBase(order, config))
+        } : {})
+      },
+      footerSite: 'sensortattoofix.com'
+    };
+  }
+  if (loc === 'ja') {
+    return {
+      subject: `お支払い確認 — ${order.orderId}`,
+      customerLabel: 'お客様',
+      fields: {
+        '注文': order.orderId,
+        'ステータス': '支払済み',
+        '金額': amount,
+        'メッセージ': message,
+        ...(orderTrackingCode(order) ? {
+          '追跡番号': orderTrackingCode(order),
+          '荷物を追跡': trackingUrlForOrder(order, orderTrackingCode(order), customerSiteBase(order, config))
         } : {})
       },
       footerSite: 'sensortattoofix.com'
@@ -11449,7 +11494,7 @@ function computePayPalFee(amountBrl, config) {
 const FX_CURRENCY_MAP = {
   US: 'USD', CA: 'CAD', MX: 'MXN', GB: 'GBP', IE: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR',
   ES: 'EUR', PT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', CH: 'CHF', SE: 'SEK', NO: 'NOK',
-  DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'JPY', KR: 'KRW', CN: 'CNY',
+  DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'USD', KR: 'KRW', CN: 'CNY',
   HK: 'HKD', SG: 'SGD', IN: 'INR', AE: 'AED', IL: 'ILS', ZA: 'ZAR', AR: 'ARS', CL: 'CLP',
   CO: 'COP', UY: 'UYU', PY: 'PYG', BR: 'BRL'
 };
@@ -14982,7 +15027,7 @@ async function ensureStorePromoCoupon(env) {
 
 function normalizePromoLocale(raw) {
   const l = String(raw || '').toLowerCase().split(/[-_]/)[0];
-  const allowed = new Set(['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']);
+  const allowed = new Set(['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja']);
   return allowed.has(l) ? l : 'pt';
 }
 
@@ -15003,7 +15048,7 @@ function localeFromCountryCode(code) {
     NO: 'no',
     FI: 'fi',
     US: 'en', GB: 'en', IE: 'en', AU: 'en', NZ: 'en', CA: 'en', ZA: 'en',
-    SG: 'en', HK: 'en', AE: 'en', JP: 'en', KR: 'en', DK: 'en', CZ: 'en', IN: 'en'
+    SG: 'en', HK: 'en', AE: 'en', JP: 'ja', KR: 'en', DK: 'en', CZ: 'en', IN: 'en'
   };
   return map[c] || null;
 }
@@ -15021,7 +15066,7 @@ function localeFromPhone(telefone) {
     ['55', 'pt'], ['54', 'es'], ['56', 'es'], ['57', 'es'], ['52', 'es'],
     ['49', 'de'], ['48', 'pl'], ['47', 'no'], ['46', 'sv'], ['45', 'en'], ['44', 'en'],
     ['43', 'de'], ['41', 'de'], ['39', 'it'], ['34', 'es'], ['33', 'fr'], ['32', 'fr'], ['31', 'nl'],
-    ['27', 'en'], ['61', 'en'], ['64', 'en'], ['81', 'en'], ['82', 'en'], ['65', 'en'],
+    ['27', 'en'], ['61', 'en'], ['64', 'en'], ['81', 'ja'], ['82', 'en'], ['65', 'en'],
     ['1', 'en']
   ];
   const explicitIntl = raw.startsWith('+') || raw.startsWith('00');

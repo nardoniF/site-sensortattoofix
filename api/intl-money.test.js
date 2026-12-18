@@ -90,9 +90,16 @@ test('applyMarkupFxToIntlProducts only touches INT market rows', () => {
   assert.equal(products[1].intlMarkupPercent, 65);
 });
 
+test('Japan/ja charge USD not JPY', () => {
+  assert.equal(currencyForCountryFromRegistry('JP', DEFAULT_INTL_CURRENCIES), 'USD');
+  assert.equal(currencyForLocaleFromRegistry('ja', DEFAULT_INTL_CURRENCIES), 'USD');
+  assert.ok(!DEFAULT_INTL_CURRENCIES.some((c) => c.code === 'JPY'));
+});
+
 test('currencyForLocaleFromRegistry follows langs', () => {
   assert.equal(currencyForLocaleFromRegistry('pl', DEFAULT_INTL_CURRENCIES), 'PLN');
   assert.equal(currencyForLocaleFromRegistry('en', DEFAULT_INTL_CURRENCIES), 'USD');
+  assert.equal(currencyForLocaleFromRegistry('ja', DEFAULT_INTL_CURRENCIES), 'USD');
   assert.equal(currencyForLocaleFromRegistry('sv', DEFAULT_INTL_CURRENCIES), 'SEK');
 });
 

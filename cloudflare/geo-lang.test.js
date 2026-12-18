@@ -22,6 +22,7 @@ test('country → lang', () => {
   assert.equal(langFromCountry('SE'), 'sv');
   assert.equal(langFromCountry('NO'), 'no');
   assert.equal(langFromCountry('FI'), 'fi');
+  assert.equal(langFromCountry('JP'), 'ja');
   assert.equal(langFromCountry('MC'), 'fr');
   assert.equal(langFromCountry('XX'), null);
 });
@@ -35,6 +36,7 @@ test('Accept-Language', () => {
   assert.equal(langFromAcceptLanguage('sv-SE,sv;q=0.9'), 'sv');
   assert.equal(langFromAcceptLanguage('nb-NO,nb;q=0.9'), 'no');
   assert.equal(langFromAcceptLanguage('fi-FI,fi;q=0.9'), 'fi');
+  assert.equal(langFromAcceptLanguage('ja-JP,ja;q=0.9'), 'ja');
 });
 
 test('cookie wins over country', () => {
@@ -85,6 +87,10 @@ test('localeRedirectTarget .com home', () => {
   assert.equal(
     localeRedirectTarget({ ...base, preferred: 'fi' }),
     'https://www.sensortattoofix.com/fi/'
+  );
+  assert.equal(
+    localeRedirectTarget({ ...base, preferred: 'ja' }),
+    'https://www.sensortattoofix.com/ja/'
   );
 });
 

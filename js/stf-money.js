@@ -6,7 +6,7 @@ window.STF_MONEY = (function () {
   const COUNTRY_CURRENCY = {
     US: 'USD', CA: 'CAD', MX: 'MXN', GB: 'GBP', IE: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR',
     ES: 'EUR', PT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', FI: 'EUR', SI: 'EUR', CH: 'CHF',
-    SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'JPY',
+    SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'USD',
     KR: 'KRW', CN: 'CNY', HK: 'HKD', SG: 'SGD', IN: 'INR', AE: 'AED', IL: 'ILS', ZA: 'ZAR',
     AR: 'ARS', CL: 'CLP', CO: 'COP', UY: 'UYU', PY: 'PYG', BR: 'BRL'
   };
@@ -24,12 +24,13 @@ window.STF_MONEY = (function () {
     nl: 'EUR',
     fi: 'EUR',
     sv: 'SEK',
-    no: 'NOK'
+    no: 'NOK',
+    ja: 'USD'
   };
 
   const LANG_COUNTRY = {
     en: 'US', it: 'IT', de: 'DE', es: 'ES', pl: 'PL', sl: 'SI',
-    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI', pt: 'PT'
+    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI', pt: 'PT', ja: 'JP'
   };
 
   function isComPtPath() {
@@ -45,7 +46,7 @@ window.STF_MONEY = (function () {
 
   const COUNTRY_LOCALE = {
     IT: 'it-IT', US: 'en-US', GB: 'en-GB', BR: 'pt-BR', FR: 'fr-FR', NL: 'nl-NL',
-    DE: 'de-DE', ES: 'es-ES', PL: 'pl-PL', SI: 'sl-SI', SE: 'sv-SE', NO: 'nb-NO', FI: 'fi-FI'
+    DE: 'de-DE', ES: 'es-ES', PL: 'pl-PL', SI: 'sl-SI', SE: 'sv-SE', NO: 'nb-NO', FI: 'fi-FI', JP: 'ja-JP'
   };
 
   let cache = { currency: null, rate: null, at: 0 };
@@ -63,7 +64,7 @@ window.STF_MONEY = (function () {
     if (window.STF_I18N?.getLang) return window.STF_I18N.getLang();
     const path = typeof location !== 'undefined' ? location.pathname : '';
     if (path === '/pt' || path.indexOf('/pt/') === 0) return 'pt';
-    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i);
+    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/i);
     if (m) return m[1].toLowerCase();
     if (isIntlHost()) return 'en';
     return 'pt';
@@ -123,7 +124,7 @@ window.STF_MONEY = (function () {
   function isVisitorLocalized() {
     if (isIntlHost()) return true;
     const path = typeof location !== 'undefined' ? location.pathname : '';
-    return /^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/.test(path);
+    return /^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/.test(path);
   }
 
   function formatBRL(n) {

@@ -191,7 +191,7 @@
     const reviews = document.getElementById('home-reviews-root');
     if (!root && !reviews) return;
     const lang = pageLang();
-    if (['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].includes(lang)) await loadL10n();
+    if (['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'].includes(lang)) await loadL10n();
     const cfg = await loadConfig();
     renderFaq(cfg.homeFaq, lang);
     renderReviews(cfg.homeReviews, lang);

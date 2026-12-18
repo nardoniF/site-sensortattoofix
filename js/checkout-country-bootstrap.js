@@ -22,7 +22,8 @@
     const lang = pageLang();
     const map = {
       pt: 'pt', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl',
-      fr: 'fr', nl: 'nl', sv: 'sv', no: 'nb', fi: 'fi'
+      fr: 'fr', nl: 'nl', sv: 'sv', no: 'nb', fi: 'fi',
+      ja: 'ja'
     };
     // Portugal INT storefront uses pt-PT DisplayNames
     if (lang === 'pt' && window.STF_PAGE_LANG?.isComPtPath?.()) return 'pt';
@@ -35,7 +36,8 @@
     }
     const map = {
       pt: 'BR', en: 'US', it: 'IT', de: 'DE', es: 'ES', pl: 'PL', sl: 'SI',
-      fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI'
+      fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI',
+      ja: 'JP'
     };
     if (pageLang() === 'pt' && window.STF_PAGE_LANG?.isComPtPath?.()) return 'PT';
     return map[pageLang()] || (isComBrHost() ? 'BR' : 'US');
@@ -53,7 +55,7 @@
     const labels = {
       it: 'Altro paese', de: 'Anderes Land', es: 'Otro país', pl: 'Inny kraj',
       sl: 'Druga država', fr: 'Autre pays', nl: 'Ander land', sv: 'Annat land',
-      no: 'Annet land', fi: 'Muu maa', en: 'Other country'
+      no: 'Annet land', fi: 'Muu maa', ja: 'その他の国', en: 'Other country'
     };
     return labels[pageLang()] || labels.en;
   }

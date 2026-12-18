@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const workerSrc = fs.readFileSync(path.join(__dirname, 'worker.js'), 'utf8');
 
-const INTL_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+const INTL_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
 
 test('worker defines buildTrackingEmailCopy with packs for every intl checkout lang', () => {
   assert.match(workerSrc, /function buildTrackingEmailCopy\(/);
@@ -64,7 +64,8 @@ function packKeys(loc) {
     nl: ['Bestelling', 'Tracking', 'Zending volgen', 'Bericht'],
     sv: ['Beställning', 'Spårning', 'Spåra försändelse', 'Meddelande'],
     no: ['Bestilling', 'Sporing', 'Spor forsendelse', 'Melding'],
-    fi: ['Tilaus', 'Seuranta', 'Seuraa lähetystä', 'Viesti']
+    fi: ['Tilaus', 'Seuranta', 'Seuraa lähetystä', 'Viesti'],
+    ja: ['注文', '追跡', '荷物を追跡', 'メッセージ']
   };
   return packs[loc] || null;
 }
