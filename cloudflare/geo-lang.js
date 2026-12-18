@@ -131,11 +131,11 @@ export function prefCookieHeader(lang, maxAgeSec = 60 * 60 * 24 * 365) {
   return `${PREF_COOKIE}=${l}; Path=/; Max-Age=${maxAgeSec}; SameSite=Lax; Secure`;
 }
 
-/** Paths on .com that are the English default (no /de|/pl|… prefix). */
+/** Paths on .com that are the English default (no /pt|/de|/pl|… prefix). */
 export function isComEnglishEntryPath(pathname) {
   const p = String(pathname || '');
   if (p === '/' || p === '' || p === '/index.html') return true;
-  if (/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i.test(p)) return false;
+  if (/^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i.test(p)) return false;
   if (/^\/[a-z0-9_-]+\.html$/i.test(p)) return true;
   return false;
 }
@@ -163,9 +163,10 @@ export function localeRedirectTarget({ hostOrigin, pathname, search, br, preferr
     return null;
   }
 
-  // .com: only prefix /de|/pl|… within the same host; never send pt → .com.br
+  // .com: prefix /pt|/de|/pl|… within the same host; never bounce pt → .com.br
   if (!isComEnglishEntryPath(path)) return null;
-  if (lang === 'en' || lang === 'pt') return null;
+  if (lang === 'en') return null;
+  // preferred pt (Portugal / Accept-Language pt) → /pt/ INT storefront on .com
 
   const isHome = path === '/' || path === '' || path === '/index.html';
   const file = isHome ? '' : path.replace(/^\//, '');
@@ -177,7 +178,7 @@ export function localeRedirectTarget({ hostOrigin, pathname, search, br, preferr
 /** Lang implied by current path (for setting preference cookie). */
 export function langFromPathname(pathname, br) {
   const path = String(pathname || '');
-  const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i);
+  const m = path.match(/^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i);
   if (m) return m[1].toLowerCase();
   if (br) return 'pt';
   return 'en';

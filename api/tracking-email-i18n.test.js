@@ -36,6 +36,17 @@ test('maybeNotifyTrackingAvailable uses buildTrackingEmailCopy (not PT-only else
   );
 });
 
+test('Portugal INT e-mails use .com host (customerEmailSiteHost), not forced .com.br on loc=pt', () => {
+  assert.match(workerSrc, /function customerEmailSiteHost\(/);
+  assert.match(workerSrc, /customerEmailSiteHost\(order\)/);
+  assert.match(workerSrc, /l === 'pt' && orderLooksInternationalDestination\(order\)\) return '\/pt'/);
+  // tracking footer must not hardcode loc===pt → .com.br
+  assert.doesNotMatch(
+    workerSrc,
+    /loc === 'pt' \? 'sensortattoofix\.com\.br' : 'sensortattoofix\.com'/
+  );
+});
+
 test('orderCheckoutLocale falls back to EN for intl without locale (not forced PT)', () => {
   assert.match(workerSrc, /orderLooksInternationalDestination\(order\)\) return 'en'/);
 });

@@ -1,18 +1,26 @@
 /**
  * Detecção centralizada de idioma do site (PT, EN, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI).
+ * /pt/ no .com = português europeu INT (Portugal); raiz .com.br = PT-BR.
  */
 window.STF_PAGE_LANG = (function () {
   const LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
-  const INTL_PATH_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
-  const INTL_PATH_RE = /^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/;
+  const INTL_PATH_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+  const INTL_PATH_RE = /^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/;
 
   function isComHost() {
     const h = String(location.hostname || '').toLowerCase();
     return h === 'sensortattoofix.com' || h === 'www.sensortattoofix.com';
   }
 
+  function isComPtPath(path) {
+    const p = path || location.pathname;
+    return p === '/pt' || p.indexOf('/pt/') === 0;
+  }
+
   function fromPath() {
     const path = location.pathname;
+    // /pt/ before other checks — on .com this is Portugal INT, not BR.
+    if (isComPtPath(path)) return 'pt';
     for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']) {
       if (path === `/${lang}` || path.includes(`/${lang}/`)) return lang;
     }
@@ -26,7 +34,7 @@ window.STF_PAGE_LANG = (function () {
       const fromI18n = window.STF_I18N?.getLang?.();
       if (fromI18n && LANGS.includes(fromI18n)) return fromI18n;
     } catch (_) { /* ignore */ }
-    // Prefixo /es/, /de/, etc. tem prioridade sobre <html lang> (evita PT errado no scaffold)
+    // Prefixo /es/, /de/, /pt/, etc. tem prioridade sobre <html lang>
     if (INTL_PATH_RE.test(location.pathname)) return fromPath();
     const html = String(document.documentElement.lang || '').slice(0, 2).toLowerCase();
     if (LANGS.includes(html)) return html;
@@ -53,11 +61,12 @@ window.STF_PAGE_LANG = (function () {
   /** ISO país padrão para checkout/endereço conforme idioma do site. */
   function defaultCountryForLang(lang) {
     const l = String(lang || get()).slice(0, 2).toLowerCase();
+    if (l === 'pt' && (isComPtPath() || (isComHost() && isIntlPath()))) return 'PT';
     return LANG_DEFAULT_COUNTRY[l] || (l === 'pt' ? 'BR' : 'US');
   }
 
   return {
-    get, LANGS, INTL_PATH_LANGS, isComHost, fromPath, isIntlPath, catalogMarket,
+    get, LANGS, INTL_PATH_LANGS, isComHost, isComPtPath, fromPath, isIntlPath, catalogMarket,
     LANG_DEFAULT_COUNTRY, defaultCountryForLang
   };
 })();

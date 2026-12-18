@@ -56,9 +56,23 @@ test('STF_PAGE_LANG: catalogMarket INT para /es|/de|/pl|/sl no .com.br', () => {
   assert.equal(loadPageLang({ hostname: 'www.sensortattoofix.com.br', pathname: '/loja.html' }).catalogMarket(), 'BR');
 });
 
+test('STF_PAGE_LANG: /pt/ no .com = Portugal INT (não BR)', () => {
+  const ptCom = loadPageLang({ hostname: 'www.sensortattoofix.com', pathname: '/pt/loja.html' });
+  assert.equal(ptCom.get(), 'pt');
+  assert.equal(ptCom.catalogMarket(), 'INT');
+  assert.equal(ptCom.isComPtPath(), true);
+  assert.equal(ptCom.defaultCountryForLang('pt'), 'PT');
+  const brRoot = loadPageLang({ hostname: 'www.sensortattoofix.com.br', pathname: '/loja.html' });
+  assert.equal(brRoot.get(), 'pt');
+  assert.equal(brRoot.catalogMarket(), 'BR');
+  assert.equal(brRoot.isComPtPath(), false);
+  assert.equal(brRoot.defaultCountryForLang('pt'), 'BR');
+});
+
 test('STF_SITE.catalogMarket alinhado com STF_PAGE_LANG', () => {
   const cases = [
     { hostname: 'www.sensortattoofix.com', pathname: '/es/loja.html', want: 'INT' },
+    { hostname: 'www.sensortattoofix.com', pathname: '/pt/comprar.html', want: 'INT' },
     { hostname: 'www.sensortattoofix.com.br', pathname: '/en/loja.html', want: 'INT' },
     { hostname: 'www.sensortattoofix.com.br', pathname: '/comprar.html', want: 'BR' }
   ];
@@ -438,22 +452,25 @@ test('sitemap.xml: só PT no .com.br; sitemap-com.xml intl no .com', () => {
   const comXml = fs.readFileSync(path.join(root, 'sitemap-com.xml'), 'utf8');
   const brLocs = [...brXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const comLocs = [...comXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  // PT: home + loja + onde-comprar + comunidade + 4 guias SEO
+  // PT-BR: home + loja + onde-comprar + comunidade + 4 guias SEO
   assert.equal(brLocs.length, 8);
-  // .com: 8 páginas × 11 idiomas (en + it/de/es/pl/sl/fr/nl/sv/no/fi)
-  assert.equal(comLocs.length, 88);
+  // .com: 8 páginas × 12 idiomas (en + pt + it/de/es/pl/sl/fr/nl/sv/no/fi)
+  assert.equal(comLocs.length, 96);
   for (const loc of brLocs) {
     assert.match(loc, /^https:\/\/www\.sensortattoofix\.com\.br\//, `loc .com.br: ${loc}`);
-    assert.doesNotMatch(loc, /\/(de|es|pl|sl|it|fr|nl|sv|no|fi)\//, `PT sitemap sem intl: ${loc}`);
+    assert.doesNotMatch(loc, /\/(de|es|pl|sl|it|fr|nl|sv|no|fi|pt)\//, `PT sitemap sem intl: ${loc}`);
   }
   for (const loc of comLocs) {
     assert.match(loc, /^https:\/\/www\.sensortattoofix\.com\//, `loc .com: ${loc}`);
     assert.doesNotMatch(loc, /sensortattoofix\.com\.br/, `loc cruzado em sitemap-com.xml: ${loc}`);
   }
   assert.match(brXml, /hreflang="sl" href="https:\/\/www\.sensortattoofix\.com\/sl\//);
+  assert.match(brXml, /hreflang="pt-PT" href="https:\/\/www\.sensortattoofix\.com\/pt\//);
   assert.match(comXml, /hreflang="de" href="https:\/\/www\.sensortattoofix\.com\/de\//);
   assert.match(comXml, /hreflang="fr" href="https:\/\/www\.sensortattoofix\.com\/fr\//);
+  assert.match(comXml, /hreflang="pt-PT" href="https:\/\/www\.sensortattoofix\.com\/pt\//);
   assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/es\/<\/loc>/);
+  assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/pt\/<\/loc>/);
   assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/fr\/<\/loc>/);
   assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/nl\/<\/loc>/);
 });

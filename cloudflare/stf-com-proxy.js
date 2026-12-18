@@ -1,7 +1,7 @@
 /**
  * Storefront proxy — serves pinned GitHub commit via jsDelivr.
- * - .com / www.sensortattoofix.com → EN (/) + IT/DE/ES/PL/SL/FR/NL/SV/NO/FI (/it/, /de/, …)
- * - .com.br → Portuguese (repo root); paths /de|/es|/pl|/sl|/it|/fr|/nl|/sv|/no|/fi|/en redirecionam ao .com
+ * - .com / www.sensortattoofix.com → EN (/) + PT/IT/DE/ES/PL/SL/FR/NL/SV/NO/FI (/pt/, /it/, /de/, …)
+ * - .com.br → Portuguese BR (repo root); paths /pt|/de|/es|…|/en redirecionam ao .com
  * - First-hit: cookie / CF-IPCountry / Accept-Language → redirect para idioma nativo
  * IMPORTANT: pin COMMIT after each push so domains are not stuck on stale @main cache.
  */
@@ -79,7 +79,7 @@ const COM_SHARED_ROOT_PAGES = new Set([
   '/google7b1cb2c1f70b0fda.html',
 ]);
 
-const INTL_LANGS = ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+const INTL_LANGS = ['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
 
 /**
  * Guias SEO no root do .com → arquivo em /en/.

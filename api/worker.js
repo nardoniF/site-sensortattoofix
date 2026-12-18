@@ -2600,7 +2600,17 @@ function orderCheckoutLangPath(order) {
   if (l === 'sv') return '/sv';
   if (l === 'no') return '/no';
   if (l === 'fi') return '/fi';
+  // Portugal INT storefront (.com /pt/) — never treat as BR root
+  if (l === 'pt' && orderLooksInternationalDestination(order)) return '/pt';
   return '';
+}
+
+/** Public site host for customer e-mails (never .com.br for abroad orders). */
+function customerEmailSiteHost(order) {
+  if (orderLooksInternationalDestination(order) || isIntlCheckoutLocale(orderCheckoutLocale(order))) {
+    return 'sensortattoofix.com';
+  }
+  return 'sensortattoofix.com.br';
 }
 
 /** True when the destination is abroad even if paisCode was wrongly saved as BR. */
@@ -2943,7 +2953,7 @@ function intlChargeCurrencyForLocale(locale, config) {
   if (l === 'no') return 'NOK';
   if (l === 'pl') return 'PLN';
   if (l === 'it' || l === 'de' || l === 'es' || l === 'sl'
-    || l === 'fr' || l === 'nl' || l === 'fi') return 'EUR';
+    || l === 'fr' || l === 'nl' || l === 'fi' || l === 'pt') return 'EUR';
   return 'USD';
 }
 
@@ -3757,14 +3767,16 @@ function watchBrandForCopy(order) {
 }
 
 function customerSupportEmail(order, config) {
-  const loc = orderCheckoutLocale(order);
-  if (isIntlCheckoutLocale(loc)) return 'support@sensortattoofix.com';
+  if (orderLooksInternationalDestination(order) || isIntlCheckoutLocale(orderCheckoutLocale(order))) {
+    return 'support@sensortattoofix.com';
+  }
   return String(config?.formsubmit?.email || 'contato@sensortattoofix.com.br').trim();
 }
 
 function customerSiteBase(order, config) {
-  const loc = orderCheckoutLocale(order);
-  if (isIntlCheckoutLocale(loc)) return 'https://www.sensortattoofix.com';
+  if (orderLooksInternationalDestination(order) || isIntlCheckoutLocale(orderCheckoutLocale(order))) {
+    return 'https://www.sensortattoofix.com';
+  }
   return String(config?.siteUrl || 'https://www.sensortattoofix.com.br').replace(/\/$/, '');
 }
 
@@ -4293,6 +4305,7 @@ function paidReceiptCopy(order, config, message) {
       footerSite: 'sensortattoofix.com'
     };
   }
+  const intlDest = orderLooksInternationalDestination(order);
   return {
     subject: emailSubject(config, 'customerPaidSubject', { orderId: order.orderId }),
     customerLabel: 'Cliente',
@@ -4304,10 +4317,10 @@ function paidReceiptCopy(order, config, message) {
       ...(order.uberTrackingUrl ? { 'Rastreio Uber': order.uberTrackingUrl } : {}),
       ...(orderTrackingCode(order) ? {
         'Rastreio': orderTrackingCode(order),
-        'Acompanhar envio': trackingUrlForOrder(order, orderTrackingCode(order), config.siteUrl)
+        'Acompanhar envio': trackingUrlForOrder(order, orderTrackingCode(order), customerSiteBase(order, config))
       } : {})
     },
-    footerSite: 'sensortattoofix.com.br'
+    footerSite: intlDest ? 'sensortattoofix.com' : 'sensortattoofix.com.br'
   };
 }
 
@@ -4376,7 +4389,7 @@ async function maybeNotifyTrackingAvailable(env, config, order, opts = {}) {
   const result = await notifyCustomer(env, config, order, subject, fields, {
     html: fieldsToHtmlLocalized(
       { [customerFieldLabel(loc)]: order.nome, ...fields },
-      loc === 'pt' ? 'sensortattoofix.com.br' : 'sensortattoofix.com'
+      customerEmailSiteHost(order)
     ),
     text: fieldsToText({ [customerFieldLabel(loc)]: order.nome, ...fields }),
     // Cópia oculta pra loja (não vai pra "Enviados" do Gmail — chega na caixa da loja via BCC).

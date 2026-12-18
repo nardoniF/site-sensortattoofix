@@ -1,9 +1,162 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+    <loc>https://www.sensortattoofix.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/loja.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/onde-comprar.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/comunidade.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/smartwatch-tattoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/smartwatch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/apple-watch-tattoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/apple-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/garmin-watch-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sensortattoofix.com/pl/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://www.sensortattoofix.com/sl/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sensortattoofix.com/fr/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.sensortattoofix.com/nl/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.sensortattoofix.com/sv/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.sensortattoofix.com/no/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.sensortattoofix.com/fi/disable-wrist-detection-tattoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.sensortattoofix.com/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -22,6 +175,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -40,6 +194,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -58,6 +213,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -76,6 +232,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -94,6 +251,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -112,6 +270,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -130,6 +289,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -148,6 +308,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -166,6 +327,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -184,6 +346,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/"/>
@@ -202,6 +365,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -220,6 +384,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -238,6 +403,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -256,6 +422,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -274,6 +441,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -292,6 +460,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -310,6 +479,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -328,6 +498,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -346,6 +517,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -364,6 +536,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -382,6 +555,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/loja.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/loja.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/loja.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/loja.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/loja.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/loja.html"/>
@@ -400,6 +574,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -418,6 +593,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -436,6 +612,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -454,6 +631,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -472,6 +650,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -490,6 +669,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -508,6 +688,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -526,6 +707,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -544,6 +726,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -562,6 +745,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -580,6 +764,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/onde-comprar.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/onde-comprar.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/onde-comprar.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/onde-comprar.html"/>
@@ -598,6 +783,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -616,6 +802,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -634,6 +821,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -652,6 +840,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -670,6 +859,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -688,6 +878,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -706,6 +897,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -724,6 +916,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -742,6 +935,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -760,6 +954,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -778,6 +973,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/comunidade.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/comunidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/comunidade.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/comunidade.html"/>
@@ -796,6 +992,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -814,6 +1011,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -832,6 +1030,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -850,6 +1049,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -868,6 +1068,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -886,6 +1087,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -904,6 +1106,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -922,6 +1125,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -940,6 +1144,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -958,6 +1163,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -976,6 +1182,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/smartwatch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/smartwatch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/smartwatch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/smartwatch-tattoo.html"/>
@@ -994,6 +1201,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1012,6 +1220,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1030,6 +1239,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1048,6 +1258,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1066,6 +1277,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1084,6 +1296,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1102,6 +1315,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1120,6 +1334,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1138,6 +1353,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1156,6 +1372,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1174,6 +1391,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/apple-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/apple-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/apple-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/apple-watch-tattoo.html"/>
@@ -1192,6 +1410,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1210,6 +1429,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1228,6 +1448,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1246,6 +1467,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1264,6 +1486,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1282,6 +1505,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1300,6 +1524,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1318,6 +1543,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1336,6 +1562,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1354,6 +1581,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1372,6 +1600,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/garmin-watch-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/garmin-watch-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/garmin-watch-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/garmin-watch-tattoo.html"/>
@@ -1390,6 +1619,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1408,6 +1638,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1426,6 +1657,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1444,6 +1676,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/es/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1462,6 +1695,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/pl/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1480,6 +1714,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sl/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1498,6 +1733,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fr/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1516,6 +1752,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/nl/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1534,6 +1771,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/sv/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1552,6 +1790,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/no/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>
@@ -1570,6 +1809,7 @@
   <url>
     <loc>https://www.sensortattoofix.com/fi/disable-wrist-detection-tattoo.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.sensortattoofix.com.br/desativar-deteccao-de-pulso-tatuagem.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.sensortattoofix.com/pt/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sensortattoofix.com/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.sensortattoofix.com/it/disable-wrist-detection-tattoo.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.sensortattoofix.com/de/disable-wrist-detection-tattoo.html"/>

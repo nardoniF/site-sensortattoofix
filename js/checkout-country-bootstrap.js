@@ -24,6 +24,8 @@
       pt: 'pt', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl',
       fr: 'fr', nl: 'nl', sv: 'sv', no: 'nb', fi: 'fi'
     };
+    // Portugal INT storefront uses pt-PT DisplayNames
+    if (lang === 'pt' && window.STF_PAGE_LANG?.isComPtPath?.()) return 'pt';
     return map[lang] || (isComBrHost() ? 'pt' : 'en');
   }
 
@@ -35,6 +37,7 @@
       pt: 'BR', en: 'US', it: 'IT', de: 'DE', es: 'ES', pl: 'PL', sl: 'SI',
       fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI'
     };
+    if (pageLang() === 'pt' && window.STF_PAGE_LANG?.isComPtPath?.()) return 'PT';
     return map[pageLang()] || (isComBrHost() ? 'BR' : 'US');
   }
 

@@ -54,7 +54,10 @@ test('localeRedirectTarget .com home', () => {
     br: false
   };
   assert.equal(localeRedirectTarget({ ...base, preferred: 'en' }), null);
-  assert.equal(localeRedirectTarget({ ...base, preferred: 'pt' }), null);
+  assert.equal(
+    localeRedirectTarget({ ...base, preferred: 'pt' }),
+    'https://www.sensortattoofix.com/pt/'
+  );
   assert.equal(
     localeRedirectTarget({ ...base, preferred: 'pl' }),
     'https://www.sensortattoofix.com/pl/'
@@ -129,7 +132,30 @@ test('localeRedirectTarget never auto-bounces between .com and .com.br', () => {
       br: false,
       preferred: 'pt'
     }),
+    'https://www.sensortattoofix.com/pt/'
+  );
+});
+
+test('localeRedirectTarget .com never bounces preferred pt to .com.br', () => {
+  assert.equal(
+    localeRedirectTarget({
+      hostOrigin: 'https://www.sensortattoofix.com.br',
+      pathname: '/',
+      search: '',
+      br: true,
+      preferred: 'pt'
+    }),
     null
+  );
+  assert.match(
+    localeRedirectTarget({
+      hostOrigin: 'https://www.sensortattoofix.com',
+      pathname: '/loja.html',
+      search: '',
+      br: false,
+      preferred: 'pt'
+    }) || '',
+    /sensortattoofix\.com\/pt\/loja\.html/
   );
 });
 

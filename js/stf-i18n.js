@@ -824,6 +824,14 @@ window.STF_I18N = (function () {
     fi: 'STF_I18N_FI'
   };
 
+  function isComPtPath() {
+    if (window.STF_PAGE_LANG?.isComPtPath) return !!window.STF_PAGE_LANG.isComPtPath();
+    const h = String(location.hostname || '').toLowerCase();
+    const com = h === 'sensortattoofix.com' || h === 'www.sensortattoofix.com';
+    const p = location.pathname;
+    return com && (p === '/pt' || p.indexOf('/pt/') === 0);
+  }
+
   function ensureExtraStrings() {
     if (typeof window === 'undefined') return;
     for (const [lang, globalName] of Object.entries(OVERRIDE_GLOBALS)) {
@@ -950,6 +958,7 @@ window.STF_I18N = (function () {
 
   function getPathLang() {
     const path = location.pathname;
+    if (path === '/pt' || path.includes('/pt/')) return 'pt';
     for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']) {
       if (path.includes(`/${lang}/`) || path === `/${lang}`) return lang;
     }
@@ -982,7 +991,9 @@ window.STF_I18N = (function () {
   function isNo() { return getLang() === 'no'; }
   function isFi() { return getLang() === 'fi'; }
 
+  /** True for non-BR UI shells — includes .com /pt/ (Portugal INT). */
   function isLocalized() {
+    if (isComPtPath()) return true;
     return getLang() !== 'pt';
   }
 
@@ -1023,14 +1034,18 @@ window.STF_I18N = (function () {
     const htmlLang = { pt: 'pt-BR', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl', fr: 'fr', nl: 'nl', sv: 'sv', no: 'no', fi: 'fi' };
     const l = PATH_LANGS.includes(lang) ? lang : (lang === 'pt' ? 'pt' : 'en');
     try { sessionStorage.setItem('stf_lang', l); } catch (e) { /* ignore */ }
-    document.documentElement.lang = htmlLang[l] || l;
+    document.documentElement.lang = (l === 'pt' && isComPtPath()) ? 'pt-PT' : (htmlLang[l] || l);
     return l;
   }
 
   function t(key, vars) {
     const lang = getLang();
     ensureExtraStrings();
-    let s = STRINGS[lang]?.[key];
+    let s = null;
+    if (lang === 'pt' && isComPtPath() && window.STF_I18N_PT_EU && window.STF_I18N_PT_EU[key]) {
+      s = window.STF_I18N_PT_EU[key];
+    }
+    if (!s) s = STRINGS[lang]?.[key];
     if (!s && ['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].includes(lang)) s = STRINGS.en?.[key];
     if (!s && lang === 'it') s = STRINGS.en?.[key];
     if (!s) s = STRINGS.pt[key] ?? key;
@@ -1136,7 +1151,7 @@ window.STF_I18N = (function () {
   }
 
   function inEnDir() {
-    if (isComHost() && !['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`))) return true;
+    if (isComHost() && !['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`))) return true;
     return location.pathname.includes('/en/');
   }
 
@@ -1145,13 +1160,15 @@ window.STF_I18N = (function () {
   }
 
   function langDirFor(lang) {
-    return lang === 'pt' ? '' : `${lang}/`;
+    if (lang === 'pt') return isComPtPath() ? 'pt/' : '';
+    return `${lang}/`;
   }
 
   function inDirFor(lang) {
     if (lang === 'en' && isComHost()) {
-      return !['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`));
+      return !['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`));
     }
+    if (lang === 'pt') return isComPtPath() || (!isComHost() && !PATH_LANGS.some((l) => location.pathname.includes(`/${l}/`)));
     return location.pathname.includes(`/${lang}/`);
   }
 
@@ -1161,11 +1178,12 @@ window.STF_I18N = (function () {
 
   function pageHref(page) {
     const lang = getLang();
-    if (lang === 'pt') {
+    if (lang === 'pt' && !isComPtPath()) {
       if (page === 'index') return 'index.html';
       return `${page}.html`;
     }
     const file = page === 'index' ? 'index.html' : `${page}.html`;
+    if (lang === 'pt' && isComPtPath()) return file;
     return inDirFor(lang) ? file : langDirFor(lang) + file;
   }
 
