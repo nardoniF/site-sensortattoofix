@@ -29,8 +29,14 @@ window.STF_MONEY = (function () {
 
   const LANG_COUNTRY = {
     en: 'US', it: 'IT', de: 'DE', es: 'ES', pl: 'PL', sl: 'SI',
-    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI'
+    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI', pt: 'PT'
   };
+
+  function isComPtPath() {
+    if (window.STF_PAGE_LANG?.isComPtPath) return !!window.STF_PAGE_LANG.isComPtPath();
+    const p = typeof location !== 'undefined' ? location.pathname : '';
+    return isIntlHost() && (p === '/pt' || p.indexOf('/pt/') === 0);
+  }
 
   const LOCALE = {
     USD: 'en-US', EUR: 'de-DE', GBP: 'en-GB', CAD: 'en-CA', AUD: 'en-AU', CHF: 'de-CH',
@@ -56,6 +62,7 @@ window.STF_MONEY = (function () {
     if (window.STF_PAGE_LANG?.get) return window.STF_PAGE_LANG.get();
     if (window.STF_I18N?.getLang) return window.STF_I18N.getLang();
     const path = typeof location !== 'undefined' ? location.pathname : '';
+    if (path === '/pt' || path.indexOf('/pt/') === 0) return 'pt';
     const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i);
     if (m) return m[1].toLowerCase();
     if (isIntlHost()) return 'en';
@@ -82,6 +89,8 @@ window.STF_MONEY = (function () {
 
   function currencyForLang(lang, config) {
     const l = String(lang || pageLang() || 'en').toLowerCase();
+    // .com /pt/ = Portugal INT → EUR (never BRL list price on the European storefront)
+    if (l === 'pt' && isComPtPath()) return 'EUR';
     if (l === 'pt') return 'BRL';
     const list = registryCurrencies(config);
     if (list) {
