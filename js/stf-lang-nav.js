@@ -1,12 +1,14 @@
 /**
- * Navegação entre mercados + seletor compacto de idiomas (PT, EN, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI).
- * .com = EN (/) + IT/DE/ES/PL/SL/FR/NL/SV/NO/FI (/it/, /de/, …)  |  .com.br = PT + /en/ + intl prefixes
+ * Navegação entre mercados + seletor compacto de idiomas
+ * (BR, EN, PT, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI, JA).
+ * .com = EN (/) + /pt|/it|/de|…|/ja/  |  .com.br = BR + redirect intl → .com
  */
 (function () {
   const BR = 'https://www.sensortattoofix.com.br';
   const COM = 'https://www.sensortattoofix.com';
-  const INTL_LANGS = ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
-  const ALL_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+  // /pt/ on .com = Portugal INT; Brasil stays on .com.br via switcher key "br"
+  const INTL_LANGS = ['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
+  const ALL_LANGS = ['br', 'en', 'pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
 
   /**
    * Guias SEO — slug PT no .com.br; slug EN no .com (root) e em /{lang}/.
@@ -30,7 +32,8 @@
   };
 
   const LANG_META = {
-    pt: { code: 'PT', flag: 'br', label: 'Português (Brasil)' },
+    br: { code: 'BR', flag: 'br', label: 'Português (Brasil)' },
+    pt: { code: 'PT', flag: 'pt', label: 'Português (Portugal)' },
     en: { code: 'EN', flag: 'us', label: 'English' },
     it: { code: 'IT', flag: 'it', label: 'Italiano' },
     de: { code: 'DE', flag: 'de', label: 'Deutsch' },
@@ -41,7 +44,8 @@
     nl: { code: 'NL', flag: 'nl', label: 'Nederlands' },
     sv: { code: 'SV', flag: 'se', label: 'Svenska' },
     no: { code: 'NO', flag: 'no', label: 'Norsk' },
-    fi: { code: 'FI', flag: 'fi', label: 'Suomi' }
+    fi: { code: 'FI', flag: 'fi', label: 'Suomi' },
+    ja: { code: 'JA', flag: 'jp', label: '日本語' }
   };
 
   function host() {
@@ -78,6 +82,8 @@
 
   function brPtUrl() {
     const f = pageFile();
+    const slugs = SEO_GUIDE_SLUGS[f];
+    if (slugs) return BR + '/' + slugs.pt;
     return f === 'index.html' ? BR + '/' : BR + '/' + f;
   }
 
@@ -97,7 +103,8 @@
   }
 
   function seoGuideUrl(lang, slugs) {
-    if (lang === 'pt') return BR + '/' + slugs.pt;
+    if (lang === 'br') return BR + '/' + slugs.pt;
+    if (lang === 'pt') return `${COM}/pt/${slugs.en}`;
     if (lang === 'en') return COM + '/' + slugs.en;
     return `${COM}/${lang}/${slugs.en}`;
   }
@@ -106,14 +113,17 @@
     const f = pageFile();
     const slugs = SEO_GUIDE_SLUGS[f];
     if (slugs) return seoGuideUrl(lang, slugs);
-    if (lang === 'pt') return brPtUrl();
+    if (lang === 'br') return brPtUrl();
+    if (lang === 'pt') return comLangUrl('pt');
     if (lang === 'en') return comEnUrl();
     return isCom() ? comLangUrl(lang) : brLangUrl(lang);
   }
 
   function persistPref(lang) {
+    // Cookie is host-scoped; map switcher "br" → pref pt for .com.br geo.
+    const pref = lang === 'br' ? 'pt' : lang;
     try {
-      document.cookie = 'stf_pref_lang=' + encodeURIComponent(lang)
+      document.cookie = 'stf_pref_lang=' + encodeURIComponent(pref)
         + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
     } catch (e) { /* ignore */ }
   }
@@ -126,17 +136,18 @@
       }
       return 'en';
     }
-    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/);
-    return m ? m[1] : 'pt';
+    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt|ja)(\/|$)/);
+    if (m) return m[1] === 'pt' ? 'pt' : m[1];
+    return 'br';
   }
 
   function redirectBrIntlToCom() {
     if (!isBr()) return;
     const path = location.pathname;
-    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/);
+    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt|ja)(\/|$)/);
     if (!m) return;
     const lang = m[1];
-    const rest = path.replace(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)/, '') || '/';
+    const rest = path.replace(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt|ja)/, '') || '/';
     let target;
     if (lang === 'en') {
       target = rest === '/' || rest === '/index.html' ? COM + '/' : COM + rest;

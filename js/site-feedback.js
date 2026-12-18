@@ -220,6 +220,24 @@
       thanks: 'Kiitos! Palautteesi auttaa meitä parantamaan sivustoa.',
       err: 'Lähetys epäonnistui. Yritä uudelleen tai kirjoita support@sensortattoofix.com.',
       errShort: 'Kuvaile, mitä etsit (vähintään 8 merkkiä).'
+    },
+    ja: {
+      fab: 'フィードバック',
+      fabAria: 'サイトに足りなかったことを教えてください',
+      title: '改善にご協力ください',
+      intro: 'お探しの情報が見つかりませんでしたか？短い一言で大丈夫です — すべて読みます。',
+      buscava: '何を探していましたか？',
+      buscavaPh: '例：キット価格、Garmin対応、配送期間…',
+      sugestao: '足りなかった点や提案（任意）',
+      sugestaoPh: '例：取り付け動画、モデル比較、国際配送…',
+      email: 'メール（任意）',
+      emailPh: '返信が必要な場合のみ',
+      send: '送信',
+      sending: '送信中…',
+      close: '閉じる',
+      thanks: 'ありがとうございます！フィードバックはサイト改善に役立ちます。',
+      err: '送信に失敗しました。再試行するか support@sensortattoofix.com へ。',
+      errShort: '探していた内容を書いてください（8文字以上）。'
     }
   };
 
@@ -236,6 +254,7 @@
     if (htmlLang.startsWith('sv') || location.pathname.includes('/sv/')) return 'sv';
     if (htmlLang.startsWith('no') || htmlLang.startsWith('nb') || location.pathname.includes('/no/')) return 'no';
     if (htmlLang.startsWith('fi') || location.pathname.includes('/fi/')) return 'fi';
+    if (htmlLang.startsWith('ja') || location.pathname.includes('/ja/')) return 'ja';
     if (
       htmlLang.startsWith('en') ||
       location.pathname.includes('/en/') ||

@@ -172,6 +172,19 @@ window.STF_FOOTER = (function () {
       rights: 'Kaikki oikeudet pidätetään.',
       crashSeeAlso: 'Katso myös',
       crashTagline: 'Halkeilleille sensoreille'
+    },
+    ja: {
+      socialTitle: '公式チャンネルをフォロー',
+      faq: 'FAQ',
+      community: 'コミュニティ',
+      articles: '記事',
+      feedback: 'サイトに足りなかったことは？',
+      commissioner: 'パートナーになる',
+      patentLinePrefix: '保護出願 · INPI',
+      patentLineJoin: 'PCT',
+      rights: '全著作権所有。',
+      crashSeeAlso: '関連ページ',
+      crashTagline: 'ひび割れたセンサー向け'
     }
   };
 
@@ -197,6 +210,8 @@ window.STF_FOOTER = (function () {
       if (location.pathname.includes('/sv/')) return 'sv';
       if (location.pathname.includes('/no/')) return 'no';
       if (location.pathname.includes('/fi/')) return 'fi';
+      if (location.pathname.includes('/ja/')) return 'ja';
+      if (location.pathname.includes('/pt/')) return 'pt';
       return 'en';
     }
     if (location.pathname.includes('/it/')) return 'it';
@@ -209,6 +224,7 @@ window.STF_FOOTER = (function () {
     if (location.pathname.includes('/sv/')) return 'sv';
     if (location.pathname.includes('/no/')) return 'no';
     if (location.pathname.includes('/fi/')) return 'fi';
+    if (location.pathname.includes('/ja/')) return 'ja';
     if (location.pathname.includes('/en/')) return 'en';
     return 'pt';
   }
@@ -255,6 +271,7 @@ window.STF_FOOTER = (function () {
         sv: `Skyddsansökan · ${INFO.patentInternational}`,
         no: `Beskyttelsessøknad · ${INFO.patentInternational}`,
         fi: `Suojahakemus · ${INFO.patentInternational}`,
+        ja: `保護出願 · ${INFO.patentInternational}`,
         en: `Patent pending · ${INFO.patentInternational}`
       };
       return intl[lang] || intl.en;

@@ -234,6 +234,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'Sensor TattooFix-lins',
       nameNo: 'Sensor TattooFix-linse',
       nameFi: 'Sensor TattooFix -linssi',
+      nameJa: 'Sensor TattooFix レンズ',
       descriptionDe: 'Optische Linse für Smartwatches auf tätowierter Haut',
       descriptionEs: 'Lente óptica para smartwatches en piel tatuada',
       descriptionPl: 'Soczewka optyczna do smartwatchy na tatuowanej skórze',
@@ -243,6 +244,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Optisk lins för smartklockor på tatuerad hud',
       descriptionNo: 'Optisk linse for smartklokker på tatovert hud',
       descriptionFi: 'Optinen linssi älykelloille tatuoidulle iholle',
+      descriptionJa: 'タトゥーのある肌向けスマートウォッチ用光学レンズ',
       price: 62.9,
       image: 'https://www.sensortattoofix.com.br/images/brand/sensortattoofix.jpg',
       active: true,
@@ -270,6 +272,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'Kit Smartband Tattoo Friendly',
       nameNo: 'Kit Smartband Tattoo Friendly',
       nameFi: 'Kit Smartband Tattoo Friendly',
+      nameJa: 'Kit Smartband Tattoo Friendly',
       descriptionDe: 'Optische Linse für Smartbands auf tätowierter Haut — komplettes Kit',
       descriptionEs: 'Lente óptica para smartbands en piel tatuada — kit completo',
       descriptionPl: 'Soczewka optyczna do opasek na tatuowanej skórze — pełny zestaw',
@@ -279,6 +282,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Optisk lins för smartbands på tatuerad hud — komplett kit',
       descriptionNo: 'Optisk linse for smartbånd på tatovert hud — komplett sett',
       descriptionFi: 'Optinen linssi älyrannekkeille tatuoidulle iholle — täysi paketti',
+      descriptionJa: 'タトゥーのある肌向けスマートバンド用光学レンズ — フルキット',
       price: 62.9,
       image: '/images/smartband/kit-br/01-embalagem.jpg',
       images: [
@@ -313,6 +317,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'SensorTattooFix smartband-lins',
       nameNo: 'SensorTattooFix smartband-linse',
       nameFi: 'SensorTattooFix-älyrannekkeen linssi',
+      nameJa: 'SensorTattooFix スマートバンドレンズ',
       descriptionDe: 'Entwickelt für optische Sensoren von Smartbands auf tätowierter Haut.',
       descriptionEs: 'Diseñada para sensores ópticos de smartband en piel tatuada.',
       descriptionPl: 'Zaprojektowana dla czujników optycznych opasek na tatuowanej skórze.',
@@ -322,6 +327,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Utformad för smartbands optiska sensorer på tatuerad hud.',
       descriptionNo: 'Designet for smartbånds optiske sensorer på tatovert hud.',
       descriptionFi: 'Suunniteltu älyrannekkeiden optisille antureille tatuoidulle iholle.',
+      descriptionJa: 'タトゥーのある肌向けスマートバンド光学センサー用。',
       price: 62.9,
       intlMarkupPercent: 65,
       intlBaseBrl: 103.79,
@@ -363,6 +369,7 @@ const DEFAULT_CONFIG = {
       nameSv: 'SensorTattooFix optisk lins',
       nameNo: 'SensorTattooFix optisk linse',
       nameFi: 'SensorTattooFix-optinen linssi',
+      nameJa: 'SensorTattooFix 光学レンズ',
       descriptionDe: 'Entwickelt für optische Sensoren von Smartwatches auf tätowierter Haut.',
       descriptionEs: 'Diseñada para sensores ópticos de smartwatch en piel tatuada.',
       descriptionPl: 'Zaprojektowana dla czujników optycznych smartwatcha na tatuowanej skórze.',
@@ -372,6 +379,7 @@ const DEFAULT_CONFIG = {
       descriptionSv: 'Utformad för smartklockors optiska sensorer på tatuerad hud.',
       descriptionNo: 'Designet for smartklokkers optiske sensorer på tatovert hud.',
       descriptionFi: 'Suunniteltu älykellojen optisille antureille tatuoidulle iholle.',
+      descriptionJa: 'タトゥーのある肌向けスマートウォッチ光学センサー用レンズ。',
       price: 72.9,
       intlMarkupPercent: 65,
       intlBaseBrl: 120.29,
@@ -1543,9 +1551,9 @@ function supplementKitFromSite(kvProduct, siteProduct) {
   }
   const TEXT_I18N_FIELDS = [
     'nameEn', 'nameIt', 'nameDe', 'nameEs', 'namePl', 'nameSl',
-    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi',
+    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi', 'nameJa',
     'descriptionEn', 'descriptionIt', 'descriptionDe', 'descriptionEs', 'descriptionPl', 'descriptionSl',
-    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi'
+    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi', 'descriptionJa', 'descriptionJa'
   ];
   TEXT_I18N_FIELDS.forEach((field) => {
     if (!merged[field] && siteProduct?.[field]) merged[field] = siteProduct[field];
@@ -1569,9 +1577,9 @@ function supplementAggregatedFromSite(kvProduct, siteProduct) {
     'aggregated',
     'requiresSmartwatch',
     'nameEn', 'nameIt', 'nameDe', 'nameEs', 'namePl', 'nameSl',
-    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi',
+    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi', 'nameJa',
     'descriptionEn', 'descriptionIt', 'descriptionDe', 'descriptionEs', 'descriptionPl', 'descriptionSl',
-    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi',
+    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi', 'descriptionJa', 'descriptionJa',
     'markets',
     'images',
     'priceUsd',
@@ -2420,6 +2428,7 @@ function publicProductFields(p, config) {
   if (p.nameSv) row.nameSv = p.nameSv;
   if (p.nameNo) row.nameNo = p.nameNo;
   if (p.nameFi) row.nameFi = p.nameFi;
+  if (p.nameJa) row.nameJa = p.nameJa;
   if (p.descriptionEn) row.descriptionEn = p.descriptionEn;
   if (p.descriptionIt) row.descriptionIt = p.descriptionIt;
   if (p.descriptionDe) row.descriptionDe = p.descriptionDe;
@@ -2431,6 +2440,7 @@ function publicProductFields(p, config) {
   if (p.descriptionSv) row.descriptionSv = p.descriptionSv;
   if (p.descriptionNo) row.descriptionNo = p.descriptionNo;
   if (p.descriptionFi) row.descriptionFi = p.descriptionFi;
+  if (p.descriptionJa) row.descriptionJa = p.descriptionJa;
   if (p.packaging) row.packaging = p.packaging;
   if (p.compatibility) row.compatibility = p.compatibility;
   if (p.compatibleWatchModels?.length) row.compatibleWatchModels = p.compatibleWatchModels;
@@ -2585,7 +2595,7 @@ function isIntlCheckoutLocale(locale) {
   // Keep in sync with PATH_LANGS / INTL_PATH_LANGS on the storefront (js/stf-*.js).
   // Missing fr/nl/sv/no/fi made PayPal charge BRL for FR/NL/… checkouts.
   return l === 'en' || l === 'it' || l === 'de' || l === 'es' || l === 'pl' || l === 'sl'
-    || l === 'fr' || l === 'nl' || l === 'sv' || l === 'no' || l === 'fi';
+    || l === 'fr' || l === 'nl' || l === 'sv' || l === 'no' || l === 'fi' || l === 'ja';
 }
 
 function orderCheckoutLangPath(order) {
@@ -2600,7 +2610,18 @@ function orderCheckoutLangPath(order) {
   if (l === 'sv') return '/sv';
   if (l === 'no') return '/no';
   if (l === 'fi') return '/fi';
+  if (l === 'ja') return '/ja';
+  // Portugal INT storefront (.com /pt/) — never treat as BR root
+  if (l === 'pt' && orderLooksInternationalDestination(order)) return '/pt';
   return '';
+}
+
+/** Public site host for customer e-mails (never .com.br for abroad orders). */
+function customerEmailSiteHost(order) {
+  if (orderLooksInternationalDestination(order) || isIntlCheckoutLocale(orderCheckoutLocale(order))) {
+    return 'sensortattoofix.com';
+  }
+  return 'sensortattoofix.com.br';
 }
 
 /** True when the destination is abroad even if paisCode was wrongly saved as BR. */
@@ -2943,7 +2964,7 @@ function intlChargeCurrencyForLocale(locale, config) {
   if (l === 'no') return 'NOK';
   if (l === 'pl') return 'PLN';
   if (l === 'it' || l === 'de' || l === 'es' || l === 'sl'
-    || l === 'fr' || l === 'nl' || l === 'fi') return 'EUR';
+    || l === 'fr' || l === 'nl' || l === 'fi' || l === 'pt') return 'EUR';
   return 'USD';
 }
 
@@ -3282,23 +3303,159 @@ function watchWhatsAppBlock(order) {
 }
 
 function orderCheckoutLocale(order) {
-  const l = String(order?.checkoutLocale || 'pt').toLowerCase();
-  if (isIntlCheckoutLocale(l)) return l;
+  const raw = String(order?.checkoutLocale || '').trim().toLowerCase().split(/[-_]/)[0];
+  if (isIntlCheckoutLocale(raw)) return raw;
+  if (raw === 'pt') return 'pt';
+  // Pedido intl sem locale gravado → EN (nunca PT no e-mail estrangeiro).
+  if (orderLooksInternationalDestination(order)) return 'en';
   return 'pt';
 }
 
-/** E-mails intl: DE/ES/PL usam cópia própria; EN/IT/PT como antes. */
+/** E-mails intl com cópia própria (DE/ES/PL/SL) ou fallback EN (FR/NL/SV/NO/FI). */
 function isWesternIntlEmailLocale(loc) {
-  return loc === 'en' || loc === 'de' || loc === 'es' || loc === 'pl' || loc === 'sl';
+  return isIntlCheckoutLocale(loc);
 }
 
 function customerFieldLabel(loc) {
   if (loc === 'en') return 'Customer';
   if (loc === 'de') return 'Kunde';
-  if (loc === 'es' || loc === 'it') return 'Cliente';
+  if (loc === 'es' || loc === 'it' || loc === 'fr') return 'Cliente';
   if (loc === 'pl') return 'Klient';
   if (loc === 'sl') return 'Stranka';
+  if (loc === 'nl') return 'Klant';
+  if (loc === 'sv') return 'Kund';
+  if (loc === 'no') return 'Kunde';
+  if (loc === 'fi') return 'Asiakas';
+  if (loc === 'ja') return 'お客様';
   return 'Cliente';
+}
+
+/** Cópia do e-mail de rastreio por idioma do checkout (todas as PATH_LANGS). */
+function buildTrackingEmailCopy(loc, orderId, code, trackUrl, config) {
+  const packs = {
+    en: {
+      subject: `Tracking available — ${orderId}`,
+      message: `Your order has shipped. Tracking code: ${code}. Track here: ${trackUrl}`,
+      order: 'Order',
+      tracking: 'Tracking',
+      trackShipment: 'Track shipment',
+      messageLabel: 'Message'
+    },
+    de: {
+      subject: `Sendungsverfolgung verfügbar — ${orderId}`,
+      message: `Ihre Bestellung wurde versendet. Sendungsnummer: ${code}. Verfolgen: ${trackUrl}`,
+      order: 'Bestellung',
+      tracking: 'Sendungsverfolgung',
+      trackShipment: 'Sendung verfolgen',
+      messageLabel: 'Nachricht'
+    },
+    es: {
+      subject: `Seguimiento disponible — ${orderId}`,
+      message: `Tu pedido ha sido enviado. Código de seguimiento: ${code}. Rastrea aquí: ${trackUrl}`,
+      order: 'Pedido',
+      tracking: 'Seguimiento',
+      trackShipment: 'Rastrear envío',
+      messageLabel: 'Mensaje'
+    },
+    pl: {
+      subject: `Śledzenie dostępne — ${orderId}`,
+      message: `Twoje zamówienie zostało wysłane. Kod śledzenia: ${code}. Śledź tutaj: ${trackUrl}`,
+      order: 'Zamówienie',
+      tracking: 'Śledzenie',
+      trackShipment: 'Śledź przesyłkę',
+      messageLabel: 'Wiadomość'
+    },
+    sl: {
+      subject: `Sledenje na voljo — ${orderId}`,
+      message: `Vaše naročilo je bilo poslano. Koda sledenja: ${code}. Sledite tukaj: ${trackUrl}`,
+      order: 'Naročilo',
+      tracking: 'Sledenje',
+      trackShipment: 'Sledi pošiljki',
+      messageLabel: 'Sporočilo'
+    },
+    it: {
+      subject: `Tracking disponibile — ${orderId}`,
+      message: `Il tuo ordine è stato spedito. Codice tracking: ${code}. Segui qui: ${trackUrl}`,
+      order: 'Ordine',
+      tracking: 'Tracking',
+      trackShipment: 'Segui spedizione',
+      messageLabel: 'Messaggio'
+    },
+    fr: {
+      subject: `Suivi disponible — ${orderId}`,
+      message: `Votre commande a été expédiée. Code de suivi : ${code}. Suivre ici : ${trackUrl}`,
+      order: 'Commande',
+      tracking: 'Suivi',
+      trackShipment: 'Suivre l’envoi',
+      messageLabel: 'Message'
+    },
+    nl: {
+      subject: `Tracking beschikbaar — ${orderId}`,
+      message: `Je bestelling is verzonden. Track & trace-code: ${code}. Volg hier: ${trackUrl}`,
+      order: 'Bestelling',
+      tracking: 'Tracking',
+      trackShipment: 'Zending volgen',
+      messageLabel: 'Bericht'
+    },
+    sv: {
+      subject: `Spårning tillgänglig — ${orderId}`,
+      message: `Din beställning har skickats. Spårningskod: ${code}. Spåra här: ${trackUrl}`,
+      order: 'Beställning',
+      tracking: 'Spårning',
+      trackShipment: 'Spåra försändelse',
+      messageLabel: 'Meddelande'
+    },
+    no: {
+      subject: `Sporing tilgjengelig — ${orderId}`,
+      message: `Bestillingen din er sendt. Sporingskode: ${code}. Spor her: ${trackUrl}`,
+      order: 'Bestilling',
+      tracking: 'Sporing',
+      trackShipment: 'Spor forsendelse',
+      messageLabel: 'Melding'
+    },
+    fi: {
+      subject: `Seuranta saatavilla — ${orderId}`,
+      message: `Tilauksesi on lähetetty. Seurantakoodi: ${code}. Seuraa täällä: ${trackUrl}`,
+      order: 'Tilaus',
+      tracking: 'Seuranta',
+      trackShipment: 'Seuraa lähetystä',
+      messageLabel: 'Viesti'
+    },
+    ja: {
+      subject: `追跡番号が利用可能です — ${orderId}`,
+      message: `ご注文を発送しました。追跡番号: ${code}。こちらで追跡: ${trackUrl}`,
+      order: '注文',
+      tracking: '追跡',
+      trackShipment: '荷物を追跡',
+      messageLabel: 'メッセージ'
+    }
+  };
+  // Intl desconhecido → EN (nunca PT).
+  const pack = packs[loc] || (loc === 'pt' ? null : packs.en);
+  if (!pack) {
+    const subject = emailSubject(config, 'customerTrackingSubject', { orderId });
+    const message = emailMessage(config, 'trackingAvailable', { code, url: trackUrl });
+    return {
+      subject,
+      message,
+      fields: {
+        Pedido: orderId,
+        Rastreio: code,
+        'Acompanhar envio': trackUrl,
+        Mensagem: message
+      }
+    };
+  }
+  return {
+    subject: pack.subject,
+    message: pack.message,
+    fields: {
+      [pack.order]: orderId,
+      [pack.tracking]: code,
+      [pack.trackShipment]: trackUrl,
+      [pack.messageLabel]: pack.message
+    }
+  };
 }
 
 function pendingPaymentEmailFields(order, mail, billingType) {
@@ -3589,6 +3746,14 @@ function intlPaidShipMessage(loc, kind, ctx = {}) {
       intlKit: 'Vaš Prime komplet bo poslan v 2 delovnih dneh. Sledenje boste prejeli po e-pošti.',
       default: 'Vaš komplet bo poslan v 2 delovnih dneh. Sledenje boste prejeli po e-pošti.',
     },
+    ja: {
+      uberTrack: `Uber配送が確定しました。追跡: ${url}`,
+      uberPending: 'Uber配送を依頼しました。追跡リンクをまもなくメールでお送りします。',
+      motoboy: `ご注文は約${hours}時間以内にクーリエで配達されます。必要に応じてドライバーからご連絡する場合があります。`,
+      intlLens: '国際レンズは2営業日以内に発送します。追跡番号をメールでお送りします。',
+      intlKit: 'Primeキットは2営業日以内に発送します。追跡番号をメールでお送りします。',
+      default: 'キットは2営業日以内に発送します。追跡番号をメールでお送りします。',
+    },
     en: {
       uberTrack: `Uber delivery confirmed. Track it here: ${url}`,
       uberPending: 'Uber delivery requested. You will receive the tracking link by email shortly.',
@@ -3630,14 +3795,16 @@ function watchBrandForCopy(order) {
 }
 
 function customerSupportEmail(order, config) {
-  const loc = orderCheckoutLocale(order);
-  if (isIntlCheckoutLocale(loc)) return 'support@sensortattoofix.com';
+  if (orderLooksInternationalDestination(order) || isIntlCheckoutLocale(orderCheckoutLocale(order))) {
+    return 'support@sensortattoofix.com';
+  }
   return String(config?.formsubmit?.email || 'contato@sensortattoofix.com.br').trim();
 }
 
 function customerSiteBase(order, config) {
-  const loc = orderCheckoutLocale(order);
-  if (isIntlCheckoutLocale(loc)) return 'https://www.sensortattoofix.com';
+  if (orderLooksInternationalDestination(order) || isIntlCheckoutLocale(orderCheckoutLocale(order))) {
+    return 'https://www.sensortattoofix.com';
+  }
   return String(config?.siteUrl || 'https://www.sensortattoofix.com.br').replace(/\/$/, '');
 }
 
@@ -3998,6 +4165,25 @@ function orderHasForeignCharge(order) {
 }
 
 /**
+ * BRL equivalent of what the customer paid abroad: chargeAmount ÷ chargeFxRate.
+ * Same formula as Admin vendas / pedidos (presentation only — not charge path).
+ * Falls back to catalog order.total when FX parts are missing.
+ */
+function orderEnteredBrlFromCharge(order) {
+  if (!orderHasForeignCharge(order)) return null;
+  const amt = Number(order.chargeAmount);
+  const rate = Number(order.chargeFxRate);
+  if (!(amt > 0) || !(rate > 0)) return null;
+  return Math.round((amt / rate) * 100) / 100;
+}
+
+/** Admin e-mail “Livro BRL”: entered BRL via charge÷FX, not catalog total without markup. */
+function formatOrderLivroBrl(order) {
+  const entered = orderEnteredBrlFromCharge(order);
+  return formatBRL(entered != null ? entered : order?.total);
+}
+
+/**
  * Admin “novo pedido” e-mail: livro is always BRL; when abroad PayPal/Stripe
  * also show what the customer is actually charged (EUR/USD/…).
  */
@@ -4025,7 +4211,7 @@ function orderShopPendingMoneyFields(order) {
 
 function formatOrderMoneyForWhatsApp(order) {
   if (!orderHasForeignCharge(order)) return formatBRL(order.total);
-  return `${formatOrderCharge(order)} (livro ${formatBRL(order.total)})`;
+  return `${formatOrderCharge(order)} (livro ${formatOrderLivroBrl(order)})`;
 }
 
 function orderRefLabel(order) {
@@ -4111,6 +4297,23 @@ function paidReceiptCopy(order, config, message) {
       footerSite: 'sensortattoofix.com'
     };
   }
+  if (loc === 'ja') {
+    return {
+      subject: `お支払い確認 — ${order.orderId}`,
+      customerLabel: 'お客様',
+      fields: {
+        '注文': order.orderId,
+        'ステータス': '支払済み',
+        '金額': amount,
+        'メッセージ': message,
+        ...(orderTrackingCode(order) ? {
+          '追跡番号': orderTrackingCode(order),
+          '荷物を追跡': trackingUrlForOrder(order, orderTrackingCode(order), customerSiteBase(order, config))
+        } : {})
+      },
+      footerSite: 'sensortattoofix.com'
+    };
+  }
   if (loc === 'en') {
     return {
       subject: `Payment confirmed — ${order.orderId}`,
@@ -4147,6 +4350,7 @@ function paidReceiptCopy(order, config, message) {
       footerSite: 'sensortattoofix.com'
     };
   }
+  const intlDest = orderLooksInternationalDestination(order);
   return {
     subject: emailSubject(config, 'customerPaidSubject', { orderId: order.orderId }),
     customerLabel: 'Cliente',
@@ -4158,10 +4362,10 @@ function paidReceiptCopy(order, config, message) {
       ...(order.uberTrackingUrl ? { 'Rastreio Uber': order.uberTrackingUrl } : {}),
       ...(orderTrackingCode(order) ? {
         'Rastreio': orderTrackingCode(order),
-        'Acompanhar envio': trackingUrlForOrder(order, orderTrackingCode(order), config.siteUrl)
+        'Acompanhar envio': trackingUrlForOrder(order, orderTrackingCode(order), customerSiteBase(order, config))
       } : {})
     },
-    footerSite: 'sensortattoofix.com.br'
+    footerSite: intlDest ? 'sensortattoofix.com' : 'sensortattoofix.com.br'
   };
 }
 
@@ -4204,94 +4408,33 @@ function orderWantsTrackingEmail(order) {
   return true;
 }
 
-/** Send customer e-mail when tracking first becomes available (idempotent). */
-async function maybeNotifyTrackingAvailable(env, config, order) {
+/** Send customer e-mail when tracking first becomes available (idempotent). Pass force:true to reenviar. */
+async function maybeNotifyTrackingAvailable(env, config, order, opts = {}) {
+  const force = opts.force === true;
   const code = orderTrackingCode(order);
-  if (!code || !orderWantsTrackingEmail(order) || order.trackingEmailSentAt) {
+  if (!code || !orderWantsTrackingEmail(order)) {
     return { skipped: true };
   }
-  if (!order.paidEmailsSentAt && order.source !== 'manual') {
+  if (!force && order.trackingEmailSentAt) {
+    return { skipped: true };
+  }
+  if (!force && !order.paidEmailsSentAt && order.source !== 'manual') {
     return { skipped: true, reason: 'paid_email_pending' };
   }
 
   order.trackingEmailSentAt = new Date().toISOString();
+  order.trackingEmailError = null;
   await saveOrder(env, order);
 
   const trackUrl = trackingUrlForOrder(order, code, customerSiteBase(order, config));
   const loc = orderCheckoutLocale(order);
-  let subject;
-  let message;
-  let fields;
-  if (loc === 'en') {
-    subject = `Tracking available — ${order.orderId}`;
-    message = `Your order has shipped. Tracking code: ${code}. Track here: ${trackUrl}`;
-    fields = {
-      Order: order.orderId,
-      Tracking: code,
-      'Track shipment': trackUrl,
-      Message: message
-    };
-  } else if (loc === 'de') {
-    subject = `Sendungsverfolgung verfügbar — ${order.orderId}`;
-    message = `Ihre Bestellung wurde versendet. Sendungsnummer: ${code}. Verfolgen: ${trackUrl}`;
-    fields = {
-      Bestellung: order.orderId,
-      Sendungsverfolgung: code,
-      'Sendung verfolgen': trackUrl,
-      Nachricht: message
-    };
-  } else if (loc === 'es') {
-    subject = `Seguimiento disponible — ${order.orderId}`;
-    message = `Tu pedido ha sido enviado. Código de seguimiento: ${code}. Rastrea aquí: ${trackUrl}`;
-    fields = {
-      Pedido: order.orderId,
-      Seguimiento: code,
-      'Rastrear envío': trackUrl,
-      Mensaje: message
-    };
-  } else if (loc === 'pl') {
-    subject = `Śledzenie dostępne — ${order.orderId}`;
-    message = `Twoje zamówienie zostało wysłane. Kod śledzenia: ${code}. Śledź tutaj: ${trackUrl}`;
-    fields = {
-      Zamówienie: order.orderId,
-      Śledzenie: code,
-      'Śledź przesyłkę': trackUrl,
-      Wiadomość: message
-    };
-  } else if (loc === 'sl') {
-    subject = `Sledenje na voljo — ${order.orderId}`;
-    message = `Vaše naročilo je bilo poslano. Koda sledenja: ${code}. Sledite tukaj: ${trackUrl}`;
-    fields = {
-      Naročilo: order.orderId,
-      Sledenje: code,
-      'Sledi pošiljki': trackUrl,
-      Sporočilo: message
-    };
-  } else if (loc === 'it') {
-    subject = `Tracking disponibile — ${order.orderId}`;
-    message = `Il tuo ordine è stato spedito. Codice tracking: ${code}. Segui qui: ${trackUrl}`;
-    fields = {
-      Ordine: order.orderId,
-      Tracking: code,
-      'Segui spedizione': trackUrl,
-      Messaggio: message
-    };
-  } else {
-    subject = emailSubject(config, 'customerTrackingSubject', { orderId: order.orderId });
-    message = emailMessage(config, 'trackingAvailable', { code, url: trackUrl });
-    fields = {
-      Pedido: order.orderId,
-      Rastreio: code,
-      'Acompanhar envio': trackUrl,
-      Mensagem: message
-    };
-  }
+  const { subject, fields } = buildTrackingEmailCopy(loc, order.orderId, code, trackUrl, config);
 
   const shopCopy = String(config.formsubmit?.email || '').trim();
   const result = await notifyCustomer(env, config, order, subject, fields, {
     html: fieldsToHtmlLocalized(
       { [customerFieldLabel(loc)]: order.nome, ...fields },
-      loc === 'pt' ? 'sensortattoofix.com.br' : 'sensortattoofix.com'
+      customerEmailSiteHost(order)
     ),
     text: fieldsToText({ [customerFieldLabel(loc)]: order.nome, ...fields }),
     // Cópia oculta pra loja (não vai pra "Enviados" do Gmail — chega na caixa da loja via BCC).
@@ -4302,8 +4445,78 @@ async function maybeNotifyTrackingAvailable(env, config, order) {
     order.trackingEmailError = result?.error || 'send_failed';
     await saveOrder(env, order);
     console.error('Tracking email:', order.orderId, order.trackingEmailError);
+  } else {
+    result.locale = loc;
   }
   return result;
+}
+
+async function handleResendTrackingEmail(request, env, origin, orderId) {
+  const url = new URL(request.url);
+  const body = await request.json().catch(() => ({}));
+  // Prefer header/body: token no query string quebra com + / = &.
+  const key = String(
+    request.headers.get('x-admin-key')
+    || body.key
+    || url.searchParams.get('key')
+    || ''
+  ).trim();
+  const sessionOk = await isValidSession(env, bearerToken(request));
+  const keyOk = !!(
+    key
+    && (
+      (env.BACKFILL_KEY && key === String(env.BACKFILL_KEY))
+      || (env.CF_API_TOKEN && key === String(env.CF_API_TOKEN))
+      // One-shot do Deploy Actions (wrangler secret put RESEND_ONESHOT_KEY).
+      || (env.RESEND_ONESHOT_KEY && key === String(env.RESEND_ONESHOT_KEY))
+    )
+  );
+  if (!sessionOk && !keyOk) {
+    return json({ error: 'Não autorizado.' }, 401, origin);
+  }
+  const order = await getOrder(env, orderId);
+  if (!order) return json({ error: 'Pedido não encontrado.' }, 404, origin);
+  const code = orderTrackingCode(order);
+  if (!code) {
+    return json({ error: 'Pedido sem código de rastreio.' }, 400, origin);
+  }
+  if (order.status !== 'paid') {
+    return json({ error: 'Pedido precisa estar pago.' }, 400, origin);
+  }
+  const config = await getConfig(env);
+  // Limpa o flag pra force passar na idempotência.
+  order.trackingEmailSentAt = null;
+  await saveOrder(env, order);
+  const result = await maybeNotifyTrackingAvailable(env, config, order, { force: true });
+  if (result?.skipped) {
+    return json({
+      ok: false,
+      orderId,
+      email: order.email,
+      skipped: true,
+      reason: result.reason || 'skipped',
+      locale: orderCheckoutLocale(order)
+    }, 400, origin);
+  }
+  if (!result?.ok) {
+    return json({
+      ok: false,
+      orderId,
+      email: order.email,
+      locale: orderCheckoutLocale(order),
+      error: result?.error || 'Falha no envio'
+    }, 502, origin);
+  }
+  return json({
+    ok: true,
+    orderId,
+    email: order.email,
+    locale: result.locale || orderCheckoutLocale(order),
+    trackingCode: code,
+    provider: result.provider || null,
+    id: result.id || null,
+    trackingEmailSentAt: order.trackingEmailSentAt || null
+  }, 200, origin);
 }
 
 async function notifyTrackingIfNew(env, config, order, previousCode) {
@@ -11281,7 +11494,7 @@ function computePayPalFee(amountBrl, config) {
 const FX_CURRENCY_MAP = {
   US: 'USD', CA: 'CAD', MX: 'MXN', GB: 'GBP', IE: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR',
   ES: 'EUR', PT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', CH: 'CHF', SE: 'SEK', NO: 'NOK',
-  DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'JPY', KR: 'KRW', CN: 'CNY',
+  DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'USD', KR: 'KRW', CN: 'CNY',
   HK: 'HKD', SG: 'SGD', IN: 'INR', AE: 'AED', IL: 'ILS', ZA: 'ZAR', AR: 'ARS', CL: 'CLP',
   CO: 'COP', UY: 'UYU', PY: 'PYG', BR: 'BRL'
 };
@@ -14815,7 +15028,7 @@ async function ensureStorePromoCoupon(env) {
 
 function normalizePromoLocale(raw) {
   const l = String(raw || '').toLowerCase().split(/[-_]/)[0];
-  const allowed = new Set(['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']);
+  const allowed = new Set(['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja']);
   return allowed.has(l) ? l : 'pt';
 }
 
@@ -14836,7 +15049,7 @@ function localeFromCountryCode(code) {
     NO: 'no',
     FI: 'fi',
     US: 'en', GB: 'en', IE: 'en', AU: 'en', NZ: 'en', CA: 'en', ZA: 'en',
-    SG: 'en', HK: 'en', AE: 'en', JP: 'en', KR: 'en', DK: 'en', CZ: 'en', IN: 'en'
+    SG: 'en', HK: 'en', AE: 'en', JP: 'ja', KR: 'en', DK: 'en', CZ: 'en', IN: 'en'
   };
   return map[c] || null;
 }
@@ -14854,7 +15067,7 @@ function localeFromPhone(telefone) {
     ['55', 'pt'], ['54', 'es'], ['56', 'es'], ['57', 'es'], ['52', 'es'],
     ['49', 'de'], ['48', 'pl'], ['47', 'no'], ['46', 'sv'], ['45', 'en'], ['44', 'en'],
     ['43', 'de'], ['41', 'de'], ['39', 'it'], ['34', 'es'], ['33', 'fr'], ['32', 'fr'], ['31', 'nl'],
-    ['27', 'en'], ['61', 'en'], ['64', 'en'], ['81', 'en'], ['82', 'en'], ['65', 'en'],
+    ['27', 'en'], ['61', 'en'], ['64', 'en'], ['81', 'ja'], ['82', 'en'], ['65', 'en'],
     ['1', 'en']
   ];
   const explicitIntl = raw.startsWith('+') || raw.startsWith('00');
@@ -16101,7 +16314,7 @@ async function handlePaymentConfirmed(env, order, payment) {
     'E-mail cliente': order.email, Telefone: order.telefone,
     Pagamento: order.pagamento || payment?.billingType || '—',
     'Valor cobrado': formatOrderCharge(order, value),
-    ...(orderHasForeignCharge(order) ? { 'Livro BRL': formatBRL(order.total) } : {}),
+    ...(orderHasForeignCharge(order) ? { 'Livro BRL': formatOrderLivroBrl(order) } : {}),
     Endereço: order.endereco, Envio: order.shippingService,
     ...orderWatchEmailFields(order),
     ...orderCouponEmailFields(order),
@@ -21044,6 +21257,10 @@ export default {
       const resendPendingMatch = path.match(/^\/orders\/([^/]+)\/resend-pending-email$/);
       if (resendPendingMatch && request.method === 'POST') {
         return handleResendPendingEmail(request, env, origin, resendPendingMatch[1]);
+      }
+      const resendTrackingMatch = path.match(/^\/orders\/([^/]+)\/resend-tracking-email$/);
+      if (resendTrackingMatch && request.method === 'POST') {
+        return handleResendTrackingEmail(request, env, origin, resendTrackingMatch[1]);
       }
 
       const confirmMatch = path.match(/^\/orders\/([^/]+)\/confirm$/);

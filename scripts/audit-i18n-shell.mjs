@@ -8,8 +8,16 @@ import path from 'path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LANGS = ['de', 'es', 'pl', 'sl'];
+const LANGS = ['de', 'es', 'pl', 'sl', 'pt', 'ja'];
 const PAGES = ['index.html', 'loja.html', 'comprar.html', 'minha-conta.html', 'comunidade.html', 'onde-comprar.html'];
+const OVERRIDE_FILE = {
+  de: 'stf-i18n-de-overrides.js',
+  es: 'stf-i18n-es-overrides.js',
+  pl: 'stf-i18n-pl-overrides.js',
+  sl: 'stf-i18n-sl-overrides.js',
+  pt: 'stf-i18n-pt-eu-overrides.js',
+  ja: 'stf-i18n-ja-overrides.js'
+};
 const EN_SNIPPETS = ['Official Store', 'Peace between ink and silicon', 'Your cart', 'Loading products', 'Community (beta)'];
 
 let errors = 0;
@@ -38,8 +46,12 @@ for (const lang of LANGS) {
     const html = fs.readFileSync(file, 'utf8');
     check(rel, () => {
       if (!html.includes('stf-page-lang.js')) throw new Error('sem stf-page-lang.js');
-      if (!html.includes(`stf-i18n-${lang}-overrides.js`)) throw new Error(`sem stf-i18n-${lang}-overrides.js`);
+      const overrideName = OVERRIDE_FILE[lang] || `stf-i18n-${lang}-overrides.js`;
+      if (!html.includes(overrideName)) throw new Error(`sem ${overrideName}`);
       if (!html.includes('stf-i18n.js')) throw new Error('sem stf-i18n.js');
+      if (lang === 'pt' && !html.includes('data-checkout-market="intl"') && page === 'comprar.html') {
+        throw new Error('pt/comprar sem data-checkout-market=intl');
+      }
     });
     const enFound = EN_SNIPPETS.filter((s) => html.includes(s));
     if (enFound.length && page !== 'index.html') {

@@ -810,7 +810,7 @@ window.STF_I18N = (function () {
     }
   };
 
-  const PATH_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+  const PATH_LANGS = ['en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
   const OVERRIDE_GLOBALS = {
     it: 'STF_I18N_IT',
     de: 'STF_I18N_DE',
@@ -821,8 +821,17 @@ window.STF_I18N = (function () {
     nl: 'STF_I18N_NL',
     sv: 'STF_I18N_SV',
     no: 'STF_I18N_NO',
-    fi: 'STF_I18N_FI'
+    fi: 'STF_I18N_FI',
+    ja: 'STF_I18N_JA'
   };
+
+  function isComPtPath() {
+    if (window.STF_PAGE_LANG?.isComPtPath) return !!window.STF_PAGE_LANG.isComPtPath();
+    const h = String(location.hostname || '').toLowerCase();
+    const com = h === 'sensortattoofix.com' || h === 'www.sensortattoofix.com';
+    const p = location.pathname;
+    return com && (p === '/pt' || p.indexOf('/pt/') === 0);
+  }
 
   function ensureExtraStrings() {
     if (typeof window === 'undefined') return;
@@ -848,7 +857,8 @@ window.STF_I18N = (function () {
       nl: 'page.checkoutTitleNl',
       sv: 'page.checkoutTitleSv',
       no: 'page.checkoutTitleNo',
-      fi: 'page.checkoutTitleFi'
+      fi: 'page.checkoutTitleFi',
+      ja: 'page.checkoutTitleJa'
     };
     return map[lang] || 'page.checkoutTitleEn';
   }
@@ -864,7 +874,8 @@ window.STF_I18N = (function () {
       nl: 'page.checkoutDescNl',
       sv: 'page.checkoutDescSv',
       no: 'page.checkoutDescNo',
-      fi: 'page.checkoutDescFi'
+      fi: 'page.checkoutDescFi',
+      ja: 'page.checkoutDescJa'
     };
     return map[lang] || 'page.checkoutDescEn';
   }
@@ -880,7 +891,8 @@ window.STF_I18N = (function () {
       nl: 'store.metaDescNl',
       sv: 'store.metaDescSv',
       no: 'store.metaDescNo',
-      fi: 'store.metaDescFi'
+      fi: 'store.metaDescFi',
+      ja: 'store.metaDescJa'
     };
     return map[lang] || 'store.metaDescEn';
   }
@@ -896,7 +908,8 @@ window.STF_I18N = (function () {
       nl: 'ondeComprar.pageTitleNl',
       sv: 'ondeComprar.pageTitleSv',
       no: 'ondeComprar.pageTitleNo',
-      fi: 'ondeComprar.pageTitleFi'
+      fi: 'ondeComprar.pageTitleFi',
+      ja: 'ondeComprar.pageTitleJa'
     };
     if (lang === 'pt') return 'ondeComprar.pageTitle';
     return map[lang] || 'ondeComprar.pageTitleEn';
@@ -913,7 +926,8 @@ window.STF_I18N = (function () {
       nl: 'ondeComprar.metaDescNl',
       sv: 'ondeComprar.metaDescSv',
       no: 'ondeComprar.metaDescNo',
-      fi: 'ondeComprar.metaDescFi'
+      fi: 'ondeComprar.metaDescFi',
+      ja: 'ondeComprar.metaDescJa'
     };
     if (lang === 'pt') return 'ondeComprar.metaDesc';
     return map[lang] || 'ondeComprar.metaDescEn';
@@ -950,7 +964,8 @@ window.STF_I18N = (function () {
 
   function getPathLang() {
     const path = location.pathname;
-    for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi']) {
+    if (path === '/pt' || path.includes('/pt/')) return 'pt';
+    for (const lang of ['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja']) {
       if (path.includes(`/${lang}/`) || path === `/${lang}`) return lang;
     }
     if (isComHost()) return 'en';
@@ -981,8 +996,11 @@ window.STF_I18N = (function () {
   function isSv() { return getLang() === 'sv'; }
   function isNo() { return getLang() === 'no'; }
   function isFi() { return getLang() === 'fi'; }
+  function isJa() { return getLang() === 'ja'; }
 
+  /** True for non-BR UI shells — includes .com /pt/ (Portugal INT). */
   function isLocalized() {
+    if (isComPtPath()) return true;
     return getLang() !== 'pt';
   }
 
@@ -1020,18 +1038,22 @@ window.STF_I18N = (function () {
   }
 
   function setLang(lang) {
-    const htmlLang = { pt: 'pt-BR', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl', fr: 'fr', nl: 'nl', sv: 'sv', no: 'no', fi: 'fi' };
+    const htmlLang = { pt: 'pt-BR', en: 'en', it: 'it', de: 'de', es: 'es', pl: 'pl', sl: 'sl', fr: 'fr', nl: 'nl', sv: 'sv', no: 'no', fi: 'fi', ja: 'ja' };
     const l = PATH_LANGS.includes(lang) ? lang : (lang === 'pt' ? 'pt' : 'en');
     try { sessionStorage.setItem('stf_lang', l); } catch (e) { /* ignore */ }
-    document.documentElement.lang = htmlLang[l] || l;
+    document.documentElement.lang = (l === 'pt' && isComPtPath()) ? 'pt-PT' : (htmlLang[l] || l);
     return l;
   }
 
   function t(key, vars) {
     const lang = getLang();
     ensureExtraStrings();
-    let s = STRINGS[lang]?.[key];
-    if (!s && ['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].includes(lang)) s = STRINGS.en?.[key];
+    let s = null;
+    if (lang === 'pt' && isComPtPath() && window.STF_I18N_PT_EU && window.STF_I18N_PT_EU[key]) {
+      s = window.STF_I18N_PT_EU[key];
+    }
+    if (!s) s = STRINGS[lang]?.[key];
+    if (!s && ['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'].includes(lang)) s = STRINGS.en?.[key];
     if (!s && lang === 'it') s = STRINGS.en?.[key];
     if (!s) s = STRINGS.pt[key] ?? key;
     if (vars) {
@@ -1136,7 +1158,7 @@ window.STF_I18N = (function () {
   }
 
   function inEnDir() {
-    if (isComHost() && !['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`))) return true;
+    if (isComHost() && !['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`))) return true;
     return location.pathname.includes('/en/');
   }
 
@@ -1145,13 +1167,15 @@ window.STF_I18N = (function () {
   }
 
   function langDirFor(lang) {
-    return lang === 'pt' ? '' : `${lang}/`;
+    if (lang === 'pt') return isComPtPath() ? 'pt/' : '';
+    return `${lang}/`;
   }
 
   function inDirFor(lang) {
     if (lang === 'en' && isComHost()) {
-      return !['it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`));
+      return !['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].some((l) => location.pathname.includes(`/${l}/`));
     }
+    if (lang === 'pt') return isComPtPath() || (!isComHost() && !PATH_LANGS.some((l) => location.pathname.includes(`/${l}/`)));
     return location.pathname.includes(`/${lang}/`);
   }
 
@@ -1161,11 +1185,12 @@ window.STF_I18N = (function () {
 
   function pageHref(page) {
     const lang = getLang();
-    if (lang === 'pt') {
+    if (lang === 'pt' && !isComPtPath()) {
       if (page === 'index') return 'index.html';
       return `${page}.html`;
     }
     const file = page === 'index' ? 'index.html' : `${page}.html`;
+    if (lang === 'pt' && isComPtPath()) return file;
     return inDirFor(lang) ? file : langDirFor(lang) + file;
   }
 
@@ -1733,7 +1758,7 @@ window.STF_I18N = (function () {
   });
 
   return {
-    t, getLang, isEn, isIt, isDe, isEs, isPl, isSl, isFr, isNl, isSv, isNo, isFi, isLocalized, checkoutMarket, isIntlCheckoutShell, setLang, inEnDir, inItDir, inLangDir, assetPrefix, pageHref, accountHref, comprarPageHref,
+    t, getLang, isEn, isIt, isDe, isEs, isPl, isSl, isFr, isNl, isSv, isNo, isFi, isJa, isLocalized, checkoutMarket, isIntlCheckoutShell, setLang, inEnDir, inItDir, inLangDir, assetPrefix, pageHref, accountHref, comprarPageHref,
     applyCheckoutDom, applyCheckoutFormPlaceholders, applyPayCurrencyCopy, resolveCheckoutChargeCurrency,
     applyLojaDom, applyContaDom, applyOndeComprarDom, applyShellDom,
     langQuery, lojaHref, STRINGS

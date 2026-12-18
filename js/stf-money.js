@@ -6,7 +6,7 @@ window.STF_MONEY = (function () {
   const COUNTRY_CURRENCY = {
     US: 'USD', CA: 'CAD', MX: 'MXN', GB: 'GBP', IE: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR',
     ES: 'EUR', PT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', FI: 'EUR', SI: 'EUR', CH: 'CHF',
-    SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'JPY',
+    SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'USD',
     KR: 'KRW', CN: 'CNY', HK: 'HKD', SG: 'SGD', IN: 'INR', AE: 'AED', IL: 'ILS', ZA: 'ZAR',
     AR: 'ARS', CL: 'CLP', CO: 'COP', UY: 'UYU', PY: 'PYG', BR: 'BRL'
   };
@@ -24,13 +24,20 @@ window.STF_MONEY = (function () {
     nl: 'EUR',
     fi: 'EUR',
     sv: 'SEK',
-    no: 'NOK'
+    no: 'NOK',
+    ja: 'USD'
   };
 
   const LANG_COUNTRY = {
     en: 'US', it: 'IT', de: 'DE', es: 'ES', pl: 'PL', sl: 'SI',
-    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI'
+    fr: 'FR', nl: 'NL', sv: 'SE', no: 'NO', fi: 'FI', pt: 'PT', ja: 'JP'
   };
+
+  function isComPtPath() {
+    if (window.STF_PAGE_LANG?.isComPtPath) return !!window.STF_PAGE_LANG.isComPtPath();
+    const p = typeof location !== 'undefined' ? location.pathname : '';
+    return isIntlHost() && (p === '/pt' || p.indexOf('/pt/') === 0);
+  }
 
   const LOCALE = {
     USD: 'en-US', EUR: 'de-DE', GBP: 'en-GB', CAD: 'en-CA', AUD: 'en-AU', CHF: 'de-CH',
@@ -39,7 +46,7 @@ window.STF_MONEY = (function () {
 
   const COUNTRY_LOCALE = {
     IT: 'it-IT', US: 'en-US', GB: 'en-GB', BR: 'pt-BR', FR: 'fr-FR', NL: 'nl-NL',
-    DE: 'de-DE', ES: 'es-ES', PL: 'pl-PL', SI: 'sl-SI', SE: 'sv-SE', NO: 'nb-NO', FI: 'fi-FI'
+    DE: 'de-DE', ES: 'es-ES', PL: 'pl-PL', SI: 'sl-SI', SE: 'sv-SE', NO: 'nb-NO', FI: 'fi-FI', JP: 'ja-JP'
   };
 
   let cache = { currency: null, rate: null, at: 0 };
@@ -56,7 +63,8 @@ window.STF_MONEY = (function () {
     if (window.STF_PAGE_LANG?.get) return window.STF_PAGE_LANG.get();
     if (window.STF_I18N?.getLang) return window.STF_I18N.getLang();
     const path = typeof location !== 'undefined' ? location.pathname : '';
-    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i);
+    if (path === '/pt' || path.indexOf('/pt/') === 0) return 'pt';
+    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/i);
     if (m) return m[1].toLowerCase();
     if (isIntlHost()) return 'en';
     return 'pt';
@@ -82,6 +90,8 @@ window.STF_MONEY = (function () {
 
   function currencyForLang(lang, config) {
     const l = String(lang || pageLang() || 'en').toLowerCase();
+    // .com /pt/ = Portugal INT → EUR (never BRL list price on the European storefront)
+    if (l === 'pt' && isComPtPath()) return 'EUR';
     if (l === 'pt') return 'BRL';
     const list = registryCurrencies(config);
     if (list) {
@@ -114,7 +124,7 @@ window.STF_MONEY = (function () {
   function isVisitorLocalized() {
     if (isIntlHost()) return true;
     const path = typeof location !== 'undefined' ? location.pathname : '';
-    return /^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/.test(path);
+    return /^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/.test(path);
   }
 
   function formatBRL(n) {

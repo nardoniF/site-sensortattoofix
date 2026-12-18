@@ -3,7 +3,7 @@ window.STF_MONEY = window.STF_MONEY || (function () {
   const COUNTRY_CURRENCY = {
     US: 'USD', CA: 'CAD', MX: 'MXN', GB: 'GBP', IE: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR',
     ES: 'EUR', PT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', CH: 'CHF', SE: 'SEK', NO: 'NOK',
-    DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'JPY', KR: 'KRW', CN: 'CNY',
+    DK: 'DKK', PL: 'PLN', CZ: 'CZK', AU: 'AUD', NZ: 'NZD', JP: 'USD', KR: 'KRW', CN: 'CNY',
     HK: 'HKD', SG: 'SGD', IN: 'INR', AE: 'AED', IL: 'ILS', ZA: 'ZAR', AR: 'ARS', CL: 'CLP',
     CO: 'COP', UY: 'UYU', PY: 'PYG', BR: 'BRL'
   };
@@ -469,6 +469,8 @@ window.STF_MONEY = window.STF_MONEY || (function () {
   let orderSidebarSnapshot = null;
   let appliedCoupon = null;
   let intlPayMounted = false;
+  /** Prevents double-submit races (two POSTs before btnPay.disabled sticks). */
+  let payInFlight = false;
 
   function apiBase() {
     return ((cfg?.api?.baseUrl) || window.CONFIG_BOOTSTRAP?.configApiUrl || '').replace(/\/$/, '');
@@ -1529,6 +1531,8 @@ window.STF_MONEY = window.STF_MONEY || (function () {
   }
 
   const CHECKOUT_CART_BACKUP_KEY = 'stf_checkout_cart_backup';
+  /** Survives Back from Stripe/PayPal UI so Pay reuses the same pending order (no triple sales). */
+  const PENDING_CHECKOUT_ORDER_KEY = 'stf_pending_checkout_order';
 
   function saveCheckoutCartBackup() {
     if (!window.STF_CART) return;
@@ -1538,6 +1542,33 @@ window.STF_MONEY = window.STF_MONEY || (function () {
         sessionStorage.setItem(CHECKOUT_CART_BACKUP_KEY, JSON.stringify(items));
       }
     } catch (_) { /* ignore */ }
+  }
+
+  function rememberPendingCheckoutOrder(orderId, accessToken) {
+    if (!orderId || !accessToken) return;
+    const payload = { orderId: String(orderId), accessToken: String(accessToken), at: Date.now() };
+    try { sessionStorage.setItem(PENDING_CHECKOUT_ORDER_KEY, JSON.stringify(payload)); } catch (_) { /* ignore */ }
+  }
+
+  function readPendingCheckoutOrder() {
+    try {
+      const raw = sessionStorage.getItem(PENDING_CHECKOUT_ORDER_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data?.orderId || !data?.accessToken) return null;
+      // Ignore stale leftovers (>24h) so a later purchase is not forced onto an old pending.
+      if (data.at && Date.now() - Number(data.at) > 24 * 3600 * 1000) {
+        sessionStorage.removeItem(PENDING_CHECKOUT_ORDER_KEY);
+        return null;
+      }
+      return { orderId: String(data.orderId), accessToken: String(data.accessToken) };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function clearPendingCheckoutOrder() {
+    try { sessionStorage.removeItem(PENDING_CHECKOUT_ORDER_KEY); } catch (_) { /* ignore */ }
   }
 
   function restoreCartFromBackup() {
@@ -1657,7 +1688,9 @@ window.STF_MONEY = window.STF_MONEY || (function () {
   /** Back from Stripe/PayPal embedded UI — restore cart wiped by lockCheckoutSidebar. */
   async function goBackFromCheckout() {
     if (intlPayMounted || orderSidebarLocked) {
-      const restored = await restoreCheckoutAfterPaymentAbort();
+      const pending = readPendingCheckoutOrder();
+      // Keep pending orderId in sessionStorage — next Pay must reuse it, not POST /orders again.
+      const restored = await restoreCheckoutAfterPaymentAbort(pending?.orderId, pending?.accessToken);
       if (!restored) {
         // Backup missing: still unlock UI so the user is not stuck.
         resetIntlEmbeddedPayUi();
@@ -3659,6 +3692,7 @@ window.STF_MONEY = window.STF_MONEY || (function () {
       clearInterval(pollTimer);
       pollTimer = null;
     }
+    clearPendingCheckoutOrder();
     hideSelfTestSkip();
     els.paymentStatus.className = 'payment-status confirmed';
     els.paymentStatus.innerHTML = `<i class="fas fa-check-circle"></i> ${L('status.paid')}`;
@@ -3705,6 +3739,7 @@ window.STF_MONEY = window.STF_MONEY || (function () {
   }
 
   async function processPayment() {
+    if (payInFlight) return;
     const pagamento = els.form.querySelector('[name=pagamento]:checked')?.value;
     if (!pagamento) {
       alert(L('alert.paymentPick'));
@@ -3718,6 +3753,7 @@ window.STF_MONEY = window.STF_MONEY || (function () {
       alert(L('alert.paypalOnlyIntl'));
       return;
     }
+    payInFlight = true;
     els.btnPay.disabled = true;
     setPayBtnLabel('btn.processing');
     try {
@@ -3730,7 +3766,36 @@ window.STF_MONEY = window.STF_MONEY || (function () {
       const wantsCardBr = !isInternational && orderData.pagamento === 'CARTAO';
       const wantsPaypal = orderData.pagamento === 'PAYPAL';
       lastPaymentMethod = wantsPaypal ? 'paypal' : ((wantsCardBr || wantsIntlCard) ? 'credit_card' : 'pix');
-      const result = await createOrder(orderData);
+
+      // Reuse pending intl order after Back / Stripe cancel — do not POST /orders again.
+      let result = null;
+      if (isIntlEmbeddedCheckout() && window.STF_INTL_PAY) {
+        const pending = readPendingCheckoutOrder();
+        if (pending?.orderId && pending?.accessToken) {
+          const existing = await fetchOrderForResume(pending.orderId, pending.accessToken);
+          if (existing?.status === 'paid') {
+            markOrderPaidUi(pending.orderId, existing.chargeAmount ?? existing.total, existing.total);
+            els.orderId.textContent = pending.orderId;
+            showStep(3);
+            return;
+          }
+          if (existing?.status === 'pending_payment') {
+            result = {
+              order: existing,
+              accessToken: pending.accessToken,
+              payment: existing.payment || {}
+            };
+          } else {
+            clearPendingCheckoutOrder();
+          }
+        }
+      }
+      if (!result) {
+        result = await createOrder(orderData);
+        if (result.order?.orderId && result.accessToken) {
+          rememberPendingCheckoutOrder(result.order.orderId, result.accessToken);
+        }
+      }
       const selfTest = !!(result.order?.selfTestPix || result.order?.selfTestPayPal || result.order?.selfTestStripe || result.order?.selfTestTester);
       const chargeCur = String(result.order?.chargeCurrency || '').toUpperCase();
       const chargeAmt = result.order?.chargeAmount != null ? Number(result.order.chargeAmount) : null;
@@ -3878,7 +3943,8 @@ window.STF_MONEY = window.STF_MONEY || (function () {
       showSelfTestSkip(result.order, orderId, accessToken, total);
       showStep(3);
     } catch (err) {
-      await restoreCheckoutAfterPaymentAbort();
+      const pending = readPendingCheckoutOrder();
+      await restoreCheckoutAfterPaymentAbort(pending?.orderId, pending?.accessToken);
       const msg = err.message || L('alert.orderError');
       const badPw = err.code === 'ACCOUNT_EXISTS_BAD_PASSWORD'
         || /já (tem|existe) (uma )?conta/i.test(msg)
@@ -3901,8 +3967,11 @@ window.STF_MONEY = window.STF_MONEY || (function () {
         alert(msg);
       }
     } finally {
-      els.btnPay.disabled = false;
-      setPayBtnLabel('btn.pay');
+      payInFlight = false;
+      if (!intlPayMounted) {
+        els.btnPay.disabled = false;
+        setPayBtnLabel('btn.pay');
+      }
     }
   }
 
@@ -4156,6 +4225,7 @@ window.STF_MONEY = window.STF_MONEY || (function () {
 
     if (paypalState === 'cancel') {
       history.replaceState({}, '', location.pathname);
+      if (orderId && accessToken) rememberPendingCheckoutOrder(orderId, accessToken);
       const restored = await restoreCheckoutAfterPaymentAbort(orderId, accessToken);
       alert(restored ? L('alert.paypalCancelRetry') : L('alert.paypalCancel'));
       return restored;
@@ -4287,11 +4357,27 @@ window.STF_MONEY = window.STF_MONEY || (function () {
 
   async function handleStripeReturn() {
     const params = new URLSearchParams(location.search);
-    if (params.get('stripe') !== 'return') return false;
+    const stripeState = params.get('stripe');
+    if (!stripeState) return false;
     const orderId = params.get('orderId');
     const accessToken = params.get('accessToken');
+
+    // Hosted Checkout cancel — keep the same pending order for the next Pay click.
+    if (stripeState === 'cancel') {
+      history.replaceState({}, '', location.pathname);
+      if (orderId && accessToken) rememberPendingCheckoutOrder(orderId, accessToken);
+      const restored = await restoreCheckoutAfterPaymentAbort(orderId, accessToken);
+      if (restored) {
+        try { await window.STF_INTL_PAY?.initUi?.(); } catch (_) { /* ok */ }
+        alert(L('alert.paypalCancelRetry') || 'Payment cancelled — you can try again.');
+      }
+      return restored;
+    }
+
+    if (stripeState !== 'return') return false;
     if (!orderId || !accessToken) return false;
 
+    rememberPendingCheckoutOrder(orderId, accessToken);
     els.orderId.textContent = orderId;
     els.paymentStatus.hidden = false;
     els.paymentStatus.className = 'payment-status waiting';
@@ -4309,8 +4395,7 @@ window.STF_MONEY = window.STF_MONEY || (function () {
         els.pixAmount.textContent = formatBRL(data.total);
         lockCheckoutSidebar(snapshotFromOrder(data));
         if (data.status === 'paid') {
-          els.paymentStatus.className = 'payment-status confirmed';
-          els.paymentStatus.innerHTML = `<i class="fas fa-check-circle"></i> ${L('status.paid')}`;
+          markOrderPaidUi(orderId, data.chargeAmount ?? data.total, data.total);
           els.confirmTitle.textContent = L('title.orderRegistered');
         } else {
           startPolling(orderId, accessToken, data.total);
