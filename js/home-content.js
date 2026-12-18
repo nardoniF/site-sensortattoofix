@@ -3,7 +3,7 @@
  */
 (function () {
   let l10nCache = null;
-  const SITE_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+  const SITE_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
   const SUFFIX = {
     en: 'En', it: 'It', de: 'De', es: 'Es', pl: 'Pl', sl: 'Sl',
     fr: 'Fr', nl: 'Nl', sv: 'Sv', no: 'No', fi: 'Fi'
@@ -36,7 +36,7 @@
   }
 
   function pickL10n(kind, id, field, lang) {
-    if (!l10nCache || !['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'].includes(lang)) return '';
+    if (!l10nCache || !['de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'].includes(lang)) return '';
     const bucket = l10nCache[lang]?.[kind]?.[id];
     return bucket?.[field] || '';
   }

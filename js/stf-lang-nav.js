@@ -1,6 +1,7 @@
 /**
- * Navegação entre mercados + seletor compacto de idiomas (PT, EN, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI).
- * .com = EN (/) + IT/DE/ES/PL/SL/FR/NL/SV/NO/FI (/it/, /de/, …)  |  .com.br = PT + /en/ + intl prefixes
+ * Navegação entre mercados + seletor compacto de idiomas
+ * (BR, EN, PT, IT, DE, ES, PL, SL, FR, NL, SV, NO, FI, JA).
+ * .com = EN (/) + /pt|/it|/de|…|/ja/  |  .com.br = BR + redirect intl → .com
  */
 (function () {
   const BR = 'https://www.sensortattoofix.com.br';
