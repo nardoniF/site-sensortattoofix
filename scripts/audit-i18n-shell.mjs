@@ -8,14 +8,15 @@ import path from 'path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LANGS = ['de', 'es', 'pl', 'sl', 'pt'];
+const LANGS = ['de', 'es', 'pl', 'sl', 'pt', 'ja'];
 const PAGES = ['index.html', 'loja.html', 'comprar.html', 'minha-conta.html', 'comunidade.html', 'onde-comprar.html'];
 const OVERRIDE_FILE = {
   de: 'stf-i18n-de-overrides.js',
   es: 'stf-i18n-es-overrides.js',
   pl: 'stf-i18n-pl-overrides.js',
   sl: 'stf-i18n-sl-overrides.js',
-  pt: 'stf-i18n-pt-eu-overrides.js'
+  pt: 'stf-i18n-pt-eu-overrides.js',
+  ja: 'stf-i18n-ja-overrides.js'
 };
 const EN_SNIPPETS = ['Official Store', 'Peace between ink and silicon', 'Your cart', 'Loading products', 'Community (beta)'];
 

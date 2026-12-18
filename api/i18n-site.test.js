@@ -454,8 +454,8 @@ test('sitemap.xml: só PT no .com.br; sitemap-com.xml intl no .com', () => {
   const comLocs = [...comXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   // PT-BR: home + loja + onde-comprar + comunidade + 4 guias SEO
   assert.equal(brLocs.length, 8);
-  // .com: 8 páginas × 12 idiomas (en + pt + it/de/es/pl/sl/fr/nl/sv/no/fi)
-  assert.equal(comLocs.length, 96);
+  // .com: 8 páginas × 13 idiomas (en + pt + it/de/es/pl/sl/fr/nl/sv/no/fi/ja)
+  assert.equal(comLocs.length, 104);
   for (const loc of brLocs) {
     assert.match(loc, /^https:\/\/www\.sensortattoofix\.com\.br\//, `loc .com.br: ${loc}`);
     assert.doesNotMatch(loc, /\/(de|es|pl|sl|it|fr|nl|sv|no|fi|pt)\//, `PT sitemap sem intl: ${loc}`);
@@ -473,6 +473,8 @@ test('sitemap.xml: só PT no .com.br; sitemap-com.xml intl no .com', () => {
   assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/pt\/<\/loc>/);
   assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/fr\/<\/loc>/);
   assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/nl\/<\/loc>/);
+  assert.match(comXml, /hreflang="ja" href="https:\/\/www\.sensortattoofix\.com\/ja\//);
+  assert.match(comXml, /<loc>https:\/\/www\.sensortattoofix\.com\/ja\/<\/loc>/);
 });
 
 test('worker: funções de e-mail intl para de/es/pl/sl', () => {
@@ -524,4 +526,12 @@ test('admin.js: agregados têm campos i18n editáveis', () => {
   assert.match(src, /if \(nameDe\) product\.nameDe = nameDe/);
   assert.match(src, /if \(filmTypePl\) product\.filmTypePl = filmTypePl/);
   assert.match(src, /if \(filmTypeSl\) product\.filmTypeSl = filmTypeSl/);
+});
+
+
+test('Japan /ja/ on .com is INT locale ja defaultCountry JP', () => {
+  const jaCom = loadPageLang({ hostname: 'www.sensortattoofix.com', pathname: '/ja/loja.html' });
+  assert.equal(jaCom.get(), 'ja');
+  assert.equal(jaCom.catalogMarket(), 'INT');
+  assert.equal(jaCom.defaultCountryForLang('ja'), 'JP');
 });

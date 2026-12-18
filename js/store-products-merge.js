@@ -34,6 +34,7 @@ window.STF_PRODUCT_MERGE = (function () {
     'nameSv',
     'nameNo',
     'nameFi',
+    'nameJa',
     'descriptionEn',
     'descriptionIt',
     'descriptionDe',
@@ -45,6 +46,7 @@ window.STF_PRODUCT_MERGE = (function () {
     'descriptionSv',
     'descriptionNo',
     'descriptionFi',
+    'descriptionJa',
     'markets',
     'images',
     'priceUsd',
@@ -59,9 +61,9 @@ window.STF_PRODUCT_MERGE = (function () {
 
   const I18N_PRODUCT_FIELDS = [
     'nameEn', 'nameIt', 'nameDe', 'nameEs', 'namePl', 'nameSl',
-    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi',
+    'nameFr', 'nameNl', 'nameSv', 'nameNo', 'nameFi', 'nameJa',
     'descriptionEn', 'descriptionIt', 'descriptionDe', 'descriptionEs', 'descriptionPl', 'descriptionSl',
-    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi',
+    'descriptionFr', 'descriptionNl', 'descriptionSv', 'descriptionNo', 'descriptionFi', 'descriptionJa',
     'colorEn', 'filmTypeEn', 'filmTypeDe', 'filmTypeEs', 'filmTypePl', 'filmTypeSl'
   ];
 

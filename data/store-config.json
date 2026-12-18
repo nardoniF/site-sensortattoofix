@@ -46,7 +46,9 @@
       "descriptionDe": "Optische Linse für Smartwatches auf tätowierter Haut",
       "descriptionEs": "Lente óptica para smartwatches en piel tatuada",
       "descriptionPl": "Soczewka optyczna do smartwatchy na tatuowanej skórze",
-      "descriptionSl": "Optična leča za pametne ure na tetovirani koži"
+      "descriptionSl": "Optična leča za pametne ure na tetovirani koži",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "kit-smartband-tattoofix",
@@ -91,7 +93,9 @@
       "descriptionDe": "Optische Linse für Smartbands auf tätowierter Haut — komplettes Kit",
       "descriptionEs": "Lente óptica para smartbands en piel tatuada — kit completo",
       "descriptionPl": "Soczewka optyczna do opasek na tatuowanej skórze — pełny zestaw",
-      "descriptionSl": "Optična leča za pametne zapestnice na tetovirani koži — komplet"
+      "descriptionSl": "Optična leča za pametne zapestnice na tetovirani koži — komplet",
+      "nameJa": "SensorTattooFix スマートバンドレンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "optical-lens-smartband-intl",
@@ -144,7 +148,9 @@
       "nameNo": "SensorTattooFix smartband-linse",
       "descriptionNo": "Designet for smartbånds optiske sensorer på tatovert hud.",
       "nameFi": "SensorTattooFix-älyrannekkeen linssi",
-      "descriptionFi": "Suunniteltu älyrannekkeiden optisille antureille tatuoidulle iholle."
+      "descriptionFi": "Suunniteltu älyrannekkeiden optisille antureille tatuoidulle iholle.",
+      "nameJa": "SensorTattooFix スマートバンドレンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "optical-lens-intl",
@@ -200,7 +206,9 @@
       "nameNo": "SensorTattooFix optisk linse",
       "descriptionNo": "Designet for smartklokkers optiske sensorer på tatovert hud.",
       "nameFi": "SensorTattooFix-optinen linssi",
-      "descriptionFi": "Suunniteltu älykellojen optisille antureille tatuoidulle iholle."
+      "descriptionFi": "Suunniteltu älykellojen optisille antureille tatuoidulle iholle.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-amazfit-bip-2",
@@ -236,7 +244,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Amazfit Bip 2",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-amazfit-gtr-3",
@@ -278,7 +288,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Amazfit GTR 3 / GTR 3 Pro",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-amazfit-gtr-mini",
@@ -320,7 +332,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Amazfit GTR Mini",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-amazfit-gts-2-mini",
@@ -363,7 +377,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Amazfit GTS 2 Mini",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-amazfit-gts-squircle-44mm",
@@ -406,7 +422,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Amazfit GTS 44 mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-38mm",
@@ -448,7 +466,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 38mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-40mm",
@@ -490,7 +510,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 40mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-41mm",
@@ -532,7 +554,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 41mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-42mm",
@@ -572,7 +596,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 42mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-44mm",
@@ -614,7 +640,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 44mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-45mm",
@@ -656,7 +684,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 45mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-apple-46mm",
@@ -696,7 +726,9 @@
       "filmTypePl": "ceramika",
       "nameSl": "Zaščitna folija — Apple Watch 46mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "keramika"
+      "filmTypeSl": "keramika",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-huawei-gt-2",
@@ -738,7 +770,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Huawei Watch GT 2",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-round-33mm",
@@ -786,7 +820,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — round ~33mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pelicula-samsung-gw3-45mm",
@@ -826,7 +862,9 @@
       "filmTypePl": "elastyczna membrana",
       "nameSl": "Zaščitna folija — Samsung Galaxy Watch 3 45mm",
       "descriptionSl": "Ščiti zaslon pametne ure — tanek film, enostavna namestitev, ista pošiljka.",
-      "filmTypeSl": "prožna membrana"
+      "filmTypeSl": "prožna membrana",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-alpine-verde-49",
@@ -868,7 +906,9 @@
       "namePl": "Pasek Alpine Loop z plecionego nylonu — olive green (49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Trak Alpine Loop iz pletenega najlona — olive green (49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-link-grafite-42-49",
@@ -920,7 +960,9 @@
       "namePl": "Luksusowa stalowa bransoleta — graphite (42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Luksuzna jeklena zapestnica — graphite (42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-mesh-preta-42-49",
@@ -972,7 +1014,9 @@
       "namePl": "Magnetyczna bransoleta mediolańska — graphite (42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Magnetna milanska jeklena zapestnica — graphite (42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-mesh-rose-38-41",
@@ -1024,7 +1068,9 @@
       "namePl": "Magnetyczna bransoleta mediolańska — rose gold (42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Magnetna milanska jeklena zapestnica — rose gold (42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-ocean-branca-42-49",
@@ -1076,7 +1122,9 @@
       "namePl": "Silikonowy pasek Ocean Sport — white",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Silikonski trak Ocean Sport — white",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-ocean-verde-42-49",
@@ -1128,7 +1176,9 @@
       "namePl": "Silikonowy pasek Ocean Sport — olive green (42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Silikonski trak Ocean Sport — olive green (42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-air-preta-42-49",
@@ -1166,7 +1216,9 @@
       "namePl": "Oddychający sportowy pasek silikonowy — black (Galaxy Watch Ultra 47mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Dišeči športni silikonski trak — black (Galaxy Watch Ultra 47mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-azul-38-41",
@@ -1206,7 +1258,9 @@
       "namePl": "Klasyczny miękki pasek silikonowy — dark blue (38/40/41mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Klasičen mehak silikonski trak — dark blue (38/40/41mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-azul-40-45",
@@ -1258,7 +1312,9 @@
       "namePl": "Klasyczny miękki pasek silikonowy — dark blue (Apple Watch 42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Klasičen mehak silikonski trak — dark blue (Apple Watch 42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-branca-42-49",
@@ -1310,7 +1366,9 @@
       "namePl": "Klasyczny miękki pasek silikonowy — white (42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Klasičen mehak silikonski trak — white (42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-cinza-38-41",
@@ -1362,7 +1420,9 @@
       "namePl": "Klasyczny miękki pasek silikonowy — gray (Apple Watch 42/44/45/49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Klasičen mehak silikonski trak — gray (Apple Watch 42/44/45/49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-creme-41-45",
@@ -1406,7 +1466,9 @@
       "namePl": "Sportowy pasek silikonowy — cream (Samsung Galaxy Watch 8 — 40 / 44 / Classic 46 mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Športni silikonski trak — cream (Samsung Galaxy Watch 8 — 40 / 44 / Classic 46 mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-samsung-gw4-7",
@@ -1454,7 +1516,9 @@
       "namePl": "Sportowy pasek silikonowy — dark blue (Samsung Galaxy Watch 4/5/6/7)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Športni silikonski trak — dark blue (Samsung Galaxy Watch 4/5/6/7)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-preta-42-49",
@@ -1507,7 +1571,9 @@
       "namePl": "Klasyczny miękki pasek silikonowy — black (42/44/45/46mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Klasičen mehak silikonski trak — black (42/44/45/46mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-sport-preta-ultra-49",
@@ -1547,7 +1613,9 @@
       "namePl": "Klasyczny miękki pasek silikonowy — black (49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Klasičen mehak silikonski trak — black (49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     },
     {
       "id": "pulseira-trail-preta-ultra-49",
@@ -1589,7 +1657,9 @@
       "namePl": "Pasek Trail Loop z nylonu — black (49mm)",
       "descriptionPl": "Komfort i styl w jednej przesyłce — pasuje do Twojego smartwatcha.",
       "nameSl": "Udoben najlonski trak Trail Loop — black (49mm)",
-      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro."
+      "descriptionSl": "Udobje in stil v eni pošiljki — primerno za vašo pametno uro.",
+      "nameJa": "SensorTattooFix 光学レンズ",
+      "descriptionJa": "タトゥーのある肌向け光学センサー用レンズ。"
     }
   ],
   "pix": {

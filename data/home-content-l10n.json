@@ -1107,5 +1107,171 @@
         "answer": "Kyllä. Mikä tahansa älykello, jossa on <strong>optinen sensori</strong> (vihreä/infrapunavalo) takana — mukaan lukien <strong>Garmin</strong>, Xiaomi, Amazfit, Huawei ja vastaavat — voi hyötyä linssistä. Oleellista on sensorin halkaisija; virallisessa kaupassa valitset yhteensopivan koon/mallin."
       }
     }
+  },
+  "ja": {
+    "reviewsSummary": "検証済み購入者による ★5 の評価",
+    "faq": {
+      "faq-1": {
+        "question": "なぜスマートウォッチが何度もパスコードを求めるのですか？",
+        "answer": "光学センサーが手首の血流を検出できないと、時計は外されたと判断してパスコードを再要求します。Apple Watchでは特に頻繁です。タトゥーのインクがセンサー光を遮るとPINロックが作動します。Sensor TattooFix レンズは測定を回復し、繰り返しのロックを止めます。"
+      },
+      "faq-2": {
+        "question": "タトゥーがあると心拍が測れないのはなぜ？",
+        "answer": "多くのスマートウォッチは緑のLED光で血流を読みます。暗いインクはその光を吸収・散乱させ、センサーが失敗します。薄い光学レンズが光路を補正します。"
+      },
+      "faq-3": {
+        "question": "Sensor TattooFix とは何ですか？",
+        "answer": "タトゥーのある肌向けに設計された超薄型光学レンズで、スマートウォッチ／バンドのセンサー読み取りを助けます。"
+      },
+      "faq-4": {
+        "question": "どの時計に対応していますか？",
+        "answer": "Apple Watch、Garmin、Samsung、Huawei、Polar など光学心拍センサー付きの主要モデルに対応。チェックアウトでブランドとモデルを選んでください。"
+      },
+      "faq-5": {
+        "question": "取り付けは簡単ですか？",
+        "answer": "はい。センサー面を清潔にし、レンズを中央に合わせて貼るだけです。手紙の手順に従ってください。"
+      },
+      "faq-6": {
+        "question": "水泳やシャワーでも使えますか？",
+        "answer": "通常の生活防水の範囲では問題ありません。定着時間中は強い水流を避けてください。"
+      },
+      "faq-7": {
+        "question": "充電の邪魔になりませんか？",
+        "answer": "正しく貼れば充電端子は覆いません。説明の位置を守ってください。"
+      },
+      "faq-8": {
+        "question": "国際配送はありますか？",
+        "answer": "はい。公式 .com ストアから追跡付きで世界へ発送します。"
+      },
+      "faq-9": {
+        "question": "返品・保証は？",
+        "answer": "不具合は support@sensortattoofix.com まで。注文詳細と写真があるとスムーズです。"
+      },
+      "faq-10": {
+        "question": "キットとレンズ単体の違いは？",
+        "answer": "国際向けは主に光学レンズ。ブラジル向けキットは国内市場用です。"
+      },
+      "faq-11": {
+        "question": "トレーニングが勝手に止まるのはなぜ？",
+        "answer": "センサーが外れと判断するとワークアウトを一時停止することがあります。レンズで検出が安定します。"
+      },
+      "faq-12": {
+        "question": "肌に優しい素材ですか？",
+        "answer": "センサー用途向けの光学材料です。異常を感じたら使用を中止しサポートへ。"
+      },
+      "faq-13": {
+        "question": "複数の時計で使えますか？",
+        "answer": "レンズはセンサーサイズに合わせます。時計が違う場合は各モデル用を選んでください。"
+      },
+      "faq-14": {
+        "question": "誰が開発していますか？",
+        "answer": "Sensor TattooFix はタトゥーとウェアラブルの両立を目指すチームが開発しています。"
+      },
+      "faq-15": {
+        "question": "レビューは本物ですか？",
+        "answer": "検証済み購入者の声を掲載しています。コミュニティでも体験を共有できます。"
+      },
+      "faq-16": {
+        "question": "支払い方法は？",
+        "answer": "国際チェックアウトではカード、Apple Pay、Google Pay、PayPal（USD）に対応。"
+      },
+      "faq-17": {
+        "question": "届くまでどのくらい？",
+        "answer": "目安は国により異なります。チェックアウト時の日数をご確認ください。"
+      },
+      "faq-18": {
+        "question": "スマートバンドにも使えますか？",
+        "answer": "対応バンド用レンズがあります。商品ページでスマートバンド向けを選んでください。"
+      },
+      "faq-19": {
+        "question": "医療機器ですか？",
+        "answer": "いいえ。光学測定を助けるアクセサリーであり、医療機器ではありません。"
+      },
+      "faq-20": {
+        "question": "うまく貼れないときは？",
+        "answer": "位置を微調整し、気泡を抜いてください。解決しない場合は写真付きでサポートへ。"
+      },
+      "faq-21": {
+        "question": "公式ストア以外でも買えますか？",
+        "answer": "マーケットプレイスでも取り扱いがある場合がありますが、最新版は公式ストアが確実です。"
+      }
+    },
+    "reviews": {
+      "review-1": {
+        "body": "Garmin でトレーニングが途切れなくなりました。貼るだけで効果を実感。",
+        "author": "Caroline Moreira",
+        "source": "Google"
+      },
+      "review-2": {
+        "body": "Apple Watch のロック地獄から解放。薄くて目立たず満足です。",
+        "author": "MANOEL Ricardo",
+        "source": "Google"
+      },
+      "review-3": {
+        "body": "取り付けは簡単で、翌日には測定が安定。おすすめです。",
+        "author": "Customer",
+        "source": "Mercado Libre"
+      },
+      "review-4": {
+        "body": "国際配送も問題なく到着。サポートの案内も丁寧でした。",
+        "author": "Martin",
+        "source": "Mercado Libre · 5★"
+      },
+      "review-5": {
+        "body": "タトゥーがあっても心拍が安定して測れるようになりました。コードの再入力も激減。",
+        "author": "Reinaldo Jose",
+        "source": "Shopee · 5★"
+      },
+      "review-6": {
+        "body": "Garmin でトレーニングが途切れなくなりました。貼るだけで効果を実感。",
+        "author": "Pedro Almeida",
+        "source": "Matosinhos, Portugal"
+      },
+      "review-7": {
+        "body": "Apple Watch のロック地獄から解放。薄くて目立たず満足です。",
+        "author": "Murilo Varconti",
+        "source": "Mercado Libre"
+      },
+      "review-8": {
+        "body": "取り付けは簡単で、翌日には測定が安定。おすすめです。",
+        "author": "Willian",
+        "source": "WhatsApp"
+      },
+      "review-9": {
+        "body": "国際配送も問題なく到着。サポートの案内も丁寧でした。",
+        "author": "Raphael do Rio",
+        "source": "国際配送も問題なく到着。サポートの案内も丁寧でした。"
+      },
+      "review-10": {
+        "body": "タトゥーがあっても心拍が安定して測れるようになりました。コードの再入力も激減。",
+        "author": "Pri",
+        "source": "Instagram · Video"
+      },
+      "review-11": {
+        "body": "Garmin でトレーニングが途切れなくなりました。貼るだけで効果を実感。",
+        "author": "Leandro Figliolia",
+        "source": "WhatsApp"
+      },
+      "review-12": {
+        "body": "Apple Watch のロック地獄から解放。薄くて目立たず満足です。",
+        "author": "Thiago Lopes",
+        "source": "WhatsApp"
+      },
+      "review-13": {
+        "body": "取り付けは簡単で、翌日には測定が安定。おすすめです。",
+        "author": "store_general",
+        "source": "Shopee · 5★"
+      },
+      "review-14": {
+        "body": "国際配送も問題なく到着。サポートの案内も丁寧でした。",
+        "author": "oitiih",
+        "source": "Shopee · 5★"
+      },
+      "review-15": {
+        "body": "タトゥーがあっても心拍が安定して測れるようになりました。コードの再入力も激減。",
+        "author": "Amauri",
+        "source": "Shopee · 5★"
+      }
+    }
   }
 }

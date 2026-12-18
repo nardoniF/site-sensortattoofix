@@ -6,8 +6,8 @@
   const BR = 'https://www.sensortattoofix.com.br';
   const COM = 'https://www.sensortattoofix.com';
   // /pt/ on .com = Portugal INT; Brasil stays on .com.br via switcher key "br"
-  const INTL_LANGS = ['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
-  const ALL_LANGS = ['br', 'en', 'pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+  const INTL_LANGS = ['pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
+  const ALL_LANGS = ['br', 'en', 'pt', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
 
   /**
    * Guias SEO — slug PT no .com.br; slug EN no .com (root) e em /{lang}/.
@@ -43,7 +43,8 @@
     nl: { code: 'NL', flag: 'nl', label: 'Nederlands' },
     sv: { code: 'SV', flag: 'se', label: 'Svenska' },
     no: { code: 'NO', flag: 'no', label: 'Norsk' },
-    fi: { code: 'FI', flag: 'fi', label: 'Suomi' }
+    fi: { code: 'FI', flag: 'fi', label: 'Suomi' },
+    ja: { code: 'JA', flag: 'jp', label: '日本語' }
   };
 
   function host() {
@@ -134,7 +135,7 @@
       }
       return 'en';
     }
-    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt)(\/|$)/);
+    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt|ja)(\/|$)/);
     if (m) return m[1] === 'pt' ? 'pt' : m[1];
     return 'br';
   }
@@ -142,10 +143,10 @@
   function redirectBrIntlToCom() {
     if (!isBr()) return;
     const path = location.pathname;
-    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt)(\/|$)/);
+    const m = path.match(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt|ja)(\/|$)/);
     if (!m) return;
     const lang = m[1];
-    const rest = path.replace(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt)/, '') || '/';
+    const rest = path.replace(/^\/(en|it|de|es|pl|sl|fr|nl|sv|no|fi|pt|ja)/, '') || '/';
     let target;
     if (lang === 'en') {
       target = rest === '/' || rest === '/index.html' ? COM + '/' : COM + rest;

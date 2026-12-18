@@ -4,7 +4,7 @@
  */
 
 export const PREF_COOKIE = 'stf_pref_lang';
-export const SITE_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi'];
+export const SITE_LANGS = ['pt', 'en', 'it', 'de', 'es', 'pl', 'sl', 'fr', 'nl', 'sv', 'no', 'fi', 'ja'];
 
 /** País ISO → idioma do site (só mapeamentos claros). */
 export const COUNTRY_LANG = {
@@ -55,7 +55,8 @@ export const COUNTRY_LANG = {
   NL: 'nl',
   SE: 'sv',
   NO: 'no',
-  FI: 'fi'
+  FI: 'fi',
+  JP: 'ja'
 };
 
 const BOT_RE = /googlebot|bingbot|yandex|baidu|duckduck|slurp|facebookexternalhit|twitterbot|linkedinbot|embedly|quora|pinterest|redditbot|applebot|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|crawler|spider|bot\b/i;
@@ -101,6 +102,7 @@ export function langFromAcceptLanguage(header) {
     if (tag.startsWith('sv')) return 'sv';
     if (tag.startsWith('nb') || tag.startsWith('nn') || tag.startsWith('no')) return 'no';
     if (tag.startsWith('fi')) return 'fi';
+    if (tag.startsWith('ja')) return 'ja';
     if (tag.startsWith('en')) return 'en';
   }
   return null;
@@ -114,7 +116,7 @@ export function prefLangFromCookie(cookieHeader) {
 
 /**
  * @param {{ cookieHeader?: string, country?: string, acceptLanguage?: string, fallback?: string }} opts
- * @returns {'pt'|'en'|'it'|'de'|'es'|'pl'|'sl'|'fr'|'nl'|'sv'|'no'|'fi'}
+ * @returns {'pt'|'en'|'it'|'de'|'es'|'pl'|'sl'|'fr'|'nl'|'sv'|'no'|'fi'|'ja'}
  */
 export function resolvePreferredLang({ cookieHeader, country, acceptLanguage, fallback = 'en' } = {}) {
   return (
@@ -135,7 +137,7 @@ export function prefCookieHeader(lang, maxAgeSec = 60 * 60 * 24 * 365) {
 export function isComEnglishEntryPath(pathname) {
   const p = String(pathname || '');
   if (p === '/' || p === '' || p === '/index.html') return true;
-  if (/^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i.test(p)) return false;
+  if (/^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/i.test(p)) return false;
   if (/^\/[a-z0-9_-]+\.html$/i.test(p)) return true;
   return false;
 }
@@ -178,7 +180,7 @@ export function localeRedirectTarget({ hostOrigin, pathname, search, br, preferr
 /** Lang implied by current path (for setting preference cookie). */
 export function langFromPathname(pathname, br) {
   const path = String(pathname || '');
-  const m = path.match(/^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi)(\/|$)/i);
+  const m = path.match(/^\/(pt|en|it|de|es|pl|sl|fr|nl|sv|no|fi|ja)(\/|$)/i);
   if (m) return m[1].toLowerCase();
   if (br) return 'pt';
   return 'en';

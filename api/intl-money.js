@@ -11,8 +11,8 @@ export const DEFAULT_INTL_CURRENCIES = [
   {
     code: 'USD',
     label: 'Dólar (USD)',
-    langs: ['en'],
-    countries: ['US', 'CA', 'AU', 'NZ', 'SG', 'HK'],
+    langs: ['en', 'ja'],
+    countries: ['US', 'CA', 'AU', 'NZ', 'SG', 'HK', 'JP'],
     decimals: 2,
     active: true
   },
