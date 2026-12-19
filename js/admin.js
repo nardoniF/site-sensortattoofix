@@ -3935,7 +3935,7 @@ ${worksheets}
     };
   }
 
-  /** Mesmos 5 folds do consolidado, filtrados às vendas do canal já carregadas. */
+  /** Quadro Dias 1–N + grade do mês, depois os mesmos 5 folds do consolidado. */
   function renderChannelAnalyticsFolds(sales, channelKey) {
     const cfg = CHANNEL_CHART_SCOPES[channelKey];
     if (!cfg) return;
@@ -3948,7 +3948,8 @@ ${worksheets}
     const whenId = `vendas-${scope}-when-fold`;
     const whenFold = document.getElementById(whenId);
     if (whenFold) whenFold.remove();
-    el.innerHTML = [
+    // Mesma lista já carregada do canal; caixa ignora o filtro da árvore (igual ao consolidado).
+    el.innerHTML = `<div class="vendas-consol-periods">${renderConsolidadoMtdCompare(sales)}${renderConsolidadoDayWindowQty(sales)}</div>` + [
       renderConsolidadoWeekCompare(sales, channelFoldOpts(scope, 'weeks', 'semanas')),
       renderConsolidadoDaysCoverage(sales, channelFoldOpts(scope, 'days', 'dias')),
       renderConsolidadoChampionDays(sales, channelFoldOpts(scope, 'champ', 'campeao')),
