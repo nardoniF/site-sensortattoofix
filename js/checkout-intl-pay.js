@@ -52,19 +52,55 @@ window.STF_INTL_PAY = (function () {
     if (walletBox) walletBox.innerHTML = '';
   }
 
+  /** Moedas que o Worker realmente cobra no .com (registry Admin). */
+  const CHARGEABLE = new Set(['USD', 'EUR', 'SEK', 'NOK', 'PLN', 'GBP']);
+
+  function activeChargeCurrencies() {
+    const list = cfg?.intlCurrencies || window.STF_STORE_CONFIG?.intlCurrencies;
+    if (Array.isArray(list) && list.length) {
+      return new Set(
+        list
+          .filter((c) => c && c.active !== false && c.code)
+          .map((c) => String(c.code).toUpperCase())
+          .filter((c) => CHARGEABLE.has(c))
+      );
+    }
+    return CHARGEABLE;
+  }
+
+  function clampChargeCurrency(raw) {
+    const cur = String(raw || '').trim().toUpperCase();
+    if (cur && activeChargeCurrencies().has(cur)) return cur;
+    return 'USD';
+  }
+
+  /**
+   * Must match Worker resolveAbroadChargeCurrency / PayPal order currency.
+   * Do NOT use geo maps like CH→CHF — CHF is not a charge currency yet and
+   * mismatches the USD PayPal order (Buttons fail silently / onError).
+   */
   function paypalCurrency() {
     try {
       const pais = String(document.getElementById('pais-code')?.value || '').trim().toUpperCase();
-      if (pais && pais !== 'BR' && window.STF_MONEY?.currencyForCountry) {
-        const fromCountry = window.STF_MONEY.currencyForCountry(pais);
-        if (fromCountry && fromCountry !== 'BRL') return String(fromCountry).toUpperCase();
-      }
-      if (window.STF_I18N?.resolveCheckoutChargeCurrency) {
-        return window.STF_I18N.resolveCheckoutChargeCurrency();
+      if (pais && pais !== 'BR') {
+        const list = cfg?.intlCurrencies || window.STF_STORE_CONFIG?.intlCurrencies;
+        if (Array.isArray(list)) {
+          for (const row of list) {
+            if (row && row.active === false) continue;
+            const countries = (row.countries || []).map((x) => String(x).toUpperCase());
+            if (countries.includes(pais) && row.code) {
+              return clampChargeCurrency(row.code);
+            }
+          }
+        }
+        // CH/CL/CO/… not in registry → USD (same as Worker), never CHF/CLP.
       }
       if (window.STF_MONEY?.currencyForLang) {
-        const cur = window.STF_MONEY.currencyForLang(window.STF_MONEY.pageLang?.() || window.STF_I18N?.getLang?.());
-        if (cur && cur !== 'BRL') return cur;
+        const cur = window.STF_MONEY.currencyForLang(
+          window.STF_MONEY.pageLang?.() || window.STF_I18N?.getLang?.(),
+          cfg
+        );
+        if (cur && cur !== 'BRL') return clampChargeCurrency(cur);
       }
       const lang = window.STF_I18N?.getLang?.() || window.STF_PAGE_LANG?.get?.();
       if (lang === 'sv') return 'SEK';
@@ -164,9 +200,9 @@ window.STF_INTL_PAY = (function () {
     return 'pt_BR';
   }
 
-  async function loadPayPalJs(clientId) {
+  async function loadPayPalJs(clientId, currencyOverride) {
     const locale = paypalSdkLocale();
-    const currency = paypalCurrency();
+    const currency = clampChargeCurrency(currencyOverride || paypalCurrency());
     const sdkKey = locale + ':' + currency;
     const existing = document.querySelector('script[data-stf-paypal-sdk]');
     if (existing && existing.getAttribute('data-stf-paypal-key') === sdkKey && window.paypal?.Buttons) {
@@ -366,13 +402,15 @@ window.STF_INTL_PAY = (function () {
       if (!createRes.ok) throw new Error(createData.error || 'Could not start PayPal.');
       const paypalOrderId = createData.paypalOrderId;
       const approveUrl = createData.approveUrl;
+      // Authoritative: currency of the PayPal order just created (must match SDK).
+      const orderCurrency = clampChargeCurrency(createData.currency || createData.chargeCurrency);
       const linkEl = document.getElementById('paypal-redirect-link');
       if (linkEl && approveUrl) {
         linkEl.href = approveUrl;
         linkEl.hidden = false;
       }
 
-      const paypal = await loadPayPalJs(clientId);
+      const paypal = await loadPayPalJs(clientId, orderCurrency);
       if (!paypal?.Buttons) throw new Error('PayPal SDK failed to load.');
 
       clearPayPalDom();
@@ -394,6 +432,17 @@ window.STF_INTL_PAY = (function () {
         },
         onError: function (err) {
           console.error('PayPal:', err);
+          let box = document.getElementById('paypal-pay-error');
+          if (!box) {
+            box = document.createElement('p');
+            box.id = 'paypal-pay-error';
+            box.className = 'pay-error';
+            box.setAttribute('role', 'alert');
+            container.prepend(box);
+          }
+          box.hidden = false;
+          box.textContent = (err && (err.message || String(err)))
+            || 'PayPal payment failed. Try again or use card.';
         }
       });
 
