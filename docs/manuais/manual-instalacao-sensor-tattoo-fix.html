@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manual de Instalação — Sensor TattooFix (versão completa)</title>
+    <title>Manual de Instalação — Sensor TattooFix (3 por folha A4)</title>
     <style>
-        @page { size: A4 portrait; margin: 12mm; }
+        @page { size: A4 portrait; margin: 0; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -27,95 +27,103 @@
 
         body {
             font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
+            font-size: 8pt;
+            line-height: 1.28;
             color: #111;
             background: #e8e8e8;
         }
 
-        .sheet {
-            width: 210mm;
-            min-height: 297mm;
-            margin: 12px auto;
-            padding: 10mm 11mm 9mm;
-            background: #fff;
-            box-shadow: 0 2px 12px rgba(0,0,0,.12);
-        }
-
-        @media print {
-            body { background: #fff; }
-            .sheet { margin: 0; box-shadow: none; width: auto; min-height: auto; }
-            .no-print { display: none !important; }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
-
-        .no-print { text-align: center; padding: 12px; font-size: 13px; }
+        .no-print { text-align: center; padding: 12px; font-size: 13px; background: #fff; border-bottom: 1px solid #ccc; }
         .no-print button {
             font: inherit; padding: 10px 20px; border: none; border-radius: 8px;
             background: #ffc107; color: #111; font-weight: 700; cursor: pointer;
         }
 
+        /* 3 manuais empilhados — 1 folha A4 */
+        .sheet-pack {
+            width: 210mm;
+            height: 297mm;
+            margin: 12px auto 24px;
+            padding: 4mm;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,.12);
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 2.2mm;
+        }
+
+        .manual {
+            border: 0.6pt dashed #888;
+            padding: 2mm 2.4mm 1.6mm;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: #fff;
+        }
+
         header {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
             background: var(--header-bg);
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
+            border-radius: 5px;
+            padding: 3px 7px;
+            margin-bottom: 3px;
+            flex-shrink: 0;
         }
 
         header img {
-            width: 42px; height: 42px; border-radius: 50%;
-            object-fit: cover; border: 2px solid #ffc107;
+            width: 22px; height: 22px; border-radius: 50%;
+            object-fit: cover; border: 1.5px solid #ffc107;
+            flex-shrink: 0;
         }
 
-        header h1 { font-size: 15pt; line-height: 1.15; font-weight: 900; color: #fff; }
+        header h1 { font-size: 11pt; line-height: 1.1; font-weight: 900; color: #fff; }
         header h1 span { color: var(--accent); }
-        header p { font-size: 8pt; color: #ccc; margin-top: 2px; }
+        header p { font-size: 6.5pt; color: #ccc; margin-top: 1px; }
 
-        .intro { font-size: 8.8pt; color: #333; margin-bottom: 10px; }
+        .intro { font-size: 7.2pt; color: #333; margin-bottom: 3px; flex-shrink: 0; }
 
         .grid {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
-            gap: 10px;
-            align-items: start;
+            gap: 5px;
+            align-items: stretch;
+            flex: 1 1 auto;
+            min-height: 0;
         }
 
-        .panel { border-radius: 8px; padding: 8px 10px; }
+        .panel { border-radius: 5px; padding: 4px 6px; min-height: 0; }
 
-        .panel-kit { background: var(--kit-bg); border: 1.5px solid var(--kit-border); }
-        .panel-steps { background: var(--steps-bg); border: 1.5px solid var(--steps-border); }
+        .panel-kit { background: var(--kit-bg); border: 1.2px solid var(--kit-border); }
+        .panel-steps { background: var(--steps-bg); border: 1.2px solid var(--steps-border); }
 
         h2 {
-            font-size: 9.5pt;
+            font-size: 7.4pt;
             text-transform: uppercase;
             letter-spacing: 0.04em;
             font-weight: 800;
-            margin-bottom: 6px;
-            padding-bottom: 4px;
-            border-bottom: 2px solid;
+            margin-bottom: 3px;
+            padding-bottom: 2px;
+            border-bottom: 1.5px solid;
         }
 
         .panel-kit h2 { color: var(--kit-title); border-color: var(--accent); }
         .panel-steps h2 { color: var(--steps-title); border-color: var(--steps-border); }
 
-        .kit-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .kit-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
 
         .kit-list li {
-            display: flex; gap: 6px; align-items: flex-start;
-            font-size: 8.8pt; padding: 4px 6px;
-            background: rgba(255,255,255,.7); border-radius: 6px;
+            display: flex; gap: 4px; align-items: flex-start;
+            font-size: 7pt; padding: 1px 4px;
+            background: rgba(255,255,255,.7); border-radius: 4px;
         }
 
         .kit-num {
-            flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+            flex-shrink: 0; width: 13px; height: 13px; border-radius: 50%;
             background: var(--kit-title); color: #fff;
-            font-size: 8pt; font-weight: 800;
+            font-size: 6.5pt; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
         }
 
@@ -124,55 +132,56 @@
         .steps li {
             counter-increment: step;
             position: relative;
-            padding-left: 24px;
-            margin-bottom: 6px;
-            font-size: 8.8pt;
+            padding-left: 16px;
+            margin-bottom: 2px;
+            font-size: 7pt;
         }
 
         .steps li::before {
             content: counter(step);
-            position: absolute; left: 0; top: 1px;
-            width: 17px; height: 17px; border-radius: 50%;
+            position: absolute; left: 0; top: 0;
+            width: 12px; height: 12px; border-radius: 50%;
             background: var(--steps-num); color: #fff;
-            font-size: 8pt; font-weight: 800;
-            text-align: center; line-height: 17px;
+            font-size: 6.5pt; font-weight: 800;
+            text-align: center; line-height: 12px;
         }
 
         .steps li strong { color: var(--steps-strong); }
 
         .sheet-foot {
-            margin-top: 10px;
+            margin-top: 3px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 3px;
+            flex-shrink: 0;
         }
 
         .importante {
             background: var(--important-bg);
-            border: 2px solid var(--important-border);
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 8.8pt;
+            border: 1.4px solid var(--important-border);
+            border-radius: 5px;
+            padding: 3px 6px;
+            font-size: 6.8pt;
         }
 
         .importante-title {
-            font-size: 9pt;
+            font-size: 7pt;
             font-weight: 900;
             color: var(--kit-title);
             text-transform: uppercase;
-            margin-bottom: 5px;
+            margin-bottom: 2px;
         }
 
         .importante-list {
             list-style: none;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px 20px;
+            gap: 2px 12px;
         }
 
         .importante-list li {
             position: relative;
-            padding-left: 14px;
+            padding-left: 11px;
         }
 
         .importante-list li::before {
@@ -183,24 +192,51 @@
 
         .duvidas {
             background: var(--duvidas-bg);
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 8.5pt;
+            border-radius: 5px;
+            padding: 3px 7px;
+            font-size: 6.8pt;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px 16px;
+            gap: 2px 10px;
         }
 
         .duvidas a { color: #1565c0; text-decoration: none; font-weight: 600; }
 
         footer {
-            margin-top: 8px;
-            padding-top: 6px;
+            margin-top: 2px;
+            padding-top: 2px;
             border-top: 1px solid #ddd;
-            font-size: 7.5pt;
+            font-size: 6.2pt;
             color: #666;
             text-align: center;
+        }
+
+        @media print {
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 210mm;
+                background: #fff;
+                overflow: visible;
+            }
+            .no-print { display: none !important; }
+            .sheet-pack {
+                box-shadow: none;
+                margin: 0 !important;
+                width: 210mm;
+                height: 297mm;
+                max-height: 297mm;
+                padding: 4mm;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+                overflow: hidden;
+            }
+            .manual { break-inside: avoid; page-break-inside: avoid; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
         }
     </style>
 </head>
@@ -208,69 +244,83 @@
 
     <p class="no-print">
         <button type="button" onclick="window.print()">Imprimir / Salvar PDF (A4)</button>
-        <br><span style="font-size:12px;color:#666;">Versão completa — 1 manual por folha. Papel A4, escala 100%, <strong>Gráficos de fundo</strong> ativado.</span>
+        <br><span style="font-size:12px;color:#666;">Versão completa — 3 manuais por folha A4. Papel A4, escala 100%, margens nenhuma, <strong>Gráficos de fundo</strong> ativado. Recorte nas linhas tracejadas.</span>
     </p>
 
-    <article class="sheet">
-        <header>
-            <img src="../../images/brand/logo.jpg" alt="Sensor TattooFix">
-            <div>
-                <h1>SENSOR <span>TATTOOFIX</span></h1>
-                <p>Manual de instalação da lente ótica · Tecnologia 3N20</p>
+    <div class="sheet-pack" id="sheet-pack" aria-label="Folha A4 com 3 manuais de instalação"></div>
+
+    <template id="manual-template">
+        <article class="manual">
+            <header>
+                <img src="../../images/brand/logo.jpg" alt="Sensor TattooFix">
+                <div>
+                    <h1>SENSOR <span>TATTOOFIX</span></h1>
+                    <p>Manual de instalação da lente ótica · Tecnologia 3N20</p>
+                </div>
+            </header>
+
+            <p class="intro">
+                Fixe a lente no <strong>centro do sensor</strong> do smartwatch (face inferior).
+                Ambiente seco, mãos limpas e sem poeira.
+            </p>
+
+            <div class="grid">
+                <section class="panel panel-kit">
+                    <h2>Conteúdo do kit</h2>
+                    <ul class="kit-list">
+                        <li><span class="kit-num">1</span><div>Lenço com álcool isopropílico</div></li>
+                        <li><span class="kit-num">2</span><div>Lente Sensor TattooFix</div></li>
+                        <li><span class="kit-num">3</span><div>Vidro de potencializador</div></li>
+                        <li><span class="kit-num">4</span><div>Bastão aplicador</div></li>
+                        <li><span class="kit-num">5</span><div>Manual de instalação</div></li>
+                        <li><span class="kit-num">6</span><div>Folhas de desconto <span style="font-weight:600;color:#555;">(vêm junto com este manual)</span></div></li>
+                    </ul>
+                </section>
+
+                <section class="panel panel-steps">
+                    <h2>Passo a passo</h2>
+                    <ol class="steps">
+                        <li><strong>Limpe</strong> o sensor com o lenço de álcool e aguarde secar <strong>10 segundos</strong> até evaporar o álcool.</li>
+                        <li><strong>Retire o liner.</strong> Use a aba; não toque no adesivo.</li>
+                        <li>Passe um pouco do <strong>potencializador</strong> no sensor com o bastão aplicador, camada fina.</li>
+                        <li><strong>Cole</strong> bem no centro do sensor.</li>
+                        <li>Faça uma <strong>pressão firme e uniforme</strong> durante cerca de <strong>30 segundos</strong>.</li>
+                        <li><strong>Aguarde a cura:</strong> <strong>48 horas</strong> para atividades físicas · <strong>72 horas</strong> para molhar.</li>
+                    </ol>
+                </section>
             </div>
-        </header>
 
-        <p class="intro">
-            Fixe a lente no <strong>centro do sensor</strong> do smartwatch (face inferior).
-            Ambiente seco, mãos limpas e sem poeira.
-        </p>
-
-        <div class="grid">
-            <section class="panel panel-kit">
-                <h2>Conteúdo do kit</h2>
-                <ul class="kit-list">
-                    <li><span class="kit-num">1</span><div>Lenço com álcool isopropílico</div></li>
-                    <li><span class="kit-num">2</span><div>Lente Sensor TattooFix</div></li>
-                    <li><span class="kit-num">3</span><div>Vidro de potencializador</div></li>
-                    <li><span class="kit-num">4</span><div>Bastão aplicador</div></li>
-                    <li><span class="kit-num">5</span><div>Manual de instalação</div></li>
-                    <li><span class="kit-num">6</span><div>Folhas de desconto <span style="font-weight:600;color:#555;">(vêm junto com este manual)</span></div></li>
-                </ul>
-            </section>
-
-            <section class="panel panel-steps">
-                <h2>Passo a passo</h2>
-                <ol class="steps">
-                    <li><strong>Limpe</strong> o sensor com o lenço de álcool e aguarde secar <strong>10 segundos</strong> até evaporar o álcool.</li>
-                    <li><strong>Retire o liner.</strong> Use a aba; não toque no adesivo.</li>
-                    <li>Passe um pouco do <strong>potencializador</strong> no sensor com o bastão aplicador, camada fina.</li>
-                    <li><strong>Cole</strong> bem no centro do sensor.</li>
-                    <li>Faça uma <strong>pressão firme e uniforme</strong> durante cerca de <strong>30 segundos</strong>.</li>
-                    <li><strong>Aguarde a cura:</strong> <strong>48 horas</strong> para atividades físicas · <strong>72 horas</strong> para molhar.</li>
-                </ol>
-            </section>
-        </div>
-
-        <div class="sheet-foot">
-            <div class="importante">
-                <p class="importante-title">Importante</p>
-                <ul class="importante-list">
-                    <li>Ative a detecção de pulso</li>
-                    <li>Sempre use o carregador original</li>
-                    <li><strong>Em alguns modelos enviamos duas lentes:</strong> instale primeiro a de <strong>1&nbsp;mm</strong> (mais grossa) — funciona melhor nas tatuagens; se der problema no carregamento, troque pela de <strong>0,5&nbsp;mm</strong> (mais fina).</li>
-                </ul>
+            <div class="sheet-foot">
+                <div class="importante">
+                    <p class="importante-title">Importante</p>
+                    <ul class="importante-list">
+                        <li>Ative a detecção de pulso</li>
+                        <li>Sempre use o carregador original</li>
+                        <li><strong>Em alguns modelos enviamos duas lentes:</strong> instale primeiro a de <strong>1&nbsp;mm</strong> (mais grossa) — funciona melhor nas tatuagens; se der problema no carregamento, troque pela de <strong>0,5&nbsp;mm</strong> (mais fina).</li>
+                    </ul>
+                </div>
+                <div class="duvidas">
+                    <strong>Dúvidas:</strong>
+                    <a href="https://www.sensortattoofix.com.br">www.sensortattoofix.com.br</a>
+                    <a href="https://wa.me/5511913394665">WhatsApp (11) 91339-4665</a>
+                    <a href="mailto:contato@sensortattoofix.com.br">contato@sensortattoofix.com.br</a>
+                    <span style="flex-basis:100%;font-size:6.5pt;color:#333;font-weight:600;">Qualquer problema, fale conosco pelo WhatsApp.</span>
+                </div>
             </div>
-            <div class="duvidas">
-                <strong>Dúvidas:</strong>
-                <a href="https://www.sensortattoofix.com.br">www.sensortattoofix.com.br</a>
-                <a href="https://wa.me/5511913394665">WhatsApp (11) 91339-4665</a>
-                <a href="mailto:contato@sensortattoofix.com.br">contato@sensortattoofix.com.br</a>
-                <span style="flex-basis:100%;font-size:8pt;color:#333;font-weight:600;">Qualquer problema, fale conosco pelo WhatsApp.</span>
-            </div>
-        </div>
 
-        <footer>© 3N20 Soluções Tecnológicas · Sensor TattooFix</footer>
-    </article>
+            <footer>© 3N20 Soluções Tecnológicas · Sensor TattooFix</footer>
+        </article>
+    </template>
+
+    <script>
+        (function () {
+            var tpl = document.getElementById('manual-template');
+            var sheet = document.getElementById('sheet-pack');
+            for (var i = 0; i < 3; i++) {
+                sheet.appendChild(tpl.content.cloneNode(true));
+            }
+        })();
+    </script>
 
 </body>
 </html>
