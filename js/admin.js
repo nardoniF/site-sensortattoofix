@@ -5777,7 +5777,7 @@ ${worksheets}
       const ql = q.toLowerCase();
       out = out.filter((c) => {
         const hay = [
-          c.destino, c.rotulo, c.pagina, c.visitante_id, c.secao, c.elemento, c.tipo,
+          c.destino, c.rotulo, clickRotuloPt(c.rotulo), c.pagina, c.visitante_id, c.secao, c.elemento, c.tipo,
           c.cidade, c.estado, c.origem_trafego, c.utm_source, c.utm_campaign
         ]
           .filter(Boolean)
@@ -6459,6 +6459,17 @@ ${worksheets}
     if (!info) return '';
     const tip = info.browser ? `${info.label} · ${info.browser}` : info.label;
     return `<span class="clicks-device-badge clicks-device--${escapeHtml(info.slug)}" title="${escapeHtml(tip)}">${escapeHtml(info.label)}</span>`;
+  }
+
+  function clickRotuloPt(texto) {
+    const raw = String(texto || '');
+    if (!raw) return raw;
+    if (typeof window.stfRotuloCliquePt === 'function') {
+      try {
+        return window.stfRotuloCliquePt(raw) || raw;
+      } catch (_) { /* mantém o original */ }
+    }
+    return raw;
   }
 
   function visitorLabel(meta) {
@@ -7440,12 +7451,13 @@ ${worksheets}
     const destKey = c.destino || 'outro';
     const destFallback = c.destino_label || clickDestinoLabel(destKey);
     const isEntrada = c.tipo === 'pageview' || String(destKey).startsWith('entrada_');
-    const dest = (c.rotulo && !isEntrada) ? c.rotulo : destFallback;
+    const rotuloPt = clickRotuloPt(c.rotulo);
+    const dest = (rotuloPt && !isEntrada) ? rotuloPt : destFallback;
     const origem = clickOrigemLegivel(c);
     let detalhe = '';
     if (isEntrada) {
       detalhe = origem.label;
-    } else if (c.rotulo && c.rotulo !== destFallback) {
+    } else if (rotuloPt && rotuloPt !== destFallback) {
       detalhe = c.secao_label || humanizarPaginaLog(c.pagina) || c.pagina || '—';
     } else {
       detalhe = c.secao_label || humanizarPaginaLog(c.pagina) || '—';
