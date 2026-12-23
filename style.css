@@ -10241,3 +10241,64 @@ body.admin-page input[type="search"]::-webkit-search-results-button {
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* Banner de Natal — faixa discreta abaixo do header */
+.stf-christmas-banner {
+  background: #121212;
+  border-bottom: 1px solid rgba(255, 193, 7, 0.28);
+  color: #f3f3f3;
+}
+.stf-christmas-banner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  min-height: 40px;
+}
+.stf-christmas-banner-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #e8e8e8;
+  text-align: center;
+}
+.stf-christmas-banner-code {
+  color: var(--primary, #ffc107);
+  font-family: var(--font-nav, 'Outfit', sans-serif);
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.stf-christmas-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--primary, #ffc107);
+  background: transparent;
+  color: var(--primary, #ffc107);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.stf-christmas-banner-cta:hover {
+  background: var(--primary, #ffc107);
+  color: #000;
+}
+.stf-christmas-banner-close {
+  background: transparent;
+  border: 0;
+  color: #aaa;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.stf-christmas-banner-close:hover { color: #fff; }
+@media (max-width: 640px) {
+  .stf-christmas-banner-text { text-align: left; font-size: 0.86rem; }
+}
