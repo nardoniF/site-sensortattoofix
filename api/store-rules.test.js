@@ -21,6 +21,7 @@ import {
   isUberOrder,
   normalizeCouponCode,
   STORE_PROMO_COUPON,
+  CHRISTMAS_COUPON,
   slugCouponId,
   normalizeSuperfreteCarrierTrackingCode,
   normalizeSuperfreteTrackingCode,
@@ -38,6 +39,16 @@ test('STORE_PROMO_COUPON is Sensor TattooFix 10 at 10%', () => {
   assert.equal(STORE_PROMO_COUPON.percent, 10);
   assert.equal(STORE_PROMO_COUPON.active, true);
   assert.ok(findActiveCoupon({ coupons: [STORE_PROMO_COUPON] }, 'SENSORTATTOOFIX10'));
+});
+
+test('CHRISTMAS_COUPON is NATAL10 at 10% and stays distinct from the store promo', () => {
+  assert.equal(normalizeCouponCode(CHRISTMAS_COUPON.code), 'NATAL10');
+  assert.equal(CHRISTMAS_COUPON.percent, 10);
+  assert.equal(CHRISTMAS_COUPON.active, true);
+  assert.equal(CHRISTMAS_COUPON.commissionPercent, 0);
+  assert.notEqual(CHRISTMAS_COUPON.code, STORE_PROMO_COUPON.code);
+  assert.ok(findActiveCoupon({ coupons: [STORE_PROMO_COUPON, CHRISTMAS_COUPON] }, 'natal10'));
+  assert.ok(findActiveCoupon({ coupons: [STORE_PROMO_COUPON, CHRISTMAS_COUPON] }, 'SENSORTATTOOFIX10'));
 });
 
 test('findActiveCoupon ignores BRASIL20 and inactive codes', () => {

@@ -15,6 +15,17 @@ export const STORE_PROMO_COUPON = {
   commissionPercent: 0
 };
 
+/** Cupom público de Natal — 10% no valor dos produtos. Código próprio, separado da promo de e-mail. */
+export const CHRISTMAS_COUPON = {
+  id: 'coupon-natal10',
+  code: 'NATAL10',
+  name: 'Natal 10',
+  percent: 10,
+  active: true,
+  email: '',
+  commissionPercent: 0
+};
+
 export function normalizeCouponCode(code) {
   return String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
