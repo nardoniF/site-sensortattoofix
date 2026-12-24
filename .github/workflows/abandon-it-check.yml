@@ -126,28 +126,45 @@ jobs:
           set +e
           FROM=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,0,0,tzinfo=datetime.timezone.utc).timestamp()*1000))')
           TO=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,0,10,tzinfo=datetime.timezone.utc).timestamp()*1000))')
-          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/observability/telemetry/query" \
-            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            -H 'Content-Type: application/json' \
-            -d "{\"queryId\":\"abandon-it-logs\",\"timeframe\":{\"from\":${FROM},\"to\":${TO}},\"view\":\"events\",\"limit\":200,\"parameters\":{\"datasets\":[\"cloudflare-workers\"],\"needle\":{\"value\":\"Abandoned\",\"isRegex\":false,\"matchCase\":false}}}" \
-            > /tmp/logs.json
+          query() {
+            local qid="$1" needle="$2" out="$3"
+            local needle_json=""
+            if [ -n "$needle" ]; then
+              needle_json=",\"needle\":{\"value\":\"${needle}\",\"isRegex\":false,\"matchCase\":false}"
+            fi
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/observability/telemetry/query" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H 'Content-Type: application/json' \
+              -d "{\"queryId\":\"${qid}\",\"timeframe\":{\"from\":${FROM},\"to\":${TO}},\"view\":\"events\",\"limit\":200,\"parameters\":{\"datasets\":[\"cloudflare-workers\"]${needle_json}}}" \
+              > "$out"
+          }
+          query abandon-it-all "" /tmp/logs-all.json
+          query abandon-it-resend "Resend" /tmp/logs-resend.json
+          query abandon-it-fail "email failed" /tmp/logs-fail.json
           python3 - <<'PY'
           import json
-          raw=open('/tmp/logs.json').read()
-          try:
-              data=json.loads(raw)
-          except Exception:
-              print('logs parse fail', raw[:500]); raise SystemExit(0)
-          print('logs success', data.get('success'), 'errors', data.get('errors'))
-          events=((data.get('result') or {}).get('events') or {}).get('events') or (data.get('result') or {}).get('events') or []
-          if isinstance(events, dict):
-              events=events.get('events') or []
-          print('event count', len(events) if isinstance(events, list) else type(events))
-          if not isinstance(events, list):
-              print(json.dumps(data)[:2000])
-          else:
-              for ev in events[:80]:
-                  msg=((ev.get('$metadata') or {}).get('message') or ev.get('message') or '')
+          def show(path, label):
+              raw=open(path).read()
+              try:
+                  data=json.loads(raw)
+              except Exception:
+                  print(label, 'parse fail', raw[:400]); return
+              print('===', label, 'success', data.get('success'), 'errors', data.get('errors'))
+              result=data.get('result') or {}
+              events=result.get('events') or []
+              if isinstance(events, dict):
+                  events=events.get('events') or []
+              print(label, 'event count', len(events) if isinstance(events, list) else type(events).__name__)
+              if not isinstance(events, list):
+                  print(json.dumps(data)[:1500]); return
+              if not events:
+                  print(label, 'keys', list(result.keys())[:20])
+              for ev in events[:60]:
+                  meta=ev.get('$metadata') or {}
+                  msg=meta.get('message') or ev.get('message') or ev.get('source') or ''
                   ts=ev.get('timestamp')
-                  print(json.dumps({'ts': ts, 'msg': str(msg)[:300]}))
+                  print(json.dumps({'ts': ts, 'msg': str(msg)[:280], 'level': meta.get('level')}))
+          show('/tmp/logs-all.json', 'all')
+          show('/tmp/logs-resend.json', 'resend')
+          show('/tmp/logs-fail.json', 'fail')
           PY
