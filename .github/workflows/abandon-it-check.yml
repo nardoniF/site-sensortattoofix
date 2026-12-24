@@ -124,8 +124,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: |
           set +e
-          FROM=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,0,0,tzinfo=datetime.timezone.utc).timestamp()*1000))')
-          TO=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,0,10,tzinfo=datetime.timezone.utc).timestamp()*1000))')
+          FROM=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,15,55,tzinfo=datetime.timezone.utc).timestamp()*1000))')
+          TO=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,16,10,tzinfo=datetime.timezone.utc).timestamp()*1000))')
           query() {
             local qid="$1" needle="$2" out="$3"
             local needle_json=""
