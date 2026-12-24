@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Query D1 orders and IT clicks
+      - name: Query KV orders index and recent orders
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -26,76 +26,95 @@ jobs:
             echo "::error::CF_API_TOKEN / CF_ACCOUNT_ID ausentes no Actions."
             exit 1
           fi
-          npx wrangler@latest d1 execute stf-clicks --remote --json --config wrangler.toml --command \
-            "SELECT order_id, created_at, status, payload FROM store_orders WHERE created_at >= '2026-12-22T00:00:00.000Z' AND created_at < '2026-12-25T00:00:00.000Z' ORDER BY created_at DESC" \
-            > /tmp/orders.json 2>/tmp/orders.err || { echo 'D1 orders failed:'; cat /tmp/orders.err; cat /tmp/orders.json; exit 1; }
-          npx wrangler@latest d1 execute stf-clicks --remote --json --config wrangler.toml --command \
-            "SELECT ts, payload FROM clicks WHERE ts >= 1797984000000 AND ts < 1798156800000 ORDER BY ts DESC LIMIT 4000" \
-            > /tmp/clicks.json 2>/tmp/clicks.err || { echo 'D1 clicks failed:'; cat /tmp/clicks.err; echo '[]' > /tmp/clicks.json; }
+          NS=4184c034aab941e58ce5cc1e3abaecdc
+          npx wrangler@latest kv key get --namespace-id "$NS" --remote --config wrangler.toml "orders:index" \
+            > /tmp/orders-index.json 2>/tmp/kv.err || { echo 'KV orders:index failed:'; cat /tmp/kv.err; cat /tmp/orders-index.json; exit 1; }
           node <<'NODE'
           const fs = require('fs');
-          function rows(file) {
-            const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-            const block = Array.isArray(raw) ? raw[0] : raw;
-            return block?.results || block?.result?.[0]?.results || [];
-          }
+          const { execSync } = require('child_process');
+          const NS = '4184c034aab941e58ce5cc1e3abaecdc';
           function parse(p) {
             try { return typeof p === 'string' ? JSON.parse(p) : (p || {}); } catch { return {}; }
           }
+          function maskEmail(e) {
+            const s = String(e || '');
+            const at = s.indexOf('@');
+            if (at < 1) return s ? '(email)' : '';
+            return s[0] + '***@' + s.slice(at + 1);
+          }
           function isItaly(o) {
             const hay = [
-              o.paisCode, o.pais, o.checkoutLocale, o.locale, o.endereco, o.cidade, o.uf, o.cep
+              o.paisCode, o.pais, o.checkoutLocale, o.locale, o.endereco, o.cidade, o.uf, o.cep, o.email
             ].map((x) => String(x || '')).join(' ').toLowerCase();
-            return /\bit\b|itali|italia|italy|\/it\b/.test(hay) || String(o.checkoutLocale || '').toLowerCase() === 'it';
+            return /\bit\b|itali|italia|italy|\/it\b|\.it$/.test(hay)
+              || String(o.checkoutLocale || '').toLowerCase() === 'it'
+              || String(o.paisCode || '').toUpperCase() === 'IT';
           }
-          const orders = rows('/tmp/orders.json').map((r) => {
-            const o = parse(r.payload);
-            return {
-              orderId: r.order_id || o.orderId,
-              createdAt: r.created_at || o.createdAt,
-              status: r.status || o.status,
-              nome: o.nome || '',
-              email: o.email || '',
+          const raw = fs.readFileSync('/tmp/orders-index.json', 'utf8').trim();
+          const index = parse(raw);
+          const list = Array.isArray(index) ? index : [];
+          const from = Date.parse('2026-12-22T00:00:00.000Z');
+          const to = Date.parse('2026-12-25T00:00:00.000Z');
+          const recent = list.filter((o) => {
+            const t = Date.parse(o.createdAt || '');
+            return Number.isFinite(t) && t >= from && t < to;
+          });
+          console.log('=== KV index size ===', list.length);
+          console.log('=== recent 22-24 Dec ===', recent.length);
+          const ids = new Set();
+          for (const o of recent) ids.add(o.orderId);
+          for (const o of list.filter(isItaly).slice(0, 40)) ids.add(o.orderId);
+          const details = [];
+          for (const id of ids) {
+            if (!id) continue;
+            let full = null;
+            try {
+              const out = execSync(
+                `npx wrangler@latest kv key get --namespace-id ${NS} --remote --config wrangler.toml "order:${id}"`,
+                { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+              );
+              full = parse(out.trim());
+            } catch (err) {
+              full = null;
+            }
+            const o = full && full.orderId ? full : (list.find((x) => x.orderId === id) || {});
+            details.push({
+              orderId: o.orderId || id,
+              createdAt: o.createdAt || null,
+              status: o.status || null,
+              nome: String(o.nome || '').split(/\s+/)[0] || '',
+              email: maskEmail(o.email),
               pais: o.pais || '',
               paisCode: o.paisCode || '',
               checkoutLocale: o.checkoutLocale || '',
+              cidade: o.cidade || '',
+              pagamento: o.pagamento || '',
               abandonedEmailSentAt: o.abandonedEmailSentAt || null,
               abandonedEmailLastAt: o.abandonedEmailLastAt || null,
               abandonedWeeklyCount: o.abandonedWeeklyCount ?? null,
-              paidAt: o.paidAt || null
-            };
-          });
-          const italy = orders.filter(isItaly);
-          const pending = orders.filter((o) => o.status !== 'paid');
-          console.log('=== orders 22-24 Dec (count) ===', orders.length);
-          console.log('=== pending/not paid ===');
+              paidAt: o.paidAt || null,
+              inIndex: true,
+              fullLoaded: !!(full && full.orderId)
+            });
+          }
+          const italy = details.filter(isItaly);
+          const pending = details.filter((o) => o.status !== 'paid');
+          console.log('=== pending/not paid (recent) ===');
           for (const o of pending) console.log(JSON.stringify(o));
           console.log('=== italy matches ===');
           for (const o of italy) console.log(JSON.stringify(o));
           if (!italy.length) {
-            console.log('=== all orders summary ===');
-            for (const o of orders) {
+            console.log('=== recent summary ===');
+            for (const o of details.filter((x) => {
+              const t = Date.parse(x.createdAt || '');
+              return Number.isFinite(t) && t >= from && t < to;
+            })) console.log(JSON.stringify(o));
+            console.log('=== italy in full index (summary) ===');
+            for (const o of list.filter(isItaly).slice(0, 20)) {
               console.log(JSON.stringify({
                 orderId: o.orderId, createdAt: o.createdAt, status: o.status,
-                pais: o.pais, paisCode: o.paisCode, checkoutLocale: o.checkoutLocale,
-                abandonedEmailSentAt: o.abandonedEmailSentAt
+                pais: o.pais, paisCode: o.paisCode, checkoutLocale: o.checkoutLocale
               }));
             }
-          }
-          let clicks = [];
-          try { clicks = rows('/tmp/clicks.json'); } catch { clicks = []; }
-          const itClicks = clicks.map((r) => parse(r.payload)).filter((c) => {
-            const hay = JSON.stringify(c).toLowerCase();
-            return /itali|italia|italy|"it"|\/it\//.test(hay);
-          });
-          console.log('=== IT clicks 23 Dec window ===', itClicks.length);
-          for (const c of itClicks.slice(0, 40)) {
-            console.log(JSON.stringify({
-              ts: c.ts || c.quando || c.time,
-              acao: c.acao || c.evento || c.label || c.destino,
-              pais: c.pais || c.country || c.geo,
-              cidade: c.cidade || c.city,
-              lang: c.lang || c.idioma
-            }));
           }
           NODE
