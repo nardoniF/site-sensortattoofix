@@ -4,6 +4,11 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function daysInCalendarMonth(year, monthNum) {
   const y = Number(year);
@@ -127,4 +132,14 @@ test('prev-month cells get weekday short (26/out/2026 = seg)', () => {
   assert.equal(weekdayShortBr(2026, 10, 26), 'seg');
   assert.equal(weekdayShortBr(2026, 10, 27), 'ter');
   assert.equal(weekdayShortBr(2026, 11, 26), 'qui');
+});
+
+test('abas de canal repetem o quadro Dias 1–N e a grade do consolidado', () => {
+  const src = fs.readFileSync(path.join(root, 'js', 'admin.js'), 'utf8');
+  const fn = src.slice(src.indexOf('function renderChannelAnalyticsFolds'));
+  const body = fn.slice(0, fn.indexOf('\n  let consolidatedSalesCache'));
+  assert.match(body, /renderConsolidadoMtdCompare\(sales\)/);
+  assert.match(body, /renderConsolidadoDayWindowQty\(sales\)/);
+  assert.match(src, /function renderConsolidadoMtdCompare/);
+  assert.match(src, /function renderConsolidadoDayWindowQty/);
 });

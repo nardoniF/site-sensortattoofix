@@ -136,18 +136,77 @@
     return true;
   }
 
+  const CLICK_I18N_OVERRIDES = {
+    it: 'STF_I18N_IT',
+    de: 'STF_I18N_DE',
+    es: 'STF_I18N_ES',
+    pl: 'STF_I18N_PL',
+    sl: 'STF_I18N_SL',
+    fr: 'STF_I18N_FR',
+    nl: 'STF_I18N_NL',
+    sv: 'STF_I18N_SV',
+    no: 'STF_I18N_NO',
+    fi: 'STF_I18N_FI',
+    ja: 'STF_I18N_JA'
+  };
+  let clickRotuloPtMap = null;
+
+  function mapaRotuloCliquePt() {
+    if (clickRotuloPtMap) return clickRotuloPtMap;
+    const map = Object.create(null);
+    const addPar = (origem, destino) => {
+      const src = normalizarTexto(origem);
+      const dest = normalizarTexto(destino);
+      if (!src || !dest || src === dest) return;
+      if (src.indexOf('{') !== -1 || dest.indexOf('{') !== -1) return;
+      if (!map[src]) map[src] = dest;
+      const lower = src.toLowerCase();
+      if (lower && !map[lower]) map[lower] = dest;
+    };
+    const strings = window.STF_I18N && window.STF_I18N.STRINGS;
+    const pt = strings && strings.pt;
+    if (!pt) return map;
+    const langs = { en: strings.en };
+    Object.keys(CLICK_I18N_OVERRIDES).forEach((lang) => {
+      langs[lang] = strings[lang] || (window[CLICK_I18N_OVERRIDES[lang]]
+        ? Object.assign({}, strings.en || {}, window[CLICK_I18N_OVERRIDES[lang]])
+        : null);
+    });
+    if (window.STF_I18N_PT_EU) langs['pt-eu'] = Object.assign({}, pt, window.STF_I18N_PT_EU);
+    Object.keys(langs).forEach((lang) => {
+      const dict = langs[lang];
+      if (!dict) return;
+      Object.keys(dict).forEach((key) => addPar(dict[key], pt[key]));
+    });
+    clickRotuloPtMap = map;
+    return map;
+  }
+
+  function rotuloCliqueEmPortugues(texto) {
+    const n = normalizarTexto(texto);
+    if (!n) return n;
+    if (typeof window.stfRotuloCliquePt === 'function') {
+      try {
+        const mapped = window.stfRotuloCliquePt(n);
+        if (mapped) return mapped;
+      } catch (_) { /* fallback abaixo */ }
+    }
+    const map = mapaRotuloCliquePt();
+    return map[n] || map[n.toLowerCase()] || n;
+  }
+
   function rotuloElemento(el) {
     const fixo = el.getAttribute('data-rotulo');
-    if (fixo) return normalizarTexto(fixo);
+    if (fixo) return rotuloCliqueEmPortugues(fixo);
 
     const evento = el.getAttribute('data-evento');
     if (evento) return normalizarTexto(evento.replace(/^clique_/, '').replace(/_/g, ' '));
 
     const aria = el.getAttribute('aria-label');
-    if (aria) return normalizarTexto(aria);
+    if (aria) return rotuloCliqueEmPortugues(aria);
 
     const title = el.getAttribute('title');
-    if (title) return normalizarTexto(title);
+    if (title) return rotuloCliqueEmPortugues(title);
 
     if (el.classList.contains('nav-lang')) return 'Troca idioma';
     if (el.classList.contains('logo-img-link')) return 'Logo';
@@ -155,15 +214,15 @@
     if (el.classList.contains('cart-nav-link')) return 'Carrinho';
     if (el.classList.contains('loja-btn-buy')) return 'Comprar produto';
     if (el.classList.contains('loja-btn-add')) return 'Adicionar ao carrinho';
-    if (el.classList.contains('store-link')) return normalizarTexto(el.querySelector('h3')?.textContent || el.textContent);
+    if (el.classList.contains('store-link')) return rotuloCliqueEmPortugues(el.querySelector('h3')?.textContent || el.textContent);
     if (el.classList.contains('store-official-bar')) return 'Loja oficial';
-    if (el.classList.contains('social-link')) return normalizarTexto(el.textContent);
-    if (el.closest('summary')) return normalizarTexto(el.closest('summary')?.textContent);
+    if (el.classList.contains('social-link')) return rotuloCliqueEmPortugues(el.textContent);
+    if (el.closest('summary')) return rotuloCliqueEmPortugues(el.closest('summary')?.textContent);
 
     const slug = el.getAttribute('data-slug');
     if (slug) return normalizarTexto(slug);
 
-    return normalizarTexto(el.textContent);
+    return rotuloCliqueEmPortugues(el.textContent);
   }
 
   function payloadBase(el, extras) {
@@ -596,7 +655,7 @@
       tipo,
       destino: data.destino || '',
       destino_label: humanizarDestino(data.destino),
-      rotulo: data.rotulo || '',
+      rotulo: rotuloCliqueEmPortugues(data.rotulo || ''),
       secao: data.secao || '',
       secao_label: humanizarSecao(data.secao),
       elemento: data.elemento || tipo,
@@ -750,7 +809,7 @@
       elemento: 'faq',
       href: '',
       destino: 'faq',
-      rotulo: normalizarTexto(summary.textContent) || 'Pergunta FAQ'
+      rotulo: rotuloCliqueEmPortugues(summary.textContent) || 'Pergunta FAQ'
     });
     track('secao_link', payload);
     registrarLog(payload);
@@ -763,7 +822,7 @@
         elemento: 'faq',
         href: '',
         destino: 'faq',
-        rotulo: normalizarTexto(summary.textContent) || 'Pergunta FAQ'
+        rotulo: rotuloCliqueEmPortugues(summary.textContent) || 'Pergunta FAQ'
       });
       track('secao_link', payload);
       registrarLog(payload);

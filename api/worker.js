@@ -117,6 +117,7 @@ import {
   COMMISSIONER_DISCOUNT_PERCENT,
   RESERVED_COUPON_CODES,
   STORE_PROMO_COUPON,
+  CHRISTMAS_COUPON,
   calcMotoboyPrice,
   commissionerAttachmentLabel,
   computeCouponCommission,
@@ -608,7 +609,7 @@ const DEFAULT_CONFIG = {
       amazon: { enabled: true, url: 'https://www.amazon.com.br/dp/B0GYVBRGZS' }
     }
   },
-  coupons: [{ ...STORE_PROMO_COUPON }],
+  coupons: [{ ...STORE_PROMO_COUPON }, { ...CHRISTMAS_COUPON }],
   mlFlexShippingCost: 0,
   kitCostVersion: 3,
   kitCost: {

@@ -234,7 +234,7 @@ nav,
     height: 12px;
 }
 
-/* Seletor compacto de idiomas (BR…JA) — menu em 2 colunas para caber no ecrã */
+/* Seletor compacto de idiomas (BR…JA) — 1 coluna com scroll */
 .nav-lang-switcher {
     position: relative;
     flex-direction: row;
@@ -266,10 +266,10 @@ nav,
     z-index: 1200;
     list-style: none;
     margin: 0;
-    padding: 6px;
-    min-width: 168px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    min-width: 88px;
+    display: flex;
+    flex-direction: column;
     gap: 2px;
     background: #111;
     border: 1px solid #333;
@@ -442,6 +442,25 @@ html[lang="sv"] .nav-main a,
 html[lang="no"] .nav-main a,
 html[lang="sl"] .nav-main a { font-size: 0.72rem; padding: 4px 1px; }
 
+/* Header JA: CJK longo (私たちについて / お問い合わせ) — fonte menor + wrap em 2 linhas */
+html[lang="ja"] .site-nav { gap: 8px; }
+html[lang="ja"] .logo-text { font-size: 1.18rem; }
+html[lang="ja"] .logo-tagline { font-size: 0.7rem; }
+html[lang="ja"] .logo-area { --logo-h: 96px; }
+html[lang="ja"] .site-social { min-width: 88px; padding: 0 8px; gap: 4px; }
+html[lang="ja"] .nav-actions { gap: 6px; }
+html[lang="ja"] .nav-main { gap: 2px 5px; }
+html[lang="ja"] .nav-main a {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    padding: 4px 2px;
+    white-space: normal;
+    text-align: center;
+    max-width: 6.2em;
+}
+
 @media (max-width: 1360px) {
     html[lang="it"] .logo-lockup .logo-tagline,
     html[lang="fr"] .logo-lockup .logo-tagline,
@@ -451,7 +470,13 @@ html[lang="sl"] .nav-main a { font-size: 0.72rem; padding: 4px 1px; }
     html[lang="es"] .logo-lockup .logo-tagline,
     html[lang="sv"] .logo-lockup .logo-tagline,
     html[lang="no"] .logo-lockup .logo-tagline,
-    html[lang="sl"] .logo-lockup .logo-tagline { display: none; }
+    html[lang="sl"] .logo-lockup .logo-tagline,
+    html[lang="ja"] .logo-lockup .logo-tagline { display: none; }
+}
+
+@media (max-width: 1280px) {
+    html[lang="ja"] .nav-main a { font-size: 0.7rem; max-width: 5.8em; padding: 3px 1px; }
+    html[lang="ja"] .site-social { min-width: 80px; padding: 0 6px; }
 }
 
 @media (max-width: 1180px) {
@@ -10215,4 +10240,65 @@ body.admin-page input[type="search"]::-webkit-search-results-button {
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/* Banner de Natal — faixa discreta abaixo do header */
+.stf-christmas-banner {
+  background: #121212;
+  border-bottom: 1px solid rgba(255, 193, 7, 0.28);
+  color: #f3f3f3;
+}
+.stf-christmas-banner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  min-height: 40px;
+}
+.stf-christmas-banner-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #e8e8e8;
+  text-align: center;
+}
+.stf-christmas-banner-code {
+  color: var(--primary, #ffc107);
+  font-family: var(--font-nav, 'Outfit', sans-serif);
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.stf-christmas-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--primary, #ffc107);
+  background: transparent;
+  color: var(--primary, #ffc107);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.stf-christmas-banner-cta:hover {
+  background: var(--primary, #ffc107);
+  color: #000;
+}
+.stf-christmas-banner-close {
+  background: transparent;
+  border: 0;
+  color: #aaa;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.stf-christmas-banner-close:hover { color: #fff; }
+@media (max-width: 640px) {
+  .stf-christmas-banner-text { text-align: left; font-size: 0.86rem; }
 }
