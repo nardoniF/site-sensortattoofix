@@ -1,0 +1,170 @@
+# Diagnóstico pontual: pedido italiano de 23/12 e se o e-mail de abandono saiu.
+# Roda só nesta branch; não altera o Worker.
+name: Abandon IT check
+
+on:
+  push:
+    branches:
+      - cursor/abandon-it-check-5255
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Query KV orders index and recent orders
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        working-directory: api
+        run: |
+          set -e
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CF_API_TOKEN / CF_ACCOUNT_ID ausentes no Actions."
+            exit 1
+          fi
+          NS=4184c034aab941e58ce5cc1e3abaecdc
+          npx wrangler@latest kv key get --namespace-id "$NS" --remote --config wrangler.toml "orders:index" \
+            > /tmp/orders-index.json 2>/tmp/kv.err || { echo 'KV orders:index failed:'; cat /tmp/kv.err; cat /tmp/orders-index.json; exit 1; }
+          node <<'NODE'
+          const fs = require('fs');
+          const { execSync } = require('child_process');
+          const NS = '4184c034aab941e58ce5cc1e3abaecdc';
+          function parse(p) {
+            try { return typeof p === 'string' ? JSON.parse(p) : (p || {}); } catch { return {}; }
+          }
+          function maskEmail(e) {
+            const s = String(e || '');
+            const at = s.indexOf('@');
+            if (at < 1) return s ? '(email)' : '';
+            return s[0] + '***@' + s.slice(at + 1);
+          }
+          function isItaly(o) {
+            const hay = [
+              o.paisCode, o.pais, o.checkoutLocale, o.locale, o.endereco, o.cidade, o.uf, o.cep, o.email
+            ].map((x) => String(x || '')).join(' ').toLowerCase();
+            return /\bit\b|itali|italia|italy|\/it\b|\.it$/.test(hay)
+              || String(o.checkoutLocale || '').toLowerCase() === 'it'
+              || String(o.paisCode || '').toUpperCase() === 'IT';
+          }
+          const raw = fs.readFileSync('/tmp/orders-index.json', 'utf8').trim();
+          const index = parse(raw);
+          const list = Array.isArray(index) ? index : [];
+          const from = Date.parse('2026-12-22T00:00:00.000Z');
+          const to = Date.parse('2026-12-25T00:00:00.000Z');
+          const recent = list.filter((o) => {
+            const t = Date.parse(o.createdAt || '');
+            return Number.isFinite(t) && t >= from && t < to;
+          });
+          console.log('=== KV index size ===', list.length);
+          console.log('=== recent 22-24 Dec ===', recent.length);
+          const ids = new Set();
+          for (const o of recent) ids.add(o.orderId);
+          for (const o of list.filter(isItaly).slice(0, 40)) ids.add(o.orderId);
+          const details = [];
+          for (const id of ids) {
+            if (!id) continue;
+            let full = null;
+            try {
+              const out = execSync(
+                `npx wrangler@latest kv key get --namespace-id ${NS} --remote --config wrangler.toml "order:${id}"`,
+                { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+              );
+              full = parse(out.trim());
+            } catch (err) {
+              full = null;
+            }
+            const o = full && full.orderId ? full : (list.find((x) => x.orderId === id) || {});
+            details.push({
+              orderId: o.orderId || id,
+              createdAt: o.createdAt || null,
+              status: o.status || null,
+              nome: String(o.nome || '').split(/\s+/)[0] || '',
+              email: maskEmail(o.email),
+              pais: o.pais || '',
+              paisCode: o.paisCode || '',
+              checkoutLocale: o.checkoutLocale || '',
+              cidade: o.cidade || '',
+              pagamento: o.pagamento || '',
+              abandonedEmailSentAt: o.abandonedEmailSentAt || null,
+              abandonedEmailLastAt: o.abandonedEmailLastAt || null,
+              abandonedWeeklyCount: o.abandonedWeeklyCount ?? null,
+              paidAt: o.paidAt || null,
+              inIndex: true,
+              fullLoaded: !!(full && full.orderId)
+            });
+          }
+          const italy = details.filter(isItaly);
+          const pending = details.filter((o) => o.status !== 'paid');
+          console.log('=== pending/not paid (recent) ===');
+          for (const o of pending) console.log(JSON.stringify(o));
+          console.log('=== italy matches ===');
+          for (const o of italy) console.log(JSON.stringify(o));
+          if (!italy.length) {
+            console.log('=== recent summary ===');
+            for (const o of details.filter((x) => {
+              const t = Date.parse(x.createdAt || '');
+              return Number.isFinite(t) && t >= from && t < to;
+            })) console.log(JSON.stringify(o));
+            console.log('=== italy in full index (summary) ===');
+            for (const o of list.filter(isItaly).slice(0, 20)) {
+              console.log(JSON.stringify({
+                orderId: o.orderId, createdAt: o.createdAt, status: o.status,
+                pais: o.pais, paisCode: o.paisCode, checkoutLocale: o.checkoutLocale
+              }));
+            }
+          }
+          NODE
+      - name: Query Worker logs around abandon cron
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          set +e
+          FROM=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,15,55,tzinfo=datetime.timezone.utc).timestamp()*1000))')
+          TO=$(python3 -c 'import datetime; print(int(datetime.datetime(2026,12,24,16,10,tzinfo=datetime.timezone.utc).timestamp()*1000))')
+          query() {
+            local qid="$1" needle="$2" out="$3"
+            local needle_json=""
+            if [ -n "$needle" ]; then
+              needle_json=",\"needle\":{\"value\":\"${needle}\",\"isRegex\":false,\"matchCase\":false}"
+            fi
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/observability/telemetry/query" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H 'Content-Type: application/json' \
+              -d "{\"queryId\":\"${qid}\",\"timeframe\":{\"from\":${FROM},\"to\":${TO}},\"view\":\"events\",\"limit\":200,\"parameters\":{\"datasets\":[\"cloudflare-workers\"]${needle_json}}}" \
+              > "$out"
+          }
+          query abandon-it-all "" /tmp/logs-all.json
+          query abandon-it-resend "Resend" /tmp/logs-resend.json
+          query abandon-it-fail "email failed" /tmp/logs-fail.json
+          python3 - <<'PY'
+          import json
+          def show(path, label):
+              raw=open(path).read()
+              try:
+                  data=json.loads(raw)
+              except Exception:
+                  print(label, 'parse fail', raw[:400]); return
+              print('===', label, 'success', data.get('success'), 'errors', data.get('errors'))
+              result=data.get('result') or {}
+              events=result.get('events') or []
+              if isinstance(events, dict):
+                  events=events.get('events') or []
+              print(label, 'event count', len(events) if isinstance(events, list) else type(events).__name__)
+              if not isinstance(events, list):
+                  print(json.dumps(data)[:1500]); return
+              if not events:
+                  print(label, 'keys', list(result.keys())[:20])
+              for ev in events[:60]:
+                  meta=ev.get('$metadata') or {}
+                  msg=meta.get('message') or ev.get('message') or ev.get('source') or ''
+                  ts=ev.get('timestamp')
+                  print(json.dumps({'ts': ts, 'msg': str(msg)[:280], 'level': meta.get('level')}))
+          show('/tmp/logs-all.json', 'all')
+          show('/tmp/logs-resend.json', 'resend')
+          show('/tmp/logs-fail.json', 'fail')
+          PY
