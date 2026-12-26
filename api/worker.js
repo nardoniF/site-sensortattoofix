@@ -47,6 +47,7 @@ import {
   shippingLabelDuplicateMessage
 } from './shipping-label-guard.js';
 import { runSuperfreteCartAction } from './superfrete-cart.js';
+import { superfreteOrderNeedsTrackingSync } from './superfrete-sync.js';
 import { updateOrderAddress } from './order-address.js';
 import {
   superfreteApiErrorDetails,
@@ -10796,6 +10797,26 @@ async function applySuperfreteTrackingToOrder(env, config, order, tracking) {
 }
 
 /** Busca rastreio em GET /api/v0/order/info/{id} (pode demorar alguns segundos após o checkout). */
+async function syncMissingSuperfreteTracking(env, orders, limit = 15) {
+  if (!superfreteConfigured(env) || !Array.isArray(orders) || !orders.length) return 0;
+  const config = await getConfig(env);
+  let synced = 0;
+  let lookedUp = 0;
+  for (const order of orders) {
+    if (lookedUp >= limit) break;
+    if (!superfreteOrderNeedsTrackingSync(order)) continue;
+    if (!isSuperfreteOrder(order) && !order.superfreteCartId) continue;
+    lookedUp += 1;
+    try {
+      const tracking = await syncSuperfreteTrackingForOrder(env, config, order);
+      if (tracking) synced += 1;
+    } catch (err) {
+      console.warn('Super Frete tracking sync:', order.orderId, err.message);
+    }
+  }
+  return synced;
+}
+
 async function syncSuperfreteTrackingForOrder(env, config, order) {
   const cartId = order.superfreteCartId;
   if (!cartId || !superfreteConfigured(env)) return null;
@@ -15624,7 +15645,9 @@ async function handleCustomerOrders(request, env, origin) {
   const fromD1 = await d1OrdersForUser(env, userId);
   let orders = [];
   if (fromD1.length) {
-    orders = fromD1.filter((order) => order && order.userId === userId).slice(0, 100).map((order) =>
+    const mine = fromD1.filter((order) => order && order.userId === userId).slice(0, 100);
+    await syncMissingSuperfreteTracking(env, mine, 5);
+    orders = mine.map((order) =>
       publicOrderView(order, {
         includePayment: order.status === 'pending_payment',
         includeResumeToken: order.status === 'pending_payment'
@@ -15632,15 +15655,16 @@ async function handleCustomerOrders(request, env, origin) {
     );
   } else {
     const ids = JSON.parse((await env.STORE_KV.get('user:' + userId + ':orders')) || '[]');
+    const mine = [];
     for (const orderId of ids.slice(0, 100)) {
       const order = await getOrder(env, orderId);
-      if (order && order.userId === userId) {
-        orders.push(publicOrderView(order, {
-          includePayment: order.status === 'pending_payment',
-          includeResumeToken: order.status === 'pending_payment'
-        }));
-      }
+      if (order && order.userId === userId) mine.push(order);
     }
+    await syncMissingSuperfreteTracking(env, mine, 5);
+    orders = mine.map((order) => publicOrderView(order, {
+      includePayment: order.status === 'pending_payment',
+      includeResumeToken: order.status === 'pending_payment'
+    }));
   }
   return json({ orders }, 200, origin);
 }
@@ -20704,22 +20728,21 @@ async function runScheduledCorreiosTrackingSync(env) {
   const candidates = [];
   let synced = 0;
   let sfSynced = 0;
+  let sfLookups = 0;
 
   for (const item of index) {
     if (item.status !== 'paid') continue;
     const order = await getOrder(env, item.orderId);
     if (!order) continue;
 
-    // Super Frete liberada sem rastreio — tenta puxar o código (SF às vezes demora).
+    // Carrinho SF ainda pendente na loja: o pagamento e a postagem acontecem no painel.
+    // Consulta de novo mesmo se o status local continuar "pending".
     if (
-      isSuperfreteOrder(order)
-      && order.superfreteCartId
-      && String(order.superfreteCartStatus || '').toLowerCase() === 'released'
-      && !order.superfreteTrackingCode
-      && !order.correiosTrackingCode
+      superfreteOrderNeedsTrackingSync(order)
       && superfreteConfigured(env)
-      && sfSynced < 15
+      && sfLookups < 15
     ) {
+      sfLookups += 1;
       try {
         const t = await syncSuperfreteTrackingForOrder(env, config, order);
         if (t) sfSynced += 1;
@@ -20787,6 +20810,9 @@ async function handleListOrders(request, env, origin) {
 
   const format = new URL(request.url).searchParams.get('format') || 'json';
   const orders = await listOrdersForAdmin(env);
+  if (format !== 'csv') {
+    await syncMissingSuperfreteTracking(env, orders, 15);
+  }
 
   // Cota D1 esgotada e nada recente no KV (pedidos do dia ainda só no D1).
   if (!orders.length && isD1ReadsExhausted()) {

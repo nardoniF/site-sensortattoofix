@@ -332,6 +332,15 @@
     return method.includes('superfrete') || method.startsWith('br-sf-');
   }
 
+  function superfreteCartStatusLabel(status) {
+    const value = String(status || '').trim().toLowerCase();
+    if (value === 'released') return 'Liberada — buscando rastreio';
+    if (value === 'posted') return 'Postada — buscando rastreio';
+    if (value === 'delivered') return 'Entregue — buscando rastreio';
+    if (value === 'canceled' || value === 'cancelled') return 'Cancelada no Super Frete';
+    return 'No carrinho SF — pague lá';
+  }
+
   function isCorreiosBrOrder(o) {
     if (o.internationalLensOnly) return false;
     const provider = String(o.shippingProvider || '').toLowerCase();
@@ -488,7 +497,7 @@
         return `<small class="pedidos-track-warn" title="${escAttr(tip)}">Falha SuperFrete — passe o mouse</small>`;
       }
       if (o.superfreteCartId) {
-        const st = o.superfreteCartStatus === 'released' ? 'Liberada' : 'No carrinho SF — pague lá';
+        const st = superfreteCartStatusLabel(o.superfreteCartStatus);
         return `<small class="pedidos-track-status">${escHtml(o.shippingService || 'Super Frete')}</small><br><small>${st}</small>`;
       }
       return `<small class="pedidos-track-muted">${escHtml(o.shippingService || 'Super Frete')} — etiqueta pendente</small>`;
@@ -1767,12 +1776,12 @@
       );
     }
 
-    // Super Frete liberada sem AV → tenta agora e continua tentando (SF às vezes demora o código).
+    // Carrinho SF sem rastreio: consulta de novo mesmo se a loja ainda marcar "pending".
     if (
       fresh.status === 'paid'
       && isSuperfreteOrder(fresh)
       && fresh.superfreteCartId
-      && String(fresh.superfreteCartStatus || '').toLowerCase() === 'released'
+      && !['canceled', 'cancelled'].includes(String(fresh.superfreteCartStatus || '').toLowerCase())
       && !fresh.superfreteTrackingCode
       && !fresh.correiosTrackingCode
     ) {
@@ -2098,7 +2107,7 @@
         if (!data.skipped) {
           window.open(panel, '_blank', 'noopener');
         }
-        if (!data.skipped && data.status === 'released' && !tracking && !order.correiosTrackingCode) {
+        if (!data.skipped && !tracking && !order.correiosTrackingCode) {
           pollSuperfreteTracking(order, document.getElementById('pedidos-order-modal-body'));
         }
         return;
